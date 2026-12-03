@@ -1,0 +1,2 @@
+# Experiments context
+The executable aether.py is an exploratory PyTorch pilot with on-demand data generation, shared GRU encoder and MLP/tied/fixed/random/learned controls. protocol.md specifies limitations and the next confirmatory experiment. Run the smoke command in README, then inspect JSON and route counts. Output directories hold local checkpoints and results, not source; do not commit weights or claim superiority from pilot accuracy.

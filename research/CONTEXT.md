@@ -1,0 +1,2 @@
+# Research context
+Owns the foundational report text extraction and review corrections. Original DOCX remains with the owner; extraction is not a faithful equation/table archive. Use review.md to locate errors and primary sources. Treat the report as draft, not verified evidence. Preserve provenance and distinguish new evidence from hypotheses. Architecture proposals consume this research, not the reverse.
