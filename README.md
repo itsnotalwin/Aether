@@ -20,3 +20,6 @@ python experiments/aether.py --steps 100 --seeds 0 1 2 3 4 --output runs/pilot
 ```
 
 The pilot trains on generated modular arithmetic and reports held-out length tests and routing counts. It is **not** a matched-budget scientific result. Checkpoints are trusted-local only; never load unknown pickle-based files.
+
+## First experimental result
+[R1.E0.v1](experiments/R1.E0.v1.md): 25 CPU training runs across five variants and five seeds. All near chance; no architectural benefit established. Next: validate learnability on easier tasks before scaling.
