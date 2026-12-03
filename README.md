@@ -26,3 +26,6 @@ The pilot trains on generated modular arithmetic and reports held-out length tes
 
 ## R1.E1 learnability diagnostic
 [Results](experiments/R1.E1.md) and [trainer](experiments/learnability.py). Run `python experiments/learnability.py` to reproduce exploratory CPU comparisons. 90 runs confirmed learnability but not superiority; a parameter-near-matched tied GRU leads on parity.
+
+## R1.E2 — encoder confound and robustness
+[70-run ablation study](experiments/R1.E2.md), [source](experiments/ablation.py), [pre-run local plan](experiments/R1.E2-plan.md). Near-matched encoder-only beats learned routing on parity. Dropout improves masked state accuracy but random routing also succeeds. AETHER is not yet a validated architecture; publication gates remain open.
