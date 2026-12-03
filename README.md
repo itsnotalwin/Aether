@@ -23,3 +23,6 @@ The pilot trains on generated modular arithmetic and reports held-out length tes
 
 ## First experimental result
 [R1.E0.v1](experiments/R1.E0.v1.md): 25 CPU training runs across five variants and five seeds. All near chance; no architectural benefit established. Next: validate learnability on easier tasks before scaling.
+
+## R1.E1 learnability diagnostic
+[Results](experiments/R1.E1.md) and [trainer](experiments/learnability.py). Run `python experiments/learnability.py` to reproduce exploratory CPU comparisons. 90 runs confirmed learnability but not superiority; a parameter-near-matched tied GRU leads on parity.
