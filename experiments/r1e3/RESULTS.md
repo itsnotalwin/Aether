@@ -123,3 +123,40 @@ be misleading**; the grid's 800-step budget under-trains PRRT by ~2.5×.
 effect is `learned − gru` on compose (+0.206 ± 0.039), which is also the row where the GRU
 is weakest. Confirmatory testing (≥10 fresh paired seeds, frozen 6000-step budget) is
 specified in EXPERIMENT-PLAN.md and **not yet executed**.
+
+## 9. Confirmatory status
+The confirmatory protocol (EXPERIMENT-PLAN.md, `confirm.py`) was **not run to completion**.
+A 400-run pilot (seeds 10–14, 2000 steps) reached 31/400 before the process ended; those runs
+are valid but are **excluded from every number above**. See `results/CONFIRMATORY-STATUS.md`.
+
+## 10. Answers to the assignment's ten questions
+1. **Does removing the recurrent encoder improve our ability to evaluate packet-routed
+   intelligence?** Yes, mechanically: PRRT has no whole-sequence encoder, so any capability it
+   shows is attributable to the routed transition itself. But the cleaner test makes routing look
+   *worse*, not better — the previous encoder was carrying the computation.
+2. **Can neural modules independently perform useful state transitions?** Yes on
+   `state`/`resetfree`/`recall` (1.000 for every architecture, including 3.9k-param PRRT) and on
+   `parity` given ≥2000 steps (1.000). No on `modadd`/`multop` (all architectures at chance).
+3. **Does learned routing outperform fixed or random routing?** Not reliably. Parity
+   +0.201 ± 0.126 vs fixed but bimodal (2/5 seeds); `learned_soft` at chance; no consistent win
+   over random. The one consistent win is `compose` vs GRU (+0.206 ± 0.039).
+4. **Does it outperform parameter-matched conventional baselines?** No. At 14.9k params
+   `gru_matched` gets 0.893 parity vs PRRT 0.702, and is ~3.5× faster. PRRT wins only on `compose`.
+5. **Does it generalize to longer or more complex tasks?** Longer: yes for solved tasks (1.000 at
+   L128), no for unsolved ones. More complex: no — `modadd`, `multop` unsolved by all kinds.
+6. **Does topology-aware training provide meaningful resilience?** Partially. It improves 25%-mask
+   accuracy (0.762 → 0.865) and redistributes which modules are essential, but complete
+   unavailability stays at chance (0.494).
+7. **Is there evidence of genuine module specialization?** Weak and seed-dependent. Each seed has
+   a small essential subset, but its identity is not stable across seeds; entropy does not predict
+   it. SCRB's robustness is weight-sharing, not specialization.
+8. **What computational disadvantages were discovered?** 7–9× wall-clock slowdown vs a dense GRU
+   at 1/4 the active parameters; Python-loop-bound sparse inference; no measured peak memory on
+   Windows; no FLOP accounting.
+9. **Which hypotheses are unsupported or falsified?** H2 (learned > fixed) unsupported; H4
+   (parameter-matched advantage) falsified; H6 (full fault tolerance) falsified; H7 (stable
+   specialization) unsupported. H1/H3 supported only in the weak sense above.
+10. **What should AETHER investigate next?** (a) SCRB as the reference positive control — the
+    only architecture that beats a matched GRU on both params and wall clock; (b) a
+    non-degenerate arithmetic task with a carry chain; (c) an expressive-router ablation before
+    condemning learned routing; (d) the frozen ≥10-seed 6000-step confirmatory run.
