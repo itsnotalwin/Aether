@@ -1,9 +1,10 @@
 """R1.E3 confirmatory runner: N fresh paired seeds, frozen config, per-seed JSON.
 
 Usage:
-  python experiments/r1e3/confirm.py --kinds learned,fixed,gru,gru_matched --tasks parity,modadd --seeds 10,11,12,13,14,15,16,17,18,19 --steps 6000
+  python experiments/r1e3/confirm.py --kinds learned,learned_soft,fixed,random,scrb,gru,gru_matched,tied,tied_matched,rim --tasks parity,compose,carry8 --seeds 10,11,12,13,14,15,16,17,18,19 --steps 3000
 
 Writes results/conf_{kind}_{task}_{seed}.json. Does NOT touch exploratory results.
+Existing JSON files are skipped, so an interrupted run resumes.
 """
 import argparse, json, subprocess, sys, time
 from pathlib import Path
@@ -13,10 +14,10 @@ HERE = Path(__file__).parent
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--kinds", default="learned,fixed,gru,gru_matched")
-    p.add_argument("--tasks", default="parity,modadd")
+    p.add_argument("--kinds", default="learned,learned_soft,fixed,random,scrb,gru,gru_matched,tied,tied_matched,rim")
+    p.add_argument("--tasks", default="parity,compose,carry8")
     p.add_argument("--seeds", default="10,11,12,13,14,15,16,17,18,19")
-    p.add_argument("--steps", type=int, default=6000)
+    p.add_argument("--steps", type=int, default=3000)
     p.add_argument("--batch", type=int, default=32)
     p.add_argument("--width", type=int, default=24)
     p.add_argument("--modules", type=int, default=4)

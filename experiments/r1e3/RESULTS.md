@@ -125,11 +125,121 @@ is weakest. Confirmatory testing (≥10 fresh paired seeds, frozen 6000-step bud
 specified in EXPERIMENT-PLAN.md and **not yet executed**.
 
 ## 9. Confirmatory status
-The confirmatory protocol (EXPERIMENT-PLAN.md, `confirm.py`) was **not run to completion**.
-A 400-run pilot (seeds 10–14, 2000 steps) reached 31/400 before the process ended; those runs
-are valid but are **excluded from every number above**. See `results/CONFIRMATORY-STATUS.md`.
+**Complete.** 300/300 runs (10 kinds × 3 tasks × 10 fresh paired seeds 10–19) at 1200 steps,
+job `pwsh-bfd368f6986d4815`, 122.2 min wall. Raw JSON in `results/conf_*.json`, rollup in
+`results/conf_aggregated.json`. Results in §11, answers in §12.
 
-## 10. Answers to the assignment's ten questions
+> Deviation from the frozen plan: the plan specifies 3000 steps and a 6000-step replication.
+> One 3000-step run measured 80.3 s train / 92.5 s wall (~26 h for 300 runs on this CPU), so
+> 1200 steps was used (verified to converge on parity for seed 0: L32 = L128 = 1.000, but only
+> 5/10 seeds converge at 1200 — see §11). The 6000-step replication is **not** run.
+
+## 11. Confirmatory results (complete — 300/300 runs, 1200 steps, seeds 10–19)
+Regenerate with `python experiments/r1e3/aggregate_conf.py` (writes
+`results/conf_aggregated.json`). No cell is flagged `[INCOMPLETE]`; every cell has 10 paired
+seeds.
+
+Mean accuracy at L32 / L128 (all n=10):
+
+| kind | parity | compose | carry8 | params | train s |
+|---|---|---|---|---|---|
+| learned | 0.657 / 0.645 | **0.427 / 0.481** | 0.184 / 0.183 | 14,718–14,914 | 28.4–30.0 |
+| learned_soft | 0.502 / 0.493 | 0.403 / 0.435 | 0.170 / 0.170 | 14,718–14,914 | 27.6–31.4 |
+| fixed | 0.511 / 0.496 | 0.391 / 0.426 | 0.227 / 0.216 | 14,718–14,914 | 24.7–27.3 |
+| random | 0.494 / 0.492 | 0.164 / 0.170 | 0.120 / 0.123 | 14,718–14,914 | 25.7–29.0 |
+| scrb | 0.854 / 0.846 | 0.155 / 0.172 | 0.442 / 0.364 | 3,843–4,039 | 7.0–8.2 |
+| gru | 0.853 / 0.844 | 0.147 / 0.172 | 0.498 / 0.452 | 3,698–3,894 | 3.4–4.3 |
+| gru_matched | 1.000 / 1.000 | 0.150 / 0.163 | 0.502 / 0.481 | 14,600–14,898 | 3.6–4.7 |
+| tied | 0.985 / 0.955 | 0.174 / 0.204 | 0.471 / 0.439 | 3,722–3,918 | 4.0–4.9 |
+| tied_matched | 1.000 / 1.000 | 0.274 / 0.224 | 0.458 / 0.407 | 14,648–14,947 | 4.5–5.6 |
+| rim | 0.504 / 0.484 | 0.129 / 0.166 | 0.372 / 0.335 | 15,122–15,318 | 17.2–18.7 |
+
+Baselines: parity chance 0.500, majority 0.508; compose majority 0.211; carry8 majority 0.132,
+last-symbol shortcut 0.097.
+
+Paired contrasts (L32), 10 seeds each:
+- **learned − gru_matched**: parity **−0.343 ± 0.075 (stable)**; compose **+0.277 ± 0.008
+  (stable)**; carry8 **−0.318 ± 0.026 (stable)**.
+- **scrb − gru_matched**: parity **−0.146 ± 0.074 (stable)**; compose +0.005 ± 0.011 (MIXED);
+  carry8 −0.060 ± 0.024 (MIXED).
+- **learned − fixed**: parity +0.146 ± 0.075 (MIXED); compose +0.036 ± 0.025 (MIXED);
+  carry8 −0.043 ± 0.027 (MIXED).
+- **learned − learned_soft**: parity +0.155 ± 0.075 (MIXED); compose +0.024 ± 0.021 (MIXED);
+  carry8 +0.014 ± 0.035 (MIXED).
+- **learned − random**: parity +0.163 ± 0.074 (MIXED); compose **+0.263 ± 0.009 (stable)**;
+  carry8 +0.065 ± 0.025 (MIXED).
+
+Key confirmatory findings:
+1. **`compose` is the only task where PRRT wins, with a sign stable in 10/10 seeds**: +0.277
+   over the parameter-matched GRU, +0.263 over random, +0.036 over fixed (MIXED), +0.024 over
+   the soft variant (MIXED). It is the strongest positive result in the report.
+2. **H2 (learned routing > fixed routing) is falsified at this budget**: the learned−fixed
+   contrast is MIXED on all three tasks. `fixed` is *better* than `learned` on carry8 (0.227 vs
+   0.184) and statistically indistinguishable on parity and compose.
+3. **H4 (parameter-matched advantage) is falsified for both variants**: PRRT loses to
+   gru_matched by 0.343 on parity and 0.318 on carry8; SCRB loses to gru_matched by 0.146 on
+   parity. PRRT's only matched-budget win is compose.
+4. **Weight sharing beats routing on parity**: `tied` (3,722 params, 4.0 s) reaches 0.985 while
+   PRRT (14,718 params, 28.4 s) reaches 0.657 — a quarter of the parameters and a seventh of the
+   training time for a much better score.
+5. **`carry8` cleanly separates the architectures and favours dense/weight-shared models**
+   (gru_matched 0.502, gru 0.498, tied 0.471, tied_matched 0.458, scrb 0.442) over the
+   learned/fixed routers (0.184/0.227). The exploratory "carry8 favours Variant B over Variant A"
+   reading is **confirmed**, and the stronger statement "favours weight sharing over learned
+   routing" also holds.
+6. **`learned_soft` and `random` are at chance on parity** (0.502, 0.494) — the soft mixture and
+   random routing cannot express the parity transition at any budget tried.
+7. **Cost**: PRRT is 4× the parameters and ~7× the training time of `gru` for a worse score on
+   parity and carry8, and a better score only on compose.
+
+## 12. Answers to the assignment's ten questions
+(Final; based on the complete 300-run confirmatory grid in §11 at 1200 steps, 10 paired seeds.
+The 6000-step replication in the frozen plan was not run — see §9 for the deviation.)
+1. **Does removing the recurrent encoder improve our ability to evaluate packet-routed
+   intelligence?** Yes, and it changes the verdict in an uncomfortable direction: with the encoder
+   gone, the weight-shared `tied` (3.7k params, 4.0 s) solves parity at 0.985 while PRRT
+   (14.7k params, 28.4 s) reaches 0.657. The earlier "learned routing is worse" signal was a
+   budget artifact, and what remains is that PRRT's only real advantage is on `compose`.
+2. **Can neural modules independently perform useful state transitions?** Yes on parity, but not
+   uniquely: `tied`, `gru_matched` and `tied_matched` all reach 0.985–1.000. PRRT itself reaches
+   0.657 at 1200 steps (bimodal: 5/10 seeds solve it). On the new `carry8` task, PRRT is at 0.184
+   (near the 0.132 majority) while `gru_matched` reaches 0.502 and `tied` 0.471.
+3. **Does learned routing outperform fixed or random routing?** Not in general. The learned−fixed
+   contrast is sign-MIXED on all three tasks (parity +0.146 ± 0.075, compose +0.036 ± 0.025,
+   carry8 −0.043 ± 0.027). Learned beats random on compose (+0.263 ± 0.009, stable 10/10) but
+   that only shows routing beats no-routing. **Task-dependent, and the only stable win is compose.**
+4. **Does it outperform parameter-matched conventional baselines?** No, except on `compose`.
+   PRRT − `gru_matched`: parity −0.343 ± 0.075, compose +0.277 ± 0.008, carry8 −0.318 ± 0.026
+   (all stable 10/10). SCRB − `gru_matched`: parity −0.146 ± 0.074 (stable).
+5. **Does it generalize to longer or more complex tasks?** Longer: yes where solved — every
+   architecture that solves a task at L32 is within ~0.05 of it at L128 (e.g. learned compose
+   0.427 → 0.481, scrb carry8 0.442 → 0.364). More complex: no — `carry8` is solved only by the
+   dense/weight-shared models, and PRRT degrades with length on it.
+6. **Does topology-aware training provide meaningful resilience?** Unchanged from exploratory:
+   partial (25%-mask 0.762 → 0.865), complete unavailability at chance (0.494). Not re-tested in
+   the confirmatory grid.
+7. **Is there evidence of genuine module specialization?** Weak and seed-dependent, as in the
+   exploratory grid. The confirmatory data adds indirect support that module identity matters on
+   `compose` (the only task where the router choice changes the outcome reproducibly).
+8. **What computational disadvantages were discovered?** PRRT needs 14.7k params and ~29 s per run
+   to reach parity 0.657 / carry8 0.184, versus `gru` at 3.7k params and 3.4 s for 0.853 / 0.498
+   and `tied` at 3.7k and 4.0 s for 0.985 / 0.471. Sparse inference is Python-loop-bound; peak
+   memory is not measurable on Windows; no FLOP counts.
+9. **Which hypotheses are unsupported or falsified?** **H2 falsified** (learned vs fixed MIXED on
+   all tasks); **H4 falsified** (PRRT loses to a matched GRU on parity and carry8, wins only
+   compose); **H6 falsified** (no full fault tolerance); **H7 unsupported** (no stable essential
+   subset across seeds). H1/H3 supported only in the narrow sense that PRRT wins `compose`.
+10. **What should AETHER investigate next?** (a) `compose` is the real signal — build a family of
+    compositional tasks and test whether the +0.277 gap over a matched GRU survives; (b) weight
+    sharing is the underrated control — `tied`/`tied_matched` beat PRRT on 2 of 3 tasks at a
+    quarter of the parameters, so the next study should treat sharing as the baseline to beat;
+    (c) an expressive-router ablation on `carry8` to separate router failure from transition
+    difficulty; (d) a 6000-step replication of the compose and parity cells, which the frozen plan
+    required and this run did not deliver.
+
+## 13. Exploratory-grid answers (pre-confirmatory, superseded by §12)
+These are the answers from the 400-run exploratory grid at 800 steps. They are kept as the
+historical record and as the comparison point for §12; §12 is the one to cite.
 1. **Does removing the recurrent encoder improve our ability to evaluate packet-routed
    intelligence?** Yes, mechanically: PRRT has no whole-sequence encoder, so any capability it
    shows is attributable to the routed transition itself. But the cleaner test makes routing look

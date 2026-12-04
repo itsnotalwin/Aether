@@ -23,14 +23,16 @@ tasks, full baselines, fault-tolerance harness, accounting, 400-run exploratory 
 ## What was actually tested
 - **Exploratory grid: 400/400 runs complete** (10 kinds × 8 tasks × 5 seeds 0–4, 800 steps).
   3817 s wall, 10.24 M training examples, CPU-only, single-thread.
-- Automated tests: **all pass** (5120 label checks, 9-kind smoke, accounting, all-unavailable,
+- **Confirmatory: 300/300 runs complete** (10 kinds × 3 tasks × 10 fresh paired seeds 10–19,
+  1200 steps, 122.2 min), raw in `results/conf_*.json`, rollup `results/conf_aggregated.json`.
+- Automated tests: **all pass** (7,040 label checks, 9-kind smoke, accounting, all-unavailable,
   overfit gates for all learnable variants).
 - Ablations: PRRT parity seeds 0/1/2 @3000 steps, PRRT+topodrop s0 @800, SCRB s0 @800,
   modadd s0 @3000, gru_matched s0 @800.
 - Step-budget diagnostic: PRRT parity seed 0 at 400/800/2000/6000 steps.
-- Confirmatory pilot: **started but incomplete** (31/400 runs, seeds 10–14, 2000 steps; job
-  died with the session). Those 31 JSONs are valid but excluded from all conclusions. See
-  `results/CONFIRMATORY-STATUS.md`.
+- New tasks added: `biggraph` (6-node branching walk, 6 classes, majority 0.206,
+  last-symbol shortcut 0.041) and `carry8` (8-bit ripple-carry adder, 8 classes, majority
+  0.132, last-symbol shortcut 0.097). Both are non-degenerate.
 
 ## What succeeded
 - Encoder removal works mechanically: PRRT is a genuine per-symbol transition model with no
@@ -57,18 +59,25 @@ tasks, full baselines, fault-tolerance harness, accounting, 400-run exploratory 
   comparisons are unsafe.
 
 ## Run counts
-- Exploratory: 400 runs (5 seeds × 8 tasks × 10 kinds).
-- Ablation: 11 runs. Diagnostics: 5 runs. Confirmatory pilot: 400 runs (in progress).
-- Cumulative AETHER count rises from 185 → 585 exploratory + 400 confirmatory-pilot.
+- Exploratory: 400 runs (5 seeds × 8 tasks × 10 kinds) at 800 steps.
+- Confirmatory: **300/300 complete** (10 fresh paired seeds 10–19 × 3 tasks × 10 kinds) at
+  1200 steps, job `pwsh-bfd368f6986d4815`, 122.2 min wall — a deviation from the frozen
+  3000/6000-step plan, forced by CPU cost (~80 s per 3000-step run).
+- Ablation: 11 runs. Diagnostics: 5 runs.
 
-## Important numbers
-- PRRT parity: 0.702 (L32) / 0.713 (L128) @800; 1.000 @2000+.
-- SCRB parity: 0.999 / 0.997 @800, 3843 params, 4.5 s.
-- gru parity 0.807, gru_matched 0.893, tied 0.791, tied_matched 0.896, rim 0.514, fixed 0.502,
-  random 0.486, learned_soft 0.484 (all @800, L32).
-- compose: learned 0.344, tied 0.306, fixed 0.301, learned_soft 0.265, tied_matched 0.258,
-  scrb 0.155, gru 0.138, gru_matched 0.136, random 0.139, rim 0.117 (majority 0.210).
-- Inference sparsity 3.8×; wall-clock penalty 7–9× vs dense GRU.
+## Important numbers (confirmatory, 10 paired seeds, 1200 steps, L32)
+- parity: gru_matched 1.000, tied_matched 1.000, tied 0.985, scrb 0.854, gru 0.853,
+  learned 0.657, fixed 0.511, rim 0.504, learned_soft 0.502, random 0.494 (chance 0.500).
+- compose: learned **0.427**, fixed 0.391, learned_soft 0.403, tied_matched 0.274, tied 0.174,
+  random 0.164, scrb 0.155, gru_matched 0.150, gru 0.147, rim 0.129 (majority 0.211).
+- carry8: gru_matched 0.502, gru 0.498, tied 0.471, tied_matched 0.458, scrb 0.442, rim 0.372,
+  fixed 0.227, learned 0.184, learned_soft 0.170, random 0.120 (majority 0.132).
+- Paired (L32, stable = sign identical in 10/10 seeds):
+  learned − gru_matched: parity −0.343 ± 0.075, compose +0.277 ± 0.008, carry8 −0.318 ± 0.026
+  (all stable); learned − fixed: MIXED on all three; scrb − gru_matched parity −0.146 ± 0.074
+  (stable).
+- Params/time: PRRT-family 14.6–15.3k @ 25–31 s; gru 3.7–3.9k @ 3.4–4.3 s; tied 3.7–3.9k @
+  4.0–4.9 s; scrb 3.8–4.0k @ 7.0–8.2 s.
 
 ## Resource consumption
 - 63.7 min grid + ~15 min ablations/diagnostics on 1 CPU thread; no GPU; no paid compute;

@@ -8,7 +8,7 @@
       "kind": "learned",
       "task": "parity",
       "seed": 11,
-      "steps": 2000,
+      "steps": 1200,
       "batch": 32,
       "width": 24,
       "modules": 4,
@@ -21,151 +21,151 @@
     },
     "parameters": 14718,
     "active_parameters": 3918,
-    "train_seconds": 40.407380799995735,
-    "train_examples": 64000,
-    "last_loss": 0.6999567151069641,
+    "train_seconds": 27.615154099999927,
+    "train_examples": 38400,
+    "last_loss": 0.6941128969192505,
     "overfit_acc": 1.0,
     "peak_rss_kb": 0,
     "torch": "2.15.0+cpu",
     "python": "3.12.10",
     "tests": {
       "L8": {
-        "accuracy": 0.49609375,
+        "accuracy": 0.50390625,
         "majority": 0.50390625,
         "n": 512,
         "route_counts": [
-          254,
-          639,
-          4698,
-          2601
+          0,
+          0,
+          4044,
+          4148
         ],
-        "route_entropy": 0.7140037417411804,
+        "route_entropy": 0.4999418556690216,
         "invocations": 8192,
         "steps": null
       },
       "L8_d25": {
-        "accuracy": 0.49609375,
+        "accuracy": 0.50390625,
         "majority": 0.50390625,
         "n": 512,
         "route_counts": [
-          343,
-          1054,
-          4101,
-          2694
+          108,
+          917,
+          3797,
+          3370
         ],
-        "route_entropy": 0.7998374700546265,
+        "route_entropy": 0.7386625409126282,
         "invocations": 8192,
         "steps": null
       },
       "L16": {
-        "accuracy": 0.515625,
+        "accuracy": 0.484375,
         "majority": 0.515625,
         "n": 512,
         "route_counts": [
-          267,
-          1353,
-          9895,
-          4869
+          0,
+          0,
+          8148,
+          8236
         ],
-        "route_entropy": 0.6767686605453491,
+        "route_entropy": 0.4999895989894867,
         "invocations": 16384,
         "steps": null
       },
       "L16_d25": {
-        "accuracy": 0.515625,
+        "accuracy": 0.484375,
         "majority": 0.515625,
         "n": 512,
         "route_counts": [
-          705,
-          2260,
-          8160,
-          5259
+          411,
+          1952,
+          7345,
+          6676
         ],
-        "route_entropy": 0.8082983493804932,
+        "route_entropy": 0.7728561758995056,
         "invocations": 16384,
         "steps": null
       },
       "L32": {
-        "accuracy": 0.533203125,
+        "accuracy": 0.466796875,
         "majority": 0.533203125,
         "n": 512,
         "route_counts": [
-          260,
-          2643,
-          20156,
-          9709
+          0,
+          0,
+          16502,
+          16266
         ],
-        "route_entropy": 0.6497628092765808,
+        "route_entropy": 0.49998125433921814,
         "invocations": 32768,
         "steps": null
       },
       "L32_d25": {
-        "accuracy": 0.533203125,
+        "accuracy": 0.466796875,
         "majority": 0.533203125,
         "n": 512,
         "route_counts": [
-          1070,
-          4162,
-          16700,
-          10836
+          598,
+          3699,
+          14928,
+          13543
         ],
-        "route_entropy": 0.7814196944236755,
+        "route_entropy": 0.7521246075630188,
         "invocations": 32768,
         "steps": null
       },
       "L64": {
-        "accuracy": 0.47265625,
+        "accuracy": 0.52734375,
         "majority": 0.52734375,
         "n": 512,
         "route_counts": [
-          262,
-          5469,
-          40431,
-          19374
+          0,
+          0,
+          32468,
+          33068
         ],
-        "route_entropy": 0.6402466297149658,
+        "route_entropy": 0.4999697804450989,
         "invocations": 65536,
         "steps": null
       },
       "L64_d25": {
-        "accuracy": 0.47265625,
+        "accuracy": 0.52734375,
         "majority": 0.52734375,
         "n": 512,
         "route_counts": [
-          2270,
-          8564,
-          33926,
-          20776
+          1234,
+          7357,
+          30172,
+          26773
         ],
-        "route_entropy": 0.7844235301017761,
+        "route_entropy": 0.7524591088294983,
         "invocations": 65536,
         "steps": null
       },
       "L128": {
-        "accuracy": 0.482421875,
+        "accuracy": 0.517578125,
         "majority": 0.517578125,
         "n": 512,
         "route_counts": [
-          243,
-          10792,
-          81444,
-          38593
+          0,
+          0,
+          65738,
+          65334
         ],
-        "route_entropy": 0.6296815276145935,
+        "route_entropy": 0.4999965727329254,
         "invocations": 131072,
         "steps": null
       },
       "L128_d25": {
-        "accuracy": 0.482421875,
+        "accuracy": 0.517578125,
         "majority": 0.517578125,
         "n": 512,
         "route_counts": [
-          3742,
-          18182,
-          65168,
-          43980
+          2103,
+          16300,
+          57673,
+          54996
         ],
-        "route_entropy": 0.7858195304870605,
+        "route_entropy": 0.758261501789093,
         "invocations": 131072,
         "steps": null
       }

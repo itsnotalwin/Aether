@@ -17,13 +17,20 @@ generators, baselines, tests, raw + aggregated results, and handoff.
 - `run_grid.py` — batch orchestrator for the exploratory grid, writes raw JSON, resumable
   (skips runs whose JSON already exists). (`run_experiments.py` is the earlier name; the
   committed driver is `run_grid.py`.)
-- `confirm.py` — confirmatory driver: fresh paired seeds, frozen 6000-step budget, writes
-  `results/conf_{kind}_{task}_{seed}.json`. Does not touch exploratory results.
+- `confirm.py` — confirmatory driver: fresh paired seeds, writes
+  `results/conf_{kind}_{task}_{seed}.json`. Does not touch exploratory results. The frozen plan
+  says 3000 steps (and a 6000-step replication); the executed confirmatory run used 1200 steps
+  because a 3000-step run measures ~80 s of training on this CPU (~26 h for 300 runs). The
+  deviation is recorded in `results/CONFIRMATORY-STATUS.md`.
 - `ablate.py` — fault-tolerance / specialization harness (per-example masks, fixed whole-module
   removal, complete unavailability, per-module leave-one-out).
-- `aggregate.py` — roll raw JSON up to means/SD/paired stats + tables.
+- `aggregate.py` — roll exploratory raw JSON up to means/SD/paired stats + tables.
+- `aggregate_conf.py` — same for `results/conf_*.json` → `results/conf_aggregated.json`; flags
+  cells with fewer than 10 paired seeds as `[INCOMPLETE]` so a partial run cannot be read as
+  final.
 - `results/` — raw per-run JSON (committed, small) and aggregated summaries;
-  `results/CONFIRMATORY-STATUS.md` records that the confirmatory run is incomplete.
+  `results/CONFIRMATORY-STATUS.md` records the confirmatory run's status and the
+  step-budget deviation.
 - `RESULTS.md`, `LIMITATIONS.md`, `HANDOFF.md` — interpretation and handoff.
 
 ## Dependencies / interfaces
@@ -38,7 +45,8 @@ python experiments/r1e3/train.py --kind learned --task parity --seed 0 --smoke
 python experiments/r1e3/run_grid.py --steps 800 --seeds 0,1,2,3,4   # exploratory grid
 python experiments/r1e3/ablate.py --kind learned --task parity --seed 0 --steps 3000
 python experiments/r1e3/aggregate.py
-python experiments/r1e3/confirm.py --seeds 10,11,12,13,14 --steps 2000   # confirmatory
+python experiments/r1e3/aggregate_conf.py                            # confirmatory rollup
+python experiments/r1e3/confirm.py --seeds 10,11,12,13,14,15,16,17,18,19 --steps 1200   # confirmatory
 ```
 Runtime: Python 3.12 + `torch>=2.5,<3` (CPU). No other third-party dependency; the repo-level
 `requirements.txt` covers it. `resource.getrusage` is Unix-only, so peak-RSS is reported as 0 on
