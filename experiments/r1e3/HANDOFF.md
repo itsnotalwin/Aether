@@ -28,7 +28,9 @@ tasks, full baselines, fault-tolerance harness, accounting, 400-run exploratory 
 - Ablations: PRRT parity seeds 0/1/2 @3000 steps, PRRT+topodrop s0 @800, SCRB s0 @800,
   modadd s0 @3000, gru_matched s0 @800.
 - Step-budget diagnostic: PRRT parity seed 0 at 400/800/2000/6000 steps.
-- Confirmatory pilot: **in progress** (seeds 10–14, 2000 steps, 400 runs) — not in this report.
+- Confirmatory pilot: **started but incomplete** (31/400 runs, seeds 10–14, 2000 steps; job
+  died with the session). Those 31 JSONs are valid but excluded from all conclusions. See
+  `results/CONFIRMATORY-STATUS.md`.
 
 ## What succeeded
 - Encoder removal works mechanically: PRRT is a genuine per-symbol transition model with no
