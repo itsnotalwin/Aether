@@ -1,0 +1,174 @@
+{
+  "status": "exploratory",
+  "row": {
+    "kind": "learned",
+    "task": "modadd",
+    "seed": 13,
+    "config": {
+      "kind": "learned",
+      "task": "modadd",
+      "seed": 13,
+      "steps": 2000,
+      "batch": 32,
+      "width": 24,
+      "modules": 4,
+      "hops": 2,
+      "lr": 0.003,
+      "dropout": 0.0,
+      "overfit": 1,
+      "output": "C:\\Users\\Operations 3\\Music\\aether-clone\\experiments\\r1e3\\results\\conf_learned_modadd_13.json",
+      "smoke": false
+    },
+    "parameters": 15159,
+    "active_parameters": 4359,
+    "train_seconds": 41.78910779999569,
+    "train_examples": 64000,
+    "last_loss": 2.410402774810791,
+    "overfit_acc": 1.0,
+    "peak_rss_kb": 0,
+    "torch": "2.15.0+cpu",
+    "python": "3.12.10",
+    "tests": {
+      "L8": {
+        "accuracy": 0.095703125,
+        "majority": 0.11328125,
+        "n": 512,
+        "route_counts": [
+          1568,
+          2097,
+          995,
+          3532
+        ],
+        "route_entropy": 0.9262536764144897,
+        "invocations": 8192,
+        "steps": null
+      },
+      "L8_d25": {
+        "accuracy": 0.099609375,
+        "majority": 0.11328125,
+        "n": 512,
+        "route_counts": [
+          1668,
+          2045,
+          1276,
+          3203
+        ],
+        "route_entropy": 0.9574337005615234,
+        "invocations": 8192,
+        "steps": null
+      },
+      "L16": {
+        "accuracy": 0.09375,
+        "majority": 0.115234375,
+        "n": 512,
+        "route_counts": [
+          3175,
+          4310,
+          1954,
+          6945
+        ],
+        "route_entropy": 0.9281632900238037,
+        "invocations": 16384,
+        "steps": null
+      },
+      "L16_d25": {
+        "accuracy": 0.08984375,
+        "majority": 0.115234375,
+        "n": 512,
+        "route_counts": [
+          3511,
+          4035,
+          2474,
+          6364
+        ],
+        "route_entropy": 0.9579395651817322,
+        "invocations": 16384,
+        "steps": null
+      },
+      "L32": {
+        "accuracy": 0.06640625,
+        "majority": 0.115234375,
+        "n": 512,
+        "route_counts": [
+          6230,
+          8553,
+          3732,
+          14253
+        ],
+        "route_entropy": 0.9202556610107422,
+        "invocations": 32768,
+        "steps": null
+      },
+      "L32_d25": {
+        "accuracy": 0.068359375,
+        "majority": 0.115234375,
+        "n": 512,
+        "route_counts": [
+          6430,
+          8122,
+          4963,
+          13253
+        ],
+        "route_entropy": 0.9502173662185669,
+        "invocations": 32768,
+        "steps": null
+      },
+      "L64": {
+        "accuracy": 0.099609375,
+        "majority": 0.107421875,
+        "n": 512,
+        "route_counts": [
+          12627,
+          17064,
+          7520,
+          28325
+        ],
+        "route_entropy": 0.9223452806472778,
+        "invocations": 65536,
+        "steps": null
+      },
+      "L64_d25": {
+        "accuracy": 0.109375,
+        "majority": 0.107421875,
+        "n": 512,
+        "route_counts": [
+          13288,
+          16273,
+          9712,
+          26263
+        ],
+        "route_entropy": 0.9513515830039978,
+        "invocations": 65536,
+        "steps": null
+      },
+      "L128": {
+        "accuracy": 0.109375,
+        "majority": 0.1171875,
+        "n": 512,
+        "route_counts": [
+          25482,
+          34426,
+          14753,
+          56411
+        ],
+        "route_entropy": 0.9220646619796753,
+        "invocations": 131072,
+        "steps": null
+      },
+      "L128_d25": {
+        "accuracy": 0.115234375,
+        "majority": 0.1171875,
+        "n": 512,
+        "route_counts": [
+          29141,
+          31669,
+          19051,
+          51211
+        ],
+        "route_entropy": 0.9557796716690063,
+        "invocations": 131072,
+        "steps": null
+      }
+    }
+  }
+}
