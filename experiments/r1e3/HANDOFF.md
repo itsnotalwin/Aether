@@ -89,9 +89,9 @@ tasks, full baselines, fault-tolerance harness, accounting, 400-run exploratory 
 4. Can any architecture in this family learn modular arithmetic at this scale?
 
 ## Commit / branch
-- Branch: `research/deepseek-aether-001`, base commit `53e16eb`, head `0505b66`.
-- Pushed to `origin` and verified: `refs/heads/research/deepseek-aether-001` =
-  `0505b663b22f382ed89cc8e0a923e7b884c3844b`.
+- Branch: `research/deepseek-aether-001`, base commit `53e16eb`, head `f18b65e`
+  (content commit `0505b66`, this handoff update `f18b65e`).
+- Pushed to `origin` and verified: `refs/heads/research/deepseek-aether-001` = `f18b65e`.
 - Pull request: **https://github.com/itsnotalwin/Aether/pull/1** (state OPEN, base `main`,
   head `research/deepseek-aether-001`, mergeable). **Not merged.**
 
