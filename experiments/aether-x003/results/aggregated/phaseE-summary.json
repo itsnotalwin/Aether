@@ -1,0 +1,229 @@
+{
+ "gate": {
+  "seen_threshold": 0.95,
+  "heldout_threshold": 0.9,
+  "rule": "per-seed minimum over seeds 0,1,2 (validation), frozen pre-training"
+ },
+ "per_seed_paths": [
+  "results/raw/phaseE_seed0.json",
+  "results/raw/phaseE_seed1.json",
+  "results/raw/phaseE_seed2.json"
+ ],
+ "archs": {
+  "D1_full_state": {
+   "seen_min": 0.9936,
+   "seen_mean": 0.9944,
+   "heldout_min": 0.0,
+   "heldout_mean": 0.0005,
+   "passes": false,
+   "seen_per_seed": [
+    0.9953,
+    0.9943,
+    0.9936
+   ],
+   "heldout_per_seed": [
+    0.0007,
+    0.0,
+    0.0007
+   ]
+  },
+  "D2_factored": {
+   "seen_min": 0.9955,
+   "seen_mean": 0.9971,
+   "heldout_min": 0.7305,
+   "heldout_mean": 0.7368,
+   "passes": false,
+   "seen_per_seed": [
+    0.9988,
+    0.9955,
+    0.9969
+   ],
+   "heldout_per_seed": [
+    0.7363,
+    0.7305,
+    0.7435
+   ]
+  },
+  "D3_learned_factored_joint": {
+   "seen_min": 0.9979,
+   "seen_mean": 0.9984,
+   "heldout_min": 0.7493,
+   "heldout_mean": 0.7524,
+   "passes": false,
+   "seen_per_seed": [
+    0.9992,
+    0.998,
+    0.9979
+   ],
+   "heldout_per_seed": [
+    0.7552,
+    0.7526,
+    0.7493
+   ]
+  },
+  "D4_joint": {
+   "seen_min": 0.7145,
+   "seen_mean": 0.7221,
+   "heldout_min": 0.679,
+   "heldout_mean": 0.6884,
+   "passes": false,
+   "seen_per_seed": [
+    0.733,
+    0.7145,
+    0.7188
+   ],
+   "heldout_per_seed": [
+    0.6901,
+    0.679,
+    0.696
+   ]
+  }
+ },
+ "D5_symbolic": {
+  "eval": {
+   "train": {
+    "complete": 1.0,
+    "a_exact": 1.0,
+    "b_exact": 1.0,
+    "per_op": {
+     "INC_A": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "DEC_A": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "INC_B": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "DEC_B": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "SWAP": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "ADD_B_TO_A": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "ADD_A_TO_B": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "COND_INC": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     }
+    }
+   },
+   "validation": {
+    "complete": 1.0,
+    "a_exact": 1.0,
+    "b_exact": 1.0,
+    "per_op": {
+     "INC_A": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "DEC_A": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "INC_B": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "DEC_B": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "SWAP": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "ADD_B_TO_A": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "ADD_A_TO_B": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "COND_INC": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     }
+    }
+   },
+   "test": {
+    "complete": 1.0,
+    "a_exact": 1.0,
+    "b_exact": 1.0,
+    "per_op": {
+     "INC_A": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "DEC_A": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "INC_B": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "DEC_B": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "SWAP": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "ADD_B_TO_A": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "ADD_A_TO_B": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     },
+     "COND_INC": {
+      "complete": 1.0,
+      "a_exact": 1.0,
+      "b_exact": 1.0
+     }
+    }
+   }
+  },
+  "storage_bytes": 32
+ },
+ "any_pass": false
+}

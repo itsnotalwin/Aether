@@ -1,0 +1,608 @@
+{
+ "seed": 0,
+ "steps": 3000,
+ "lr": 0.001,
+ "archs": {
+  "D2_factored": {
+   "params_total": 66816,
+   "params_per_module": 8352,
+   "storage_bytes": 267264,
+   "repr_storage_bytes": 4096,
+   "per_op_flops": 16384,
+   "eval": {
+    "train": {
+     "complete": 0.9988,
+     "a_exact": 0.9992,
+     "b_exact": 0.9996,
+     "per_op": {
+      "INC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "INC_B": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_B": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "SWAP": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "ADD_B_TO_A": {
+       "complete": 0.9938,
+       "a_exact": 0.9938,
+       "b_exact": 1.0
+      },
+      "ADD_A_TO_B": {
+       "complete": 0.9969,
+       "a_exact": 1.0,
+       "b_exact": 0.9969
+      },
+      "COND_INC": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      }
+     }
+    },
+    "validation": {
+     "complete": 0.7363,
+     "a_exact": 0.8568,
+     "b_exact": 0.8796,
+     "per_op": {
+      "INC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "INC_B": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_B": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "SWAP": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "ADD_B_TO_A": {
+       "complete": 0.0312,
+       "a_exact": 0.0312,
+       "b_exact": 1.0
+      },
+      "ADD_A_TO_B": {
+       "complete": 0.0365,
+       "a_exact": 1.0,
+       "b_exact": 0.0365
+      },
+      "COND_INC": {
+       "complete": 0.8229,
+       "a_exact": 0.8229,
+       "b_exact": 1.0
+      }
+     }
+    },
+    "test": {
+     "complete": 0.7402,
+     "a_exact": 0.8633,
+     "b_exact": 0.877,
+     "per_op": {
+      "INC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "INC_B": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_B": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "SWAP": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "ADD_B_TO_A": {
+       "complete": 0.0312,
+       "a_exact": 0.0312,
+       "b_exact": 1.0
+      },
+      "ADD_A_TO_B": {
+       "complete": 0.0156,
+       "a_exact": 1.0,
+       "b_exact": 0.0156
+      },
+      "COND_INC": {
+       "complete": 0.875,
+       "a_exact": 0.875,
+       "b_exact": 1.0
+      }
+     }
+    }
+   }
+  },
+  "D1_full_state": {
+   "params_total": 66816,
+   "params_per_module": 8352,
+   "storage_bytes": 267264,
+   "repr_storage_bytes": 262144,
+   "per_op_flops": 16384,
+   "eval": {
+    "train": {
+     "complete": 0.9953,
+     "a_exact": 0.9955,
+     "b_exact": 0.9953,
+     "per_op": {
+      "INC_A": {
+       "complete": 0.9938,
+       "a_exact": 0.9938,
+       "b_exact": 0.9938
+      },
+      "DEC_A": {
+       "complete": 0.9938,
+       "a_exact": 0.9938,
+       "b_exact": 0.9938
+      },
+      "INC_B": {
+       "complete": 0.9953,
+       "a_exact": 0.9953,
+       "b_exact": 0.9953
+      },
+      "DEC_B": {
+       "complete": 0.9969,
+       "a_exact": 0.9969,
+       "b_exact": 0.9969
+      },
+      "SWAP": {
+       "complete": 0.9969,
+       "a_exact": 0.9969,
+       "b_exact": 0.9969
+      },
+      "ADD_B_TO_A": {
+       "complete": 0.9953,
+       "a_exact": 0.9953,
+       "b_exact": 0.9953
+      },
+      "ADD_A_TO_B": {
+       "complete": 0.9953,
+       "a_exact": 0.9953,
+       "b_exact": 0.9953
+      },
+      "COND_INC": {
+       "complete": 0.9953,
+       "a_exact": 0.9969,
+       "b_exact": 0.9953
+      }
+     }
+    },
+    "validation": {
+     "complete": 0.0007,
+     "a_exact": 0.0332,
+     "b_exact": 0.0378,
+     "per_op": {
+      "INC_A": {
+       "complete": 0.0,
+       "a_exact": 0.026,
+       "b_exact": 0.0052
+      },
+      "DEC_A": {
+       "complete": 0.0,
+       "a_exact": 0.0469,
+       "b_exact": 0.0365
+      },
+      "INC_B": {
+       "complete": 0.0,
+       "a_exact": 0.0312,
+       "b_exact": 0.0573
+      },
+      "DEC_B": {
+       "complete": 0.0,
+       "a_exact": 0.0208,
+       "b_exact": 0.0365
+      },
+      "SWAP": {
+       "complete": 0.0,
+       "a_exact": 0.0365,
+       "b_exact": 0.0469
+      },
+      "ADD_B_TO_A": {
+       "complete": 0.0,
+       "a_exact": 0.026,
+       "b_exact": 0.0312
+      },
+      "ADD_A_TO_B": {
+       "complete": 0.0052,
+       "a_exact": 0.0417,
+       "b_exact": 0.0365
+      },
+      "COND_INC": {
+       "complete": 0.0,
+       "a_exact": 0.0365,
+       "b_exact": 0.0521
+      }
+     }
+    },
+    "test": {
+     "complete": 0.0,
+     "a_exact": 0.0345,
+     "b_exact": 0.0332,
+     "per_op": {
+      "INC_A": {
+       "complete": 0.0,
+       "a_exact": 0.026,
+       "b_exact": 0.0156
+      },
+      "DEC_A": {
+       "complete": 0.0,
+       "a_exact": 0.0469,
+       "b_exact": 0.0156
+      },
+      "INC_B": {
+       "complete": 0.0,
+       "a_exact": 0.0417,
+       "b_exact": 0.0521
+      },
+      "DEC_B": {
+       "complete": 0.0,
+       "a_exact": 0.026,
+       "b_exact": 0.0417
+      },
+      "SWAP": {
+       "complete": 0.0,
+       "a_exact": 0.0521,
+       "b_exact": 0.0417
+      },
+      "ADD_B_TO_A": {
+       "complete": 0.0,
+       "a_exact": 0.0208,
+       "b_exact": 0.0312
+      },
+      "ADD_A_TO_B": {
+       "complete": 0.0,
+       "a_exact": 0.0312,
+       "b_exact": 0.0312
+      },
+      "COND_INC": {
+       "complete": 0.0,
+       "a_exact": 0.0312,
+       "b_exact": 0.0365
+      }
+     }
+    }
+   }
+  },
+  "D4_joint": {
+   "params": 9376,
+   "storage_bytes": 37504,
+   "repr_storage_bytes": 4096,
+   "per_op_flops": 18432,
+   "eval": {
+    "train": {
+     "complete": 0.733,
+     "a_exact": 0.8498,
+     "b_exact": 0.8832,
+     "per_op": {
+      "INC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_A": {
+       "complete": 0.9969,
+       "a_exact": 0.9969,
+       "b_exact": 1.0
+      },
+      "INC_B": {
+       "complete": 0.9969,
+       "a_exact": 1.0,
+       "b_exact": 0.9969
+      },
+      "DEC_B": {
+       "complete": 0.9969,
+       "a_exact": 1.0,
+       "b_exact": 0.9969
+      },
+      "SWAP": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "ADD_B_TO_A": {
+       "complete": 0.075,
+       "a_exact": 0.075,
+       "b_exact": 1.0
+      },
+      "ADD_A_TO_B": {
+       "complete": 0.0719,
+       "a_exact": 1.0,
+       "b_exact": 0.0719
+      },
+      "COND_INC": {
+       "complete": 0.7266,
+       "a_exact": 0.7266,
+       "b_exact": 1.0
+      }
+     }
+    },
+    "validation": {
+     "complete": 0.6901,
+     "a_exact": 0.8132,
+     "b_exact": 0.877,
+     "per_op": {
+      "INC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_A": {
+       "complete": 0.9792,
+       "a_exact": 0.9792,
+       "b_exact": 1.0
+      },
+      "INC_B": {
+       "complete": 0.9896,
+       "a_exact": 1.0,
+       "b_exact": 0.9896
+      },
+      "DEC_B": {
+       "complete": 0.9948,
+       "a_exact": 1.0,
+       "b_exact": 0.9948
+      },
+      "SWAP": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "ADD_B_TO_A": {
+       "complete": 0.0312,
+       "a_exact": 0.0312,
+       "b_exact": 1.0
+      },
+      "ADD_A_TO_B": {
+       "complete": 0.0312,
+       "a_exact": 1.0,
+       "b_exact": 0.0312
+      },
+      "COND_INC": {
+       "complete": 0.4948,
+       "a_exact": 0.4948,
+       "b_exact": 1.0
+      }
+     }
+    },
+    "test": {
+     "complete": 0.694,
+     "a_exact": 0.8197,
+     "b_exact": 0.8743,
+     "per_op": {
+      "INC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_A": {
+       "complete": 0.9896,
+       "a_exact": 0.9896,
+       "b_exact": 1.0
+      },
+      "INC_B": {
+       "complete": 0.9896,
+       "a_exact": 1.0,
+       "b_exact": 0.9896
+      },
+      "DEC_B": {
+       "complete": 0.9896,
+       "a_exact": 1.0,
+       "b_exact": 0.9896
+      },
+      "SWAP": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "ADD_B_TO_A": {
+       "complete": 0.0208,
+       "a_exact": 0.0208,
+       "b_exact": 1.0
+      },
+      "ADD_A_TO_B": {
+       "complete": 0.0156,
+       "a_exact": 1.0,
+       "b_exact": 0.0156
+      },
+      "COND_INC": {
+       "complete": 0.5469,
+       "a_exact": 0.5469,
+       "b_exact": 1.0
+      }
+     }
+    }
+   }
+  },
+  "D3_learned_factored_joint": {
+   "params_total": 66816,
+   "params_per_module": 8352,
+   "storage_bytes": 267264,
+   "repr_storage_bytes": 4096,
+   "per_op_flops": 16384,
+   "probe_loss": 9.002834303828422e-06,
+   "eval": {
+    "train": {
+     "complete": 0.9992,
+     "a_exact": 0.9998,
+     "b_exact": 0.9994,
+     "per_op": {
+      "INC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "INC_B": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_B": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "SWAP": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "ADD_B_TO_A": {
+       "complete": 0.9984,
+       "a_exact": 0.9984,
+       "b_exact": 1.0
+      },
+      "ADD_A_TO_B": {
+       "complete": 0.9953,
+       "a_exact": 1.0,
+       "b_exact": 0.9953
+      },
+      "COND_INC": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      }
+     }
+    },
+    "validation": {
+     "complete": 0.7552,
+     "a_exact": 0.877,
+     "b_exact": 0.8783,
+     "per_op": {
+      "INC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "INC_B": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_B": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "SWAP": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "ADD_B_TO_A": {
+       "complete": 0.0312,
+       "a_exact": 0.0312,
+       "b_exact": 1.0
+      },
+      "ADD_A_TO_B": {
+       "complete": 0.026,
+       "a_exact": 1.0,
+       "b_exact": 0.026
+      },
+      "COND_INC": {
+       "complete": 0.9844,
+       "a_exact": 0.9844,
+       "b_exact": 1.0
+      }
+     }
+    },
+    "test": {
+     "complete": 0.7513,
+     "a_exact": 0.873,
+     "b_exact": 0.8783,
+     "per_op": {
+      "INC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_A": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "INC_B": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "DEC_B": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "SWAP": {
+       "complete": 1.0,
+       "a_exact": 1.0,
+       "b_exact": 1.0
+      },
+      "ADD_B_TO_A": {
+       "complete": 0.0312,
+       "a_exact": 0.0312,
+       "b_exact": 1.0
+      },
+      "ADD_A_TO_B": {
+       "complete": 0.026,
+       "a_exact": 1.0,
+       "b_exact": 0.026
+      },
+      "COND_INC": {
+       "complete": 0.9531,
+       "a_exact": 0.9531,
+       "b_exact": 1.0
+      }
+     }
+    }
+   }
+  }
+ },
+ "runtime_s": 155.6
+}
