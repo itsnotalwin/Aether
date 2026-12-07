@@ -1,0 +1,2063 @@
+{
+ "seed": 2,
+ "condition": "discrete",
+ "encoding": "discrete",
+ "snap": false,
+ "rows": [
+  {
+   "op_id": 0,
+   "state": 0,
+   "expected": 15,
+   "predicted": 15,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 1,
+   "expected": 20,
+   "predicted": 20,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 2,
+   "expected": 16,
+   "predicted": 16,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 3,
+   "expected": 4,
+   "predicted": 4,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 4,
+   "expected": 3,
+   "predicted": 3,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 5,
+   "expected": 8,
+   "predicted": 8,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 6,
+   "expected": 22,
+   "predicted": 22,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 7,
+   "expected": 9,
+   "predicted": 9,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 8,
+   "expected": 7,
+   "predicted": 7,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 9,
+   "expected": 10,
+   "predicted": 10,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 10,
+   "expected": 17,
+   "predicted": 17,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 11,
+   "expected": 13,
+   "predicted": 13,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 12,
+   "expected": 27,
+   "predicted": 27,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 13,
+   "expected": 11,
+   "predicted": 11,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 14,
+   "expected": 23,
+   "predicted": 23,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 15,
+   "expected": 6,
+   "predicted": 6,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 16,
+   "expected": 1,
+   "predicted": 1,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 17,
+   "expected": 30,
+   "predicted": 30,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 18,
+   "expected": 31,
+   "predicted": 31,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 19,
+   "expected": 18,
+   "predicted": 18,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 20,
+   "expected": 0,
+   "predicted": 0,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 21,
+   "expected": 25,
+   "predicted": 25,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 22,
+   "expected": 2,
+   "predicted": 2,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 23,
+   "expected": 29,
+   "predicted": 29,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 24,
+   "expected": 19,
+   "predicted": 19,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 25,
+   "expected": 12,
+   "predicted": 12,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 26,
+   "expected": 21,
+   "predicted": 21,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 27,
+   "expected": 14,
+   "predicted": 14,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 28,
+   "expected": 28,
+   "predicted": 28,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 29,
+   "expected": 5,
+   "predicted": 5,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 30,
+   "expected": 24,
+   "predicted": 24,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 0,
+   "state": 31,
+   "expected": 26,
+   "predicted": 26,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 0,
+   "expected": 2,
+   "predicted": 2,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 1,
+   "expected": 7,
+   "predicted": 7,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 2,
+   "expected": 3,
+   "predicted": 3,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 3,
+   "expected": 23,
+   "predicted": 23,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 4,
+   "expected": 8,
+   "predicted": 8,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 5,
+   "expected": 28,
+   "predicted": 28,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 6,
+   "expected": 31,
+   "predicted": 31,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 7,
+   "expected": 4,
+   "predicted": 4,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 8,
+   "expected": 24,
+   "predicted": 24,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 9,
+   "expected": 26,
+   "predicted": 26,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 10,
+   "expected": 15,
+   "predicted": 15,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 11,
+   "expected": 17,
+   "predicted": 17,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 12,
+   "expected": 30,
+   "predicted": 30,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 13,
+   "expected": 12,
+   "predicted": 12,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 14,
+   "expected": 16,
+   "predicted": 16,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 15,
+   "expected": 22,
+   "predicted": 22,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 16,
+   "expected": 29,
+   "predicted": 29,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 17,
+   "expected": 14,
+   "predicted": 14,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 18,
+   "expected": 19,
+   "predicted": 19,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 19,
+   "expected": 1,
+   "predicted": 1,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 20,
+   "expected": 20,
+   "predicted": 20,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 21,
+   "expected": 10,
+   "predicted": 10,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 22,
+   "expected": 13,
+   "predicted": 13,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 23,
+   "expected": 6,
+   "predicted": 6,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 24,
+   "expected": 9,
+   "predicted": 9,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 25,
+   "expected": 25,
+   "predicted": 25,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 26,
+   "expected": 18,
+   "predicted": 18,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 27,
+   "expected": 5,
+   "predicted": 5,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 28,
+   "expected": 21,
+   "predicted": 21,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 29,
+   "expected": 27,
+   "predicted": 27,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 30,
+   "expected": 0,
+   "predicted": 0,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 1,
+   "state": 31,
+   "expected": 11,
+   "predicted": 11,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 0,
+   "expected": 16,
+   "predicted": 16,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 1,
+   "expected": 6,
+   "predicted": 6,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 2,
+   "expected": 13,
+   "predicted": 13,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 3,
+   "expected": 5,
+   "predicted": 5,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 4,
+   "expected": 8,
+   "predicted": 8,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 5,
+   "expected": 10,
+   "predicted": 10,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 6,
+   "expected": 22,
+   "predicted": 22,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 7,
+   "expected": 3,
+   "predicted": 3,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 8,
+   "expected": 2,
+   "predicted": 2,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 9,
+   "expected": 20,
+   "predicted": 20,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 10,
+   "expected": 31,
+   "predicted": 31,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 11,
+   "expected": 27,
+   "predicted": 27,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 12,
+   "expected": 19,
+   "predicted": 19,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 13,
+   "expected": 21,
+   "predicted": 21,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 14,
+   "expected": 15,
+   "predicted": 15,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 15,
+   "expected": 7,
+   "predicted": 7,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 16,
+   "expected": 14,
+   "predicted": 14,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 17,
+   "expected": 0,
+   "predicted": 0,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 18,
+   "expected": 26,
+   "predicted": 26,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 19,
+   "expected": 9,
+   "predicted": 9,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 20,
+   "expected": 24,
+   "predicted": 24,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 21,
+   "expected": 11,
+   "predicted": 11,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 22,
+   "expected": 30,
+   "predicted": 30,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 23,
+   "expected": 18,
+   "predicted": 18,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 24,
+   "expected": 29,
+   "predicted": 29,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 25,
+   "expected": 17,
+   "predicted": 17,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 26,
+   "expected": 12,
+   "predicted": 12,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 27,
+   "expected": 1,
+   "predicted": 1,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 28,
+   "expected": 28,
+   "predicted": 28,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 29,
+   "expected": 25,
+   "predicted": 25,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 30,
+   "expected": 23,
+   "predicted": 23,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 2,
+   "state": 31,
+   "expected": 4,
+   "predicted": 4,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 0,
+   "expected": 9,
+   "predicted": 9,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 1,
+   "expected": 12,
+   "predicted": 12,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 2,
+   "expected": 14,
+   "predicted": 14,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 3,
+   "expected": 29,
+   "predicted": 29,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 4,
+   "expected": 28,
+   "predicted": 28,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 5,
+   "expected": 7,
+   "predicted": 7,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 6,
+   "expected": 0,
+   "predicted": 0,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 7,
+   "expected": 25,
+   "predicted": 25,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 8,
+   "expected": 10,
+   "predicted": 10,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 9,
+   "expected": 31,
+   "predicted": 31,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 10,
+   "expected": 2,
+   "predicted": 2,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 11,
+   "expected": 23,
+   "predicted": 23,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 12,
+   "expected": 17,
+   "predicted": 17,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 13,
+   "expected": 18,
+   "predicted": 18,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 14,
+   "expected": 20,
+   "predicted": 20,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 15,
+   "expected": 27,
+   "predicted": 27,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 16,
+   "expected": 8,
+   "predicted": 8,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 17,
+   "expected": 13,
+   "predicted": 13,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 18,
+   "expected": 30,
+   "predicted": 30,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 19,
+   "expected": 3,
+   "predicted": 3,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 20,
+   "expected": 5,
+   "predicted": 5,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 21,
+   "expected": 26,
+   "predicted": 26,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 22,
+   "expected": 22,
+   "predicted": 22,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 23,
+   "expected": 24,
+   "predicted": 24,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 24,
+   "expected": 11,
+   "predicted": 11,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 25,
+   "expected": 6,
+   "predicted": 6,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 26,
+   "expected": 1,
+   "predicted": 1,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 27,
+   "expected": 21,
+   "predicted": 21,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 28,
+   "expected": 15,
+   "predicted": 15,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 29,
+   "expected": 16,
+   "predicted": 16,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 30,
+   "expected": 19,
+   "predicted": 19,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 3,
+   "state": 31,
+   "expected": 4,
+   "predicted": 4,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 0,
+   "expected": 4,
+   "predicted": 4,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 1,
+   "expected": 9,
+   "predicted": 9,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 2,
+   "expected": 31,
+   "predicted": 31,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 3,
+   "expected": 3,
+   "predicted": 3,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 4,
+   "expected": 7,
+   "predicted": 7,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 5,
+   "expected": 16,
+   "predicted": 16,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 6,
+   "expected": 26,
+   "predicted": 26,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 7,
+   "expected": 30,
+   "predicted": 30,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 8,
+   "expected": 21,
+   "predicted": 21,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 9,
+   "expected": 27,
+   "predicted": 27,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 10,
+   "expected": 11,
+   "predicted": 11,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 11,
+   "expected": 5,
+   "predicted": 5,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 12,
+   "expected": 23,
+   "predicted": 23,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 13,
+   "expected": 18,
+   "predicted": 18,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 14,
+   "expected": 22,
+   "predicted": 22,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 15,
+   "expected": 17,
+   "predicted": 17,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 16,
+   "expected": 6,
+   "predicted": 6,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 17,
+   "expected": 13,
+   "predicted": 13,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 18,
+   "expected": 8,
+   "predicted": 8,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 19,
+   "expected": 0,
+   "predicted": 0,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 20,
+   "expected": 15,
+   "predicted": 15,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 21,
+   "expected": 24,
+   "predicted": 24,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 22,
+   "expected": 1,
+   "predicted": 1,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 23,
+   "expected": 10,
+   "predicted": 10,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 24,
+   "expected": 25,
+   "predicted": 25,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 25,
+   "expected": 20,
+   "predicted": 20,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 26,
+   "expected": 28,
+   "predicted": 28,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 27,
+   "expected": 29,
+   "predicted": 29,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 28,
+   "expected": 19,
+   "predicted": 19,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 29,
+   "expected": 14,
+   "predicted": 14,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 30,
+   "expected": 12,
+   "predicted": 12,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 4,
+   "state": 31,
+   "expected": 2,
+   "predicted": 2,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 0,
+   "expected": 18,
+   "predicted": 18,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 1,
+   "expected": 13,
+   "predicted": 13,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 2,
+   "expected": 22,
+   "predicted": 22,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 3,
+   "expected": 2,
+   "predicted": 2,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 4,
+   "expected": 0,
+   "predicted": 0,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 5,
+   "expected": 15,
+   "predicted": 15,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 6,
+   "expected": 24,
+   "predicted": 24,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 7,
+   "expected": 8,
+   "predicted": 8,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 8,
+   "expected": 21,
+   "predicted": 21,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 9,
+   "expected": 16,
+   "predicted": 16,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 10,
+   "expected": 5,
+   "predicted": 5,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 11,
+   "expected": 30,
+   "predicted": 30,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 12,
+   "expected": 9,
+   "predicted": 9,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 13,
+   "expected": 14,
+   "predicted": 14,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 14,
+   "expected": 23,
+   "predicted": 23,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 15,
+   "expected": 4,
+   "predicted": 4,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 16,
+   "expected": 11,
+   "predicted": 11,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 17,
+   "expected": 7,
+   "predicted": 7,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 18,
+   "expected": 25,
+   "predicted": 25,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 19,
+   "expected": 17,
+   "predicted": 17,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 20,
+   "expected": 3,
+   "predicted": 3,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 21,
+   "expected": 1,
+   "predicted": 1,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 22,
+   "expected": 19,
+   "predicted": 19,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 23,
+   "expected": 31,
+   "predicted": 31,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 24,
+   "expected": 29,
+   "predicted": 29,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 25,
+   "expected": 28,
+   "predicted": 28,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 26,
+   "expected": 27,
+   "predicted": 27,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 27,
+   "expected": 20,
+   "predicted": 20,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 28,
+   "expected": 10,
+   "predicted": 10,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 29,
+   "expected": 6,
+   "predicted": 6,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 30,
+   "expected": 26,
+   "predicted": 26,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 5,
+   "state": 31,
+   "expected": 12,
+   "predicted": 12,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 0,
+   "expected": 9,
+   "predicted": 9,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 1,
+   "expected": 6,
+   "predicted": 6,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 2,
+   "expected": 22,
+   "predicted": 22,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 3,
+   "expected": 13,
+   "predicted": 13,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 4,
+   "expected": 17,
+   "predicted": 17,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 5,
+   "expected": 14,
+   "predicted": 14,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 6,
+   "expected": 2,
+   "predicted": 2,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 7,
+   "expected": 0,
+   "predicted": 0,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 8,
+   "expected": 16,
+   "predicted": 16,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 9,
+   "expected": 11,
+   "predicted": 11,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 10,
+   "expected": 4,
+   "predicted": 4,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 11,
+   "expected": 10,
+   "predicted": 10,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 12,
+   "expected": 26,
+   "predicted": 26,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 13,
+   "expected": 30,
+   "predicted": 30,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 14,
+   "expected": 5,
+   "predicted": 5,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 15,
+   "expected": 23,
+   "predicted": 23,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 16,
+   "expected": 24,
+   "predicted": 24,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 17,
+   "expected": 25,
+   "predicted": 25,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 18,
+   "expected": 20,
+   "predicted": 20,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 19,
+   "expected": 12,
+   "predicted": 12,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 20,
+   "expected": 21,
+   "predicted": 21,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 21,
+   "expected": 8,
+   "predicted": 8,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 22,
+   "expected": 15,
+   "predicted": 15,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 23,
+   "expected": 29,
+   "predicted": 29,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 24,
+   "expected": 19,
+   "predicted": 19,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 25,
+   "expected": 31,
+   "predicted": 31,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 26,
+   "expected": 7,
+   "predicted": 7,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 27,
+   "expected": 3,
+   "predicted": 3,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 28,
+   "expected": 27,
+   "predicted": 27,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 29,
+   "expected": 28,
+   "predicted": 28,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 30,
+   "expected": 1,
+   "predicted": 1,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 6,
+   "state": 31,
+   "expected": 18,
+   "predicted": 18,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 0,
+   "expected": 10,
+   "predicted": 10,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 1,
+   "expected": 16,
+   "predicted": 16,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 2,
+   "expected": 15,
+   "predicted": 15,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 3,
+   "expected": 31,
+   "predicted": 31,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 4,
+   "expected": 0,
+   "predicted": 0,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 5,
+   "expected": 27,
+   "predicted": 27,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 6,
+   "expected": 2,
+   "predicted": 2,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 7,
+   "expected": 23,
+   "predicted": 23,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 8,
+   "expected": 13,
+   "predicted": 13,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 9,
+   "expected": 28,
+   "predicted": 28,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 10,
+   "expected": 1,
+   "predicted": 1,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 11,
+   "expected": 29,
+   "predicted": 29,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 12,
+   "expected": 30,
+   "predicted": 30,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 13,
+   "expected": 8,
+   "predicted": 8,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 14,
+   "expected": 19,
+   "predicted": 19,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 15,
+   "expected": 18,
+   "predicted": 18,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 16,
+   "expected": 24,
+   "predicted": 24,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 17,
+   "expected": 20,
+   "predicted": 20,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 18,
+   "expected": 17,
+   "predicted": 17,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 19,
+   "expected": 4,
+   "predicted": 4,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 20,
+   "expected": 25,
+   "predicted": 25,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 21,
+   "expected": 7,
+   "predicted": 7,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 22,
+   "expected": 21,
+   "predicted": 21,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 23,
+   "expected": 3,
+   "predicted": 3,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 24,
+   "expected": 14,
+   "predicted": 14,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 25,
+   "expected": 5,
+   "predicted": 5,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 26,
+   "expected": 6,
+   "predicted": 6,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 27,
+   "expected": 11,
+   "predicted": 11,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 28,
+   "expected": 12,
+   "predicted": 12,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 29,
+   "expected": 26,
+   "predicted": 26,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 30,
+   "expected": 9,
+   "predicted": 9,
+   "correct": true,
+   "reject": null
+  },
+  {
+   "op_id": 7,
+   "state": 31,
+   "expected": 22,
+   "predicted": 22,
+   "correct": true,
+   "reject": null
+  }
+ ],
+ "summary": {
+  "n": 256,
+  "n_correct": 256,
+  "accuracy": 1.0,
+  "n_reject": 0,
+  "reject_reasons": []
+ }
+}

@@ -218,3 +218,27 @@ This section preserves the original reported results above and records audit cor
 - **E6:** code/raw indicate shared system; text incorrectly says private_frame.
 - **Hypotheses:** H1-H7 labels here do not match original `HYPOTHESES.md`; original hypotheses were not redefined.
 - See `experiments/aether-x001/AUDIT.md` and `experiments/aether-x001/results/aggregated/audit_evidence.json`.
+
+---
+
+## Addendum — Stage D + X002 (2026-12-08)
+
+- **Stage D (PRRT routing)** failed its frozen scientific continuation
+  criteria at commit `13603cf0060ddbddb2d2aea25d509b3d68ab71ea`.
+  PRRT is deprioritized; Stage E was **not** executed. Parameter-matched
+  GRU, Tied2, fixed-routing and uniform dense-mixture controls are
+  preserved as future routing controls. This negative result is
+  retained as historical evidence; no budget was escalated to chase it.
+- **X002 (`experiments/aether-x002/`)** supersedes X001's communication
+  claims with a genuine byte boundary: G0 23/23 protocol tests pass;
+  G1 256/256 transitions on the discrete condition (all seeds); G2
+  same-codebook replacements (1/4/8) preserve performance,
+  incompatible-codebook packets abstain 256/256, genuinely-wrong
+  operations score 15/256; G3 long chains (L8–L1024) through a
+  separate-process worker are exact (1.000 final accuracy, all
+  lengths/seeds/conditions). X001's own records above are unchanged
+  and remain historical only. See `experiments/aether-x002/RESULTS.md`.
+- **Claim status:** reliable finite-state neural interoperability over
+  serialized packets is now evidenced. Superiority over symbolic
+  computation is **not** claimed (256 B exact table dominates on
+  cost); generalization beyond memorized transitions is untested.

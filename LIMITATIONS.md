@@ -120,3 +120,17 @@
 - A controlled measurement framework for independent module composition.
 - Quantitative failure modes: alignment bottleneck, length collapse, codebook structure sensitivity.
 - Reproducible baselines for future protocol/architecture improvements.
+
+---
+
+## Addendum — X002 scope limits (2026-12-08)
+
+These apply to `experiments/aether-x002/` (full text there in
+`LIMITATIONS.md`): interoperability is conditional on a shared frozen
+codebook; the 32-state benchmark is fully enumerated in training, so
+exactness is finite-state memorization composed by induction, not
+generalization; the different-codebook adapter score (0.833) is
+in-sample; G3 continuous conditions re-snap per hop via the driver's
+index reconstruction; transport is local pipes, not a network. The
+Stage D PRRT negative result and the prohibition on budget escalation
+stand. No superiority over symbolic computation is claimed anywhere.
