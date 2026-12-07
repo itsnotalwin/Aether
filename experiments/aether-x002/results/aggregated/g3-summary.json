@@ -1,0 +1,1221 @@
+{
+ "task": "perm32",
+ "lengths": [
+  8,
+  32,
+  128,
+  256,
+  512,
+  1024
+ ],
+ "n_programs_per_length": 10,
+ "seeds": {
+  "0": {
+   "train_seconds": 29.62,
+   "repr_id": 3199944633,
+   "codebook_bytes_fp32": 4096,
+   "payload_bytes_per_hop": {
+    "fp32": 64,
+    "int8": 20,
+    "int4": 12,
+    "discrete": 1
+   },
+   "packet_overhead_bytes": 28,
+   "conditions": {
+    "fp32": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 736.0,
+       "ser_s_mean": 6.720000000000001e-05,
+       "des_s_mean": 0.00011960000000000001,
+       "total_s_mean": 0.3223417,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 2944.0,
+       "ser_s_mean": 0.0002523,
+       "des_s_mean": 0.00044689999999999997,
+       "total_s_mean": 0.007547100000000001,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 11776.0,
+       "ser_s_mean": 0.0010423,
+       "des_s_mean": 0.0018445999999999996,
+       "total_s_mean": 0.0313535,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 23552.0,
+       "ser_s_mean": 0.0022128,
+       "des_s_mean": 0.003939000000000001,
+       "total_s_mean": 0.061522299999999995,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 47104.0,
+       "ser_s_mean": 0.0045841,
+       "des_s_mean": 0.0083531,
+       "total_s_mean": 0.12341120000000003,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 94208.0,
+       "ser_s_mean": 0.0086795,
+       "des_s_mean": 0.015118300000000001,
+       "total_s_mean": 0.2398314,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 8.23
+    },
+    "fp32_correct": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 736.0,
+       "ser_s_mean": 6.630000000000001e-05,
+       "des_s_mean": 0.0002344,
+       "total_s_mean": 0.33760519999999994,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 2944.0,
+       "ser_s_mean": 0.00026950000000000005,
+       "des_s_mean": 0.0009658,
+       "total_s_mean": 0.0077369000000000005,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 11776.0,
+       "ser_s_mean": 0.0010961,
+       "des_s_mean": 0.0037712,
+       "total_s_mean": 0.0319807,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 23552.0,
+       "ser_s_mean": 0.0022105,
+       "des_s_mean": 0.007939100000000001,
+       "total_s_mean": 0.06273310000000001,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 47104.0,
+       "ser_s_mean": 0.0044616,
+       "des_s_mean": 0.016265599999999998,
+       "total_s_mean": 0.1266047,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 94208.0,
+       "ser_s_mean": 0.008813999999999999,
+       "des_s_mean": 0.0316786,
+       "total_s_mean": 0.25623830000000003,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 8.59
+    },
+    "int8": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 384.0,
+       "ser_s_mean": 0.0003934,
+       "des_s_mean": 0.0001894,
+       "total_s_mean": 0.3178145,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 1536.0,
+       "ser_s_mean": 0.0008523,
+       "des_s_mean": 0.000703,
+       "total_s_mean": 0.0093101,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 6144.0,
+       "ser_s_mean": 0.0035039,
+       "des_s_mean": 0.0030026999999999996,
+       "total_s_mean": 0.0399127,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 12288.0,
+       "ser_s_mean": 0.006978099999999999,
+       "des_s_mean": 0.005951699999999999,
+       "total_s_mean": 0.07981809999999999,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 24576.0,
+       "ser_s_mean": 0.013766400000000002,
+       "des_s_mean": 0.0117375,
+       "total_s_mean": 0.15626230000000002,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 49152.0,
+       "ser_s_mean": 0.028506399999999998,
+       "des_s_mean": 0.024243900000000002,
+       "total_s_mean": 0.31906880000000004,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 9.7
+    },
+    "int4": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 320.0,
+       "ser_s_mean": 0.0003594,
+       "des_s_mean": 0.0003497,
+       "total_s_mean": 0.300374,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 1280.0,
+       "ser_s_mean": 0.0011361,
+       "des_s_mean": 0.0014053000000000002,
+       "total_s_mean": 0.011522300000000001,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 5120.0,
+       "ser_s_mean": 0.0045346,
+       "des_s_mean": 0.0054415,
+       "total_s_mean": 0.047178399999999995,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 10240.0,
+       "ser_s_mean": 0.0089321,
+       "des_s_mean": 0.010744800000000002,
+       "total_s_mean": 0.096099,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 20480.0,
+       "ser_s_mean": 0.0199147,
+       "des_s_mean": 0.023433100000000002,
+       "total_s_mean": 0.19939140000000002,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 40960.0,
+       "ser_s_mean": 0.0357672,
+       "des_s_mean": 0.0435171,
+       "total_s_mean": 0.3737992,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 10.64
+    },
+    "discrete": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 232.0,
+       "ser_s_mean": 0.00010839999999999999,
+       "des_s_mean": 0.000133,
+       "total_s_mean": 0.34209839999999997,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 928.0,
+       "ser_s_mean": 0.00039440000000000005,
+       "des_s_mean": 0.00046259999999999997,
+       "total_s_mean": 0.0079463,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 3712.0,
+       "ser_s_mean": 0.0016708,
+       "des_s_mean": 0.0020535,
+       "total_s_mean": 0.0335277,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 7424.0,
+       "ser_s_mean": 0.0034877000000000007,
+       "des_s_mean": 0.004087800000000001,
+       "total_s_mean": 0.0705354,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 14848.0,
+       "ser_s_mean": 0.0063617000000000005,
+       "des_s_mean": 0.007702099999999999,
+       "total_s_mean": 0.1364707,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 29696.0,
+       "ser_s_mean": 0.013309999999999999,
+       "des_s_mean": 0.0158723,
+       "total_s_mean": 0.2751678000000001,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 9.01
+    },
+    "symbolic": {
+     "note": "exact lookup, 256B table; cost in G1 block"
+    }
+   }
+  },
+  "1": {
+   "train_seconds": 15.79,
+   "repr_id": 4192716429,
+   "codebook_bytes_fp32": 4096,
+   "payload_bytes_per_hop": {
+    "fp32": 64,
+    "int8": 20,
+    "int4": 12,
+    "discrete": 1
+   },
+   "packet_overhead_bytes": 28,
+   "conditions": {
+    "fp32": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 736.0,
+       "ser_s_mean": 6.78e-05,
+       "des_s_mean": 0.00011949999999999999,
+       "total_s_mean": 0.30658479999999994,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 2944.0,
+       "ser_s_mean": 0.0002745,
+       "des_s_mean": 0.0005042,
+       "total_s_mean": 0.007389700000000001,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 11776.0,
+       "ser_s_mean": 0.0011298,
+       "des_s_mean": 0.0019563000000000002,
+       "total_s_mean": 0.0293054,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 23552.0,
+       "ser_s_mean": 0.0022606,
+       "des_s_mean": 0.0039984,
+       "total_s_mean": 0.0591688,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 47104.0,
+       "ser_s_mean": 0.0043621,
+       "des_s_mean": 0.007636399999999999,
+       "total_s_mean": 0.11832709999999999,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 94208.0,
+       "ser_s_mean": 0.0087269,
+       "des_s_mean": 0.015743200000000002,
+       "total_s_mean": 0.2518913,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 8.07
+    },
+    "fp32_correct": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 736.0,
+       "ser_s_mean": 7.29e-05,
+       "des_s_mean": 0.0002435,
+       "total_s_mean": 0.2985626,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 2944.0,
+       "ser_s_mean": 0.00026609999999999996,
+       "des_s_mean": 0.0009539,
+       "total_s_mean": 0.0087576,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 11776.0,
+       "ser_s_mean": 0.0010585,
+       "des_s_mean": 0.003914599999999999,
+       "total_s_mean": 0.0334362,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 23552.0,
+       "ser_s_mean": 0.0021297,
+       "des_s_mean": 0.007687200000000001,
+       "total_s_mean": 0.06493059999999999,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 47104.0,
+       "ser_s_mean": 0.004404300000000001,
+       "des_s_mean": 0.0158112,
+       "total_s_mean": 0.1300906,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 94208.0,
+       "ser_s_mean": 0.008503,
+       "des_s_mean": 0.029881500000000005,
+       "total_s_mean": 0.2538081,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 8.24
+    },
+    "int8": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 384.0,
+       "ser_s_mean": 0.00023129999999999998,
+       "des_s_mean": 0.0001944,
+       "total_s_mean": 0.317789,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 1536.0,
+       "ser_s_mean": 0.0008959999999999999,
+       "des_s_mean": 0.0007461000000000001,
+       "total_s_mean": 0.0092475,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 6144.0,
+       "ser_s_mean": 0.0035976000000000007,
+       "des_s_mean": 0.0031652,
+       "total_s_mean": 0.03891409999999999,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 12288.0,
+       "ser_s_mean": 0.0075045,
+       "des_s_mean": 0.0062191,
+       "total_s_mean": 0.07915019999999999,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 24576.0,
+       "ser_s_mean": 0.014669900000000003,
+       "des_s_mean": 0.012587300000000001,
+       "total_s_mean": 0.1564092,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 49152.0,
+       "ser_s_mean": 0.03221929999999999,
+       "des_s_mean": 0.027214899999999997,
+       "total_s_mean": 0.3451209,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 9.78
+    },
+    "int4": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 320.0,
+       "ser_s_mean": 0.00026759999999999995,
+       "des_s_mean": 0.00034250000000000003,
+       "total_s_mean": 0.3074719,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 1280.0,
+       "ser_s_mean": 0.0010141,
+       "des_s_mean": 0.0012362,
+       "total_s_mean": 0.011125,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 5120.0,
+       "ser_s_mean": 0.004124499999999999,
+       "des_s_mean": 0.004935300000000001,
+       "total_s_mean": 0.0438778,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 10240.0,
+       "ser_s_mean": 0.0083135,
+       "des_s_mean": 0.0099385,
+       "total_s_mean": 0.08803129999999999,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 20480.0,
+       "ser_s_mean": 0.017888,
+       "des_s_mean": 0.0214649,
+       "total_s_mean": 0.1868876,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 40960.0,
+       "ser_s_mean": 0.0380481,
+       "des_s_mean": 0.0465369,
+       "total_s_mean": 0.40013709999999997,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 10.79
+    },
+    "discrete": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 232.0,
+       "ser_s_mean": 0.00012090000000000002,
+       "des_s_mean": 0.00010790000000000001,
+       "total_s_mean": 0.31837800000000005,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 928.0,
+       "ser_s_mean": 0.00039979999999999996,
+       "des_s_mean": 0.00046159999999999994,
+       "total_s_mean": 0.0073617000000000005,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 3712.0,
+       "ser_s_mean": 0.0015532999999999999,
+       "des_s_mean": 0.0017795000000000003,
+       "total_s_mean": 0.0290766,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 7424.0,
+       "ser_s_mean": 0.0031630000000000004,
+       "des_s_mean": 0.0036298999999999997,
+       "total_s_mean": 0.06002890000000001,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 14848.0,
+       "ser_s_mean": 0.0062956,
+       "des_s_mean": 0.007324200000000001,
+       "total_s_mean": 0.12442729999999999,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 29696.0,
+       "ser_s_mean": 0.0129565,
+       "des_s_mean": 0.0153311,
+       "total_s_mean": 0.25394320000000004,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 8.32
+    },
+    "symbolic": {
+     "note": "exact lookup, 256B table; cost in G1 block"
+    }
+   }
+  },
+  "2": {
+   "train_seconds": 15.77,
+   "repr_id": 747990582,
+   "codebook_bytes_fp32": 4096,
+   "payload_bytes_per_hop": {
+    "fp32": 64,
+    "int8": 20,
+    "int4": 12,
+    "discrete": 1
+   },
+   "packet_overhead_bytes": 28,
+   "conditions": {
+    "fp32": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 736.0,
+       "ser_s_mean": 6.47e-05,
+       "des_s_mean": 0.0001369,
+       "total_s_mean": 0.29793049999999993,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 2944.0,
+       "ser_s_mean": 0.000266,
+       "des_s_mean": 0.0004757,
+       "total_s_mean": 0.0076443,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 11776.0,
+       "ser_s_mean": 0.001049,
+       "des_s_mean": 0.0018499999999999999,
+       "total_s_mean": 0.0293055,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 23552.0,
+       "ser_s_mean": 0.0020828,
+       "des_s_mean": 0.0037162000000000002,
+       "total_s_mean": 0.0596114,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 47104.0,
+       "ser_s_mean": 0.004214,
+       "des_s_mean": 0.0074652,
+       "total_s_mean": 0.12075119999999999,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 94208.0,
+       "ser_s_mean": 0.0084624,
+       "des_s_mean": 0.015053,
+       "total_s_mean": 0.24386889999999997,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 7.94
+    },
+    "fp32_correct": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 736.0,
+       "ser_s_mean": 6.5e-05,
+       "des_s_mean": 0.00022969999999999995,
+       "total_s_mean": 0.3119371999999999,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 2944.0,
+       "ser_s_mean": 0.0002556999999999999,
+       "des_s_mean": 0.0009366999999999998,
+       "total_s_mean": 0.0079843,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 11776.0,
+       "ser_s_mean": 0.0010534000000000001,
+       "des_s_mean": 0.0037072,
+       "total_s_mean": 0.0318381,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 23552.0,
+       "ser_s_mean": 0.0020727,
+       "des_s_mean": 0.007483899999999999,
+       "total_s_mean": 0.062206399999999995,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 47104.0,
+       "ser_s_mean": 0.004161,
+       "des_s_mean": 0.014877099999999999,
+       "total_s_mean": 0.12570769999999998,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 94208.0,
+       "ser_s_mean": 0.008585800000000001,
+       "des_s_mean": 0.030305199999999997,
+       "total_s_mean": 0.2538508,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 8.26
+    },
+    "int8": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 384.0,
+       "ser_s_mean": 0.0002144,
+       "des_s_mean": 0.0001846,
+       "total_s_mean": 0.3028424,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 1536.0,
+       "ser_s_mean": 0.0008428,
+       "des_s_mean": 0.0007078,
+       "total_s_mean": 0.0093752,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 6144.0,
+       "ser_s_mean": 0.0038854,
+       "des_s_mean": 0.0032397999999999997,
+       "total_s_mean": 0.0431807,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 12288.0,
+       "ser_s_mean": 0.0083953,
+       "des_s_mean": 0.0069314,
+       "total_s_mean": 0.0869335,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 24576.0,
+       "ser_s_mean": 0.0142822,
+       "des_s_mean": 0.012063100000000002,
+       "total_s_mean": 0.1561383,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 49152.0,
+       "ser_s_mean": 0.0271992,
+       "des_s_mean": 0.0230243,
+       "total_s_mean": 0.30750299999999997,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 9.38
+    },
+    "int4": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 320.0,
+       "ser_s_mean": 0.00028829999999999996,
+       "des_s_mean": 0.00033430000000000005,
+       "total_s_mean": 0.29946340000000005,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 1280.0,
+       "ser_s_mean": 0.0012057,
+       "des_s_mean": 0.0014839000000000002,
+       "total_s_mean": 0.0119686,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 5120.0,
+       "ser_s_mean": 0.004700499999999999,
+       "des_s_mean": 0.0054397000000000004,
+       "total_s_mean": 0.047652299999999995,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 10240.0,
+       "ser_s_mean": 0.008478099999999999,
+       "des_s_mean": 0.0103443,
+       "total_s_mean": 0.0902558,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 20480.0,
+       "ser_s_mean": 0.016637199999999998,
+       "des_s_mean": 0.020073700000000003,
+       "total_s_mean": 0.1775712,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 40960.0,
+       "ser_s_mean": 0.034307199999999996,
+       "des_s_mean": 0.0410226,
+       "total_s_mean": 0.36255329999999997,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 10.21
+    },
+    "discrete": {
+     "per_length": {
+      "8": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 8.0,
+       "transmitted_bytes_mean": 232.0,
+       "ser_s_mean": 0.00010639999999999998,
+       "des_s_mean": 0.00011640000000000001,
+       "total_s_mean": 0.3158433,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "32": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 32.0,
+       "transmitted_bytes_mean": 928.0,
+       "ser_s_mean": 0.0003901,
+       "des_s_mean": 0.0004704,
+       "total_s_mean": 0.0078547,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "128": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 128.0,
+       "transmitted_bytes_mean": 3712.0,
+       "ser_s_mean": 0.0014967,
+       "des_s_mean": 0.0017315999999999998,
+       "total_s_mean": 0.0296168,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "256": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 256.0,
+       "transmitted_bytes_mean": 7424.0,
+       "ser_s_mean": 0.0029788,
+       "des_s_mean": 0.0034615,
+       "total_s_mean": 0.060575699999999996,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "512": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 512.0,
+       "transmitted_bytes_mean": 14848.0,
+       "ser_s_mean": 0.006292000000000001,
+       "des_s_mean": 0.0071859,
+       "total_s_mean": 0.12710780000000002,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      },
+      "1024": {
+       "n_programs": 10,
+       "final_accuracy": 1.0,
+       "per_hop_accuracy": 1.0,
+       "first_error_mean": 1024.0,
+       "transmitted_bytes_mean": 29696.0,
+       "ser_s_mean": 0.0124785,
+       "des_s_mean": 0.0143901,
+       "total_s_mean": 0.2541356,
+       "reject_program_count": 0,
+       "abstain_rate": 0.0
+      }
+     },
+     "seconds": 8.28
+    },
+    "symbolic": {
+     "note": "exact lookup, 256B table; cost in G1 block"
+    }
+   }
+  }
+ },
+ "total_seconds": 196.76
+}

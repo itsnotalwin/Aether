@@ -1,0 +1,69 @@
+[
+ {
+  "validation": {
+   "task": "perm32",
+   "family": "random_permutation",
+   "n_states": 32,
+   "n_ops": 8,
+   "bijections": true,
+   "distinct_ops": true,
+   "identity_ops": 0,
+   "noncommuting_pairs": 28,
+   "total_pairs": 28,
+   "order_sensitivity_length4": 0.94925,
+   "solver_agreement": 1.0,
+   "transitive_group_action": true,
+   "top_cycles": [
+    [
+     19,
+     8,
+     2,
+     2,
+     1
+    ],
+    [
+     21,
+     9,
+     1,
+     1
+    ],
+    [
+     31,
+     1
+    ],
+    [
+     28,
+     3,
+     1
+    ],
+    [
+     14,
+     9,
+     6,
+     2,
+     1
+    ],
+    [
+     21,
+     8,
+     3
+    ],
+    [
+     18,
+     12,
+     2
+    ],
+    [
+     12,
+     8,
+     6,
+     4,
+     2
+    ]
+   ]
+  },
+  "config_id": "61d808dda8d2ebcb",
+  "git_commit": "1ac3bf6c958f3c9364c883dafcbccc50ff230afb",
+  "torch_version": "2.15.0+cpu"
+ }
+]

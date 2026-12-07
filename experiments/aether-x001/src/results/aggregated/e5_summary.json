@@ -1,0 +1,227 @@
+{
+ "perm32_d16_fp32_n0.0_snapFalse": {
+  "n_seeds": 3,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "end_to_end": {
+   "1": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "4": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "8": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "16": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "32": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "64": {
+    "mean": 0.09895833333333333,
+    "std": 0.009830513587592123
+   },
+   "128": {
+    "mean": 0.03125,
+    "std": 0.013531646934131853
+   }
+  },
+  "payload_bytes": {
+   "format": "fp32",
+   "payload_bytes": 64,
+   "payload_bits_theory": 512,
+   "header_bytes": 9,
+   "total_bytes": 73
+  }
+ },
+ "perm32_d16_discrete_n0.0_snapFalse": {
+  "n_seeds": 3,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "end_to_end": {
+   "1": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "4": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "8": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "16": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "32": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "64": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "128": {
+    "mean": 1.0,
+    "std": 0.0
+   }
+  },
+  "payload_bytes": {
+   "format": "discrete",
+   "payload_bytes": 1,
+   "payload_bits_theory": 5,
+   "header_bytes": 9,
+   "total_bytes": 10
+  }
+ },
+ "perm32_d16_header_only_n0.0_snapFalse": {
+  "n_seeds": 3,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "end_to_end": {
+   "1": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "4": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "8": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "16": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "32": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "64": {
+    "mean": 0.10026041666666667,
+    "std": 0.011933790872280834
+   },
+   "128": {
+    "mean": 0.028645833333333332,
+    "std": 0.00813150781041458
+   }
+  },
+  "payload_bytes": {
+   "format": "header_only",
+   "payload_bytes": 0,
+   "payload_bits_theory": 0,
+   "header_bytes": 9,
+   "total_bytes": 9
+  }
+ },
+ "perm32_d16_int4_n0.0_snapFalse": {
+  "n_seeds": 3,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "end_to_end": {
+   "1": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "4": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "8": {
+    "mean": 0.9505208333333334,
+    "std": 0.026009094212810127
+   },
+   "16": {
+    "mean": 0.18098958333333334,
+    "std": 0.06493467520724834
+   },
+   "32": {
+    "mean": 0.029947916666666668,
+    "std": 0.004510548978043952
+   },
+   "64": {
+    "mean": 0.029947916666666668,
+    "std": 0.009830513587592122
+   },
+   "128": {
+    "mean": 0.024739583333333332,
+    "std": 0.002255274489021976
+   }
+  },
+  "payload_bytes": {
+   "format": "int4",
+   "payload_bytes": 12,
+   "payload_bits_theory": 64,
+   "header_bytes": 9,
+   "total_bytes": 21
+  }
+ },
+ "perm32_d16_int8_n0.0_snapFalse": {
+  "n_seeds": 3,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "end_to_end": {
+   "1": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "4": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "8": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "16": {
+    "mean": 0.9674479166666666,
+    "std": 0.005966895436140417
+   },
+   "32": {
+    "mean": 0.06640625,
+    "std": 0.010334966058846057
+   },
+   "64": {
+    "mean": 0.036458333333333336,
+    "std": 0.004510548978043952
+   },
+   "128": {
+    "mean": 0.04296875,
+    "std": 0.015625
+   }
+  },
+  "payload_bytes": {
+   "format": "int8",
+   "payload_bytes": 20,
+   "payload_bits_theory": 128,
+   "header_bytes": 9,
+   "total_bytes": 29
+  }
+ }
+}

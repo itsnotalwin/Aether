@@ -1,0 +1,84 @@
+{
+  "phase_b": {
+    "status": "complete",
+    "checkpoints": "official X002 preserved checkpoints, no retraining",
+    "total_seconds": 140.08,
+    "conditions": 7,
+    "lengths": [8, 32, 128, 1024],
+    "programs_per_length": 10,
+    "seeds": [0, 1, 2]
+  },
+  "phase_e": {
+    "status": "complete_gate_failed",
+    "seeds": [0, 1, 2],
+    "runtime_s_by_seed": [155.6, 148.0, 139.9],
+    "device": "CPU",
+    "torch_threads": 1,
+    "steps_per_module": 3000,
+    "d3_probe_steps": 1500
+  },
+  "phases_f_g": {
+    "status": "not_run_by_gate",
+    "reason": "No architecture passed the frozen Phase E per-seed-minimum gate."
+  },
+  "resource_comparison": {
+    "D1_full_state": {
+      "representation_storage_bytes_fp64": 262144,
+      "module_storage_bytes_total_fp32": 267264,
+      "total_storage_bytes": 529408,
+      "params_total": 66816,
+      "per_op_flops": 16384,
+      "validation_complete_mean": 0.0005,
+      "test_complete_mean": 0.0002
+    },
+    "D2_factored": {
+      "representation_storage_bytes_fp64": 4096,
+      "module_storage_bytes_total_fp32": 267264,
+      "total_storage_bytes": 271360,
+      "params_total": 66816,
+      "per_op_flops": 16384,
+      "validation_complete_mean": 0.7368,
+      "test_complete_mean": 0.7424
+    },
+    "D3_learned_factored_joint": {
+      "representation_storage_bytes_fp64": 4096,
+      "module_storage_bytes_total_fp32": 267264,
+      "total_storage_bytes": 271360,
+      "params_total": 66816,
+      "per_op_flops": 16384,
+      "probe_module_params_not_counted_as_deployed_module": 8352,
+      "validation_complete_mean": 0.7524,
+      "test_complete_mean": 0.7511
+    },
+    "D4_joint": {
+      "representation_storage_bytes_fp64": 4096,
+      "module_storage_bytes_fp32": 37504,
+      "total_storage_bytes": 41600,
+      "params": 9376,
+      "per_op_flops": 18432,
+      "validation_complete_mean": 0.6884,
+      "test_complete_mean": 0.6884
+    },
+    "D5_symbolic": {
+      "representation_storage_bytes": 0,
+      "module_storage_bytes": 32,
+      "total_storage_bytes": 32,
+      "params": 0,
+      "per_op_flops": "formula_scalar_operations_only",
+      "validation_complete_mean": 1.0,
+      "test_complete_mean": 1.0
+    }
+  },
+  "communication_accounting": {
+    "packet_header_bytes": 24,
+    "packet_crc_bytes": 4,
+    "packet_without_payload_bytes": 28,
+    "framing_prefix_each_direction_bytes": 4,
+    "round_trip_formula": "request_frame_4_plus_28_plus_payload + reply_frame_4_plus_28_plus_payload",
+    "fp32_payload_bytes_at_dim16": 64,
+    "int8_payload_bytes_at_dim16": 20,
+    "int4_payload_bytes_at_dim16": 12,
+    "discrete_payload_bytes": 1,
+    "note": "Phase B reports request, reply, and complete round-trip lengths including both framing prefixes."
+  }
+}

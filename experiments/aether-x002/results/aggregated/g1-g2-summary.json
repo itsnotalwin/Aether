@@ -1,0 +1,432 @@
+{
+ "task": "perm32",
+ "n_states": 32,
+ "n_ops": 8,
+ "op_differences_wrong_vs_correct": [
+  30,
+  29,
+  31,
+  31,
+  32,
+  31,
+  30,
+  27
+ ],
+ "seeds": {
+  "0": {
+   "train_seconds": 18.66,
+   "repr_id": 3199944633,
+   "costs": {
+    "latent_dim": 16,
+    "codebook_bytes_fp32": 4096,
+    "repr_id": 3199944633,
+    "symbolic_table_bytes": 256,
+    "params_per_module": 4240,
+    "params_total_neural": 33920,
+    "payload_bytes": {
+     "fp32": 64,
+     "int8": 20,
+     "int4": 12,
+     "discrete": 1
+    },
+    "packet_overhead_bytes": 28
+   },
+   "module_hashes": [
+    "602e59146d22a310f4e201542471ed0dc3c3dbea98c47c985a2729783b50ef90",
+    "9a9f9e4b906c2635ecb90ad700bb2d90a5808219b7de144c333739677ff16490",
+    "896992e62fbdef6be06762e1c05cc741028068e4ae9779c2705fa8e6093854bc",
+    "fe3d66d5c2814a76a5afcc8ce19733c96a456c44c115da9d09617e00ae4ff5b3",
+    "25264c272f8cea45dbd47af0d6d81c1aaac6c77be7b60b72cb4555f117aac74e",
+    "91d16cef2ad2b87ad51dbb7b9a3a01a1b1ff891909a592878c648b773a014b9b",
+    "cc029ca033134adfe9c2db7c63ddf67589cc5bb8ad44c2b494297d3b6263aca4",
+    "92d3a4daf35eac445f144e4875e17194bfba6ef3a4e0ea046c6f334445e58d5f"
+   ],
+   "conditions": {
+    "g1": {
+     "neural_shared_codebook": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "discrete": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "fp32": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "fp32_correct": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "symbolic": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": [],
+      "note": "exact lookup, 256B table"
+     }
+    },
+    "g2": {
+     "original": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "replace1_same_codebook": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "replace4_same_codebook": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "replace8_same_codebook": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "different_codebook_no_adapter": {
+      "n": 256,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "n_reject": 256,
+      "reject_reasons": [
+       "repr_id_mismatch"
+      ]
+     },
+     "different_codebook_with_adapter": {
+      "n": 256,
+      "n_correct": 224,
+      "accuracy": 0.875,
+      "n_reject": 0,
+      "reject_reasons": [],
+      "adapter_params": 272,
+      "adapter_bytes_fp32": 2176
+     },
+     "wrong_operation": {
+      "n": 256,
+      "n_correct": 15,
+      "accuracy": 0.05859375,
+      "n_reject": 0,
+      "reject_reasons": [],
+      "op_differences": [
+       30,
+       29,
+       31,
+       31,
+       32,
+       31,
+       30,
+       27
+      ]
+     }
+    }
+   },
+   "untouched_hashes_verified": true,
+   "seed_seconds": 49.39
+  },
+  "1": {
+   "train_seconds": 16.72,
+   "repr_id": 4192716429,
+   "costs": {
+    "latent_dim": 16,
+    "codebook_bytes_fp32": 4096,
+    "repr_id": 4192716429,
+    "symbolic_table_bytes": 256,
+    "params_per_module": 4240,
+    "params_total_neural": 33920,
+    "payload_bytes": {
+     "fp32": 64,
+     "int8": 20,
+     "int4": 12,
+     "discrete": 1
+    },
+    "packet_overhead_bytes": 28
+   },
+   "module_hashes": [
+    "c9bdaa06a64a04c420154d072be255eac50cb7985564de0f688e68b676e59db1",
+    "74695f79967864fbc1a78e34c7da256d4f0247d15912b6f42d4b77c9cc61c935",
+    "745361fc3fda2fa863de4c591a9d3e5204383591178ad781ce8c561d24b47717",
+    "729b2ee96b1b309af2cc328795320cf9a5c6eac0e7e7bfd37d0d68d79c3e8b19",
+    "5b3cb92b6102e520dbb032f8c4011d1645ececa4f777ca30abf6ce4aec3797d8",
+    "887c93e8f5690a9f7821b20f9982de8686e46e83a604f0d5be62340468c893a4",
+    "7fd3d7ad4ba0ea4011c904f8c3e59189d80778b8ccc4d55a6de717870873891f",
+    "562c038dc731295302c92bf3d0642a6685e528ee1a1bd170bbc68880a40b5cec"
+   ],
+   "conditions": {
+    "g1": {
+     "neural_shared_codebook": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "discrete": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "fp32": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "fp32_correct": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "symbolic": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": [],
+      "note": "exact lookup, 256B table"
+     }
+    },
+    "g2": {
+     "original": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "replace1_same_codebook": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "replace4_same_codebook": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "replace8_same_codebook": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "different_codebook_no_adapter": {
+      "n": 256,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "n_reject": 256,
+      "reject_reasons": [
+       "repr_id_mismatch"
+      ]
+     },
+     "different_codebook_with_adapter": {
+      "n": 256,
+      "n_correct": 208,
+      "accuracy": 0.8125,
+      "n_reject": 0,
+      "reject_reasons": [],
+      "adapter_params": 272,
+      "adapter_bytes_fp32": 2176
+     },
+     "wrong_operation": {
+      "n": 256,
+      "n_correct": 15,
+      "accuracy": 0.05859375,
+      "n_reject": 0,
+      "reject_reasons": [],
+      "op_differences": [
+       30,
+       29,
+       31,
+       31,
+       32,
+       31,
+       30,
+       27
+      ]
+     }
+    }
+   },
+   "untouched_hashes_verified": true,
+   "seed_seconds": 48.24
+  },
+  "2": {
+   "train_seconds": 17.27,
+   "repr_id": 747990582,
+   "costs": {
+    "latent_dim": 16,
+    "codebook_bytes_fp32": 4096,
+    "repr_id": 747990582,
+    "symbolic_table_bytes": 256,
+    "params_per_module": 4240,
+    "params_total_neural": 33920,
+    "payload_bytes": {
+     "fp32": 64,
+     "int8": 20,
+     "int4": 12,
+     "discrete": 1
+    },
+    "packet_overhead_bytes": 28
+   },
+   "module_hashes": [
+    "af8286890836da6cd364973eec4eaf9c2951aa9002b2b3e89ea96f6335d41bc5",
+    "e8ea986371e0dba3de4901291d3d6ee38625824fa52b9578e77e4ba42ddc24b4",
+    "93aaaa5a1bd08b0cceac9425e299c82cdde40ca9d952e61fd0ac74cbe253eb78",
+    "f6f64c33d0d29f4de63602a4e8001e851ab5cba35b9c5da8ad9cd98e49eca6bb",
+    "b57b1761a74d3cff164e2b53a7d903463d6c5303ef3b6b51e551dfa4315acae4",
+    "4413db3fad70b7ea3ff92367242658dce48edb4dd3569841106424788d4b327e",
+    "e7c1de9fd72844654379035ff17934cc85cf0d87c851e7e7a8fe39d0eb9e6929",
+    "ed51fafcd02a178b0450710777463b4a045e3f32b3a88c7ac245605c0c7753c9"
+   ],
+   "conditions": {
+    "g1": {
+     "neural_shared_codebook": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "discrete": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "fp32": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "fp32_correct": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "symbolic": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": [],
+      "note": "exact lookup, 256B table"
+     }
+    },
+    "g2": {
+     "original": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "replace1_same_codebook": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "replace4_same_codebook": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "replace8_same_codebook": {
+      "n": 256,
+      "n_correct": 256,
+      "accuracy": 1.0,
+      "n_reject": 0,
+      "reject_reasons": []
+     },
+     "different_codebook_no_adapter": {
+      "n": 256,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "n_reject": 256,
+      "reject_reasons": [
+       "repr_id_mismatch"
+      ]
+     },
+     "different_codebook_with_adapter": {
+      "n": 256,
+      "n_correct": 208,
+      "accuracy": 0.8125,
+      "n_reject": 0,
+      "reject_reasons": [],
+      "adapter_params": 272,
+      "adapter_bytes_fp32": 2176
+     },
+     "wrong_operation": {
+      "n": 256,
+      "n_correct": 15,
+      "accuracy": 0.05859375,
+      "n_reject": 0,
+      "reject_reasons": [],
+      "op_differences": [
+       30,
+       29,
+       31,
+       31,
+       32,
+       31,
+       30,
+       27
+      ]
+     }
+    }
+   },
+   "untouched_hashes_verified": true,
+   "seed_seconds": 52.31
+  }
+ },
+ "gates": {
+  "G1_all256_discrete_all_seeds": true,
+  "G2_replace8_preserves_and_diff_abstains_and_hashes_verified": true,
+  "adapter_condition_accuracy_mean": 0.8333,
+  "wrong_operation_accuracy_mean": 0.0586
+ },
+ "total_seconds": 149.98
+}
