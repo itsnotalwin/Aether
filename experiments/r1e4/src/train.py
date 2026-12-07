@@ -1,15 +1,22 @@
-"""Executable R1.E4 training/evaluation pipeline (Gate A).
+"""Executable R1.E4 training/evaluation pipeline (Gate A + Stage C v2).
 
 Determinism contract (single CPU thread):
 - Model init uses the global torch RNG under a saved/restored state, seeded by
   config["seed"], so building a model does not perturb the caller's RNG stream.
-- Training data comes from an independent torch.Generator seeded seed+10000.
-  Its state is persisted in checkpoints (runner.save_checkpoint) together with
-  a private random.Random(seed) instance, so resume is exact.
-- Evaluation uses a disjoint generator seeded seed+90000 and never touches the
-  training generator or the global RNG (except 'random' routing at inference,
-  which is a documented global-RNG consumer).
+- Training data comes from an independent torch.Generator seeded seed+10000;
+  its state is persisted in checkpoints together with a private
+  random.Random(seed) instance, so resume is exact.
+- Stochastic routing (architecture 'random') draws from a dedicated generator
+  seeded seed+20000 attached to the model; its state is persisted in
+  checkpoints (routing_generator_state) and restored on resume, so interrupted
+  random-routing runs resume bitwise.
+- Evaluation uses disjoint per-length generators (seed+90000+length*1000)
+  and a private routing generator (seed+80000+length*1000) attached only for
+  the eval block; the training routing RNG state is restored afterwards, so
+  evaluation can never perturb subsequent training.
 - Curriculum: length(step) = base + (step % cycle), frozen in the config.
+- Any non-finite training loss raises NonFiniteLoss; run_one records the run
+  as failed, never completed. Per-run checkpoints are written atomically.
 
 CLI example (from repo root):
   py -3 experiments/r1e4/src/train.py --architecture gru --task perm_s3 --steps 400
@@ -19,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import time
 from pathlib import Path
@@ -32,12 +40,20 @@ from resources import (analytical_accounting, measure_latency, process_memory,
 from runner import (ResultStore, load_checkpoint, run_one, save_checkpoint,
                     source_digest)
 from tasks import generate, get_task
+from verification import baseline_accuracies, eval_seed
 
 DATA_SEED_OFFSET = 10000
+ROUTING_SEED_OFFSET = 20000
 EVAL_SEED_OFFSET = 90000
+EVAL_ROUTING_SEED_OFFSET = 80000
 CURRICULUM_BASE = 4
 CURRICULUM_CYCLE = 5
 EVALUATION_PROTOCOL = "r1e4-eval-v1"
+STAGE_C_LENGTHS = (8, 16, 32, 64, 128)
+
+
+class NonFiniteLoss(RuntimeError):
+    """Raised on any non-finite training loss; run_one records it as failed."""
 
 
 def _routing_policy(architecture):
@@ -92,6 +108,32 @@ def make_config(architecture, task, seed, width=16, modules=4, hops=None, steps=
     }
 
 
+def make_screen_config(architecture, task, seed, source_commit="unknown"):
+    """Frozen Stage C v2 screening config (protocol stage-c-screening-v2).
+
+    Width 16, modules 4, hops 2 (tied1=1), 400 steps, batch 32, lr 0.003,
+    AdamW, cyclic lengths 4-8. Evaluation: 1024 paired examples at lengths
+    8/16/32/64/128. The width-16 GRU is a same-width baseline, NOT
+    parameter-matched (correction recorded in stage-c-screening-v2.json).
+    """
+    cfg = make_config(architecture, task, seed, width=16, modules=4, hops=2,
+                      steps=400, lr=0.003, batch_size=32,
+                      eval_examples=1024, eval_length=8,
+                      source_commit=source_commit)
+    cfg["evaluation"] = {
+        "examples_per_length": 1024,
+        "examples": 1024,
+        "length": 8,
+        "lengths": list(STAGE_C_LENGTHS),
+        "protocol": EVALUATION_PROTOCOL,
+        "screening_protocol": "stage-c-screening-v2",
+        "data_seed_by_length": {str(L): int(seed) + EVAL_SEED_OFFSET + int(L) * 1000
+                                  for L in STAGE_C_LENGTHS},
+    }
+    cfg["training"]["routing_seed_offset"] = ROUTING_SEED_OFFSET
+    return cfg
+
+
 def _build_seeded(architecture, spec, seed, width, modules, hops):
     saved = torch.get_rng_state()
     try:
@@ -101,19 +143,87 @@ def _build_seeded(architecture, spec, seed, width, modules, hops):
         torch.set_rng_state(saved)
 
 
+def _swap_routing_generator(model, seed, length):
+    """Attach a private eval routing generator; return (prev_gen, prev_state).
+
+    For PRRT models (set_routing_generator). The training routing generator
+    object is re-attached and its state restored by _restore_routing_generator,
+    so evaluation never perturbs the training stream.
+    """
+    if not hasattr(model, "set_routing_generator"):
+        return None, None
+    prev_gen = getattr(model, "routing_generator", None)
+    prev_state = prev_gen.get_state() if prev_gen is not None else None
+    eval_gen = torch.Generator().manual_seed(
+        int(seed) + EVAL_ROUTING_SEED_OFFSET + int(length) * 1000)
+    model.set_routing_generator(eval_gen)
+    return prev_gen, prev_state
+
+
+def _restore_routing_generator(model, prev_gen, prev_state):
+    if not hasattr(model, "set_routing_generator"):
+        return
+    if prev_gen is not None and prev_state is not None:
+        prev_gen.set_state(prev_state)
+    model.set_routing_generator(prev_gen)
+
+
 @torch.no_grad()
-def evaluate(model, task_name, n, length, seed):
+def evaluate(model, task_name, n, length, seed, routing_seed=None,
+             num_classes=None, return_counts=False):
+    """Evaluate on paired data (seed) with a private routing generator.
+
+    When routing_seed is given, a dedicated generator is attached for the
+    eval block and the previous generator/state is restored afterwards.
+    Returns accuracy dict; with return_counts also per-class counts and the
+    measured inference-mode expert invocations summed over the eval set.
+    """
     gen = torch.Generator().manual_seed(seed)
     model.eval()
-    correct, seen = 0, 0
-    while seen < n:
-        take = min(256, n - seen)
-        x, y = generate(task_name, take, length, gen, split="eval")
-        logits, _info = model(x)
-        correct += int((logits.argmax(-1) == y).sum().item())
-        seen += take
-    return {"accuracy": correct / max(1, n), "examples": int(n),
-            "length": int(length), "data_seed": int(seed)}
+    prev_gen = prev_state = None
+    swapped = False
+    if routing_seed is not None and hasattr(model, "set_routing_generator"):
+        prev_gen = getattr(model, "routing_generator", None)
+        prev_state = prev_gen.get_state() if prev_gen is not None else None
+        model.set_routing_generator(
+            torch.Generator().manual_seed(int(routing_seed)))
+        swapped = True
+    try:
+        correct, seen = 0, 0
+        per_class_correct, per_class_seen = {}, {}
+        invocations = 0
+        while seen < n:
+            take = min(256, n - seen)
+            x, y = generate(task_name, take, length, gen, split="eval")
+            logits, info = model(x)
+            pred = logits.argmax(-1)
+            correct += int((pred == y).sum().item())
+            if return_counts:
+                ev = info.get("expert_evaluations")
+                if torch.is_tensor(ev):
+                    invocations += int(ev.sum().item())
+                for c in range(int(num_classes or 0)):
+                    mask = y == c
+                    per_class_seen[c] = per_class_seen.get(c, 0) + int(mask.sum())
+                    per_class_correct[c] = (per_class_correct.get(c, 0)
+                                            + int((pred[mask] == c).sum()))
+            seen += take
+    finally:
+        if swapped:
+            if prev_state is not None and prev_gen is not None:
+                prev_gen.set_state(prev_state)
+            model.set_routing_generator(prev_gen)
+    result = {"accuracy": correct / max(1, n), "examples": int(n),
+              "length": int(length), "data_seed": int(seed)}
+    if return_counts:
+        result["per_class_accuracy"] = {
+            str(c): (per_class_correct.get(c, 0) / per_class_seen[c]
+                     if per_class_seen.get(c, 0) else 0.0)
+            for c in range(int(num_classes or 0))}
+        result["per_class_n"] = {str(c): int(per_class_seen.get(c, 0))
+                                  for c in range(int(num_classes or 0))}
+        result["expert_invocations_inference_total"] = int(invocations)
+    return result
 
 
 def overfit_check(task_name="perm_s3", architecture="gru", seed=0, width=16,
@@ -168,11 +278,15 @@ def train_run(config, store_root=None, checkpoint_path=None, resume_from=None,
                           config["modules"], config["hops"])
     py_rng = random.Random(seed)
     data_gen = torch.Generator().manual_seed(seed + DATA_SEED_OFFSET)
+    routing_gen = torch.Generator().manual_seed(seed + ROUTING_SEED_OFFSET)
+    if hasattr(model, "set_routing_generator"):
+        model.set_routing_generator(routing_gen)
     optimizer = torch.optim.AdamW(model.parameters(), lr=config["learning_rate"])
     step0 = 0
     if resume_from is not None:
         step0 = load_checkpoint(resume_from, config, model, optimizer,
-                                data_generator=data_gen, python_rng=py_rng)
+                                data_generator=data_gen, python_rng=py_rng,
+                                routing_generator=routing_gen)
     end = config["steps"] if max_steps_this_call is None else min(
         config["steps"], step0 + max_steps_this_call)
     curriculum = config.get("training", {}).get("curriculum", {})
@@ -180,6 +294,7 @@ def train_run(config, store_root=None, checkpoint_path=None, resume_from=None,
     eval_length = eval_cfg.get("length", 8)
 
     losses = []
+    train_invocations = 0
     started = time.perf_counter()
     for step in range(step0, end):
         length = _curriculum_length(step, curriculum, eval_length)
@@ -188,6 +303,13 @@ def train_run(config, store_root=None, checkpoint_path=None, resume_from=None,
         model.train()
         logits, _info = model(x)
         loss = F.cross_entropy(logits, y)
+        loss_value = float(loss.detach())
+        if not math.isfinite(loss_value):
+            raise NonFiniteLoss(
+                f"non-finite loss {loss_value!r} at step {step} "
+                f"(architecture={config['architecture']}, task={config['task']}, seed={seed})")
+        if torch.is_tensor(_info.get("expert_evaluations")):
+            train_invocations += int(_info["expert_evaluations"].sum().item())
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
@@ -195,32 +317,70 @@ def train_run(config, store_root=None, checkpoint_path=None, resume_from=None,
         losses.append(float(loss.detach()))
         if checkpoint_path and checkpoint_every and (step + 1) % checkpoint_every == 0:
             save_checkpoint(checkpoint_path, config, model, optimizer, step + 1,
-                            data_generator=data_gen, python_rng=py_rng)
+                            data_generator=data_gen, python_rng=py_rng,
+                            routing_generator=routing_gen)
     train_seconds = time.perf_counter() - started
     if checkpoint_path and (max_steps_this_call is not None or end == config["steps"]):
         save_checkpoint(checkpoint_path, config, model, optimizer, end,
-                        data_generator=data_gen, python_rng=py_rng)
+                        data_generator=data_gen, python_rng=py_rng,
+                        routing_generator=routing_gen)
 
-    eval_block = evaluate(model, config["task"], eval_cfg.get("examples", 1024),
-                          eval_length, eval_cfg.get("data_seed", seed + EVAL_SEED_OFFSET))
-    # Analytical accounting from one eval forward (estimates, not measurements).
-    analytical = None
+    # --- Evaluation: paired lengths 8/16/32/64/128 (Stage C v2) -------------
+    lengths = eval_cfg.get("lengths") or [eval_length]
+    examples = int(eval_cfg.get("examples_per_length", eval_cfg.get("examples", 1024)))
+    eval_by_length = {}
+    inference_invocations = 0
+    for L in lengths:
+        block = evaluate(
+            model, config["task"], examples, int(L), eval_seed(seed, int(L)),
+            routing_seed=seed + EVAL_ROUTING_SEED_OFFSET + int(L) * 1000,
+            num_classes=spec.num_classes, return_counts=True)
+        eval_by_length[str(int(L))] = block
+        inference_invocations += int(block.get("expert_invocations_inference_total", 0))
+    eval_block = eval_by_length.get(str(int(eval_length))) or next(iter(eval_by_length.values()))
+    baselines = baseline_accuracies(config["task"], seed, lengths, n=examples)
+
+    # --- Resource accounting: measured invocations + split MACs ------------
+    # Probe at eval_length with training=True and training=False separately.
+    # Dense soft/hard-STE training MACs are NEVER estimated from sparse
+    # inference counts. Routing generator is swapped to a private probe one
+    # and restored, so probes cannot perturb training RNG either.
+    analytical = {"training": None, "inference": None}
+    probe_x = None
     try:
         probe_gen = torch.Generator().manual_seed(seed + EVAL_SEED_OFFSET)
         probe_x, _probe_y = generate(config["task"], config["batch_size"],
                                      eval_length, probe_gen, split="eval")
-        model.eval()
-        with torch.no_grad():
-            _logits, info = model(probe_x)
-        analytical = analytical_accounting(model, info, config["batch_size"],
-                                           eval_length, spec.num_classes,
-                                           training=True)
+        prev_gen = getattr(model, "routing_generator", None) if hasattr(model, "set_routing_generator") else None
+        prev_state = prev_gen.get_state() if prev_gen is not None else None
+        if hasattr(model, "set_routing_generator"):
+            model.set_routing_generator(torch.Generator().manual_seed(seed + EVAL_ROUTING_SEED_OFFSET))
+        try:
+            model.train()
+            with torch.no_grad():
+                _logits_tr, info_tr = model(probe_x)
+            analytical["training"] = analytical_accounting(
+                model, info_tr, config["batch_size"], eval_length,
+                spec.num_classes, training=True)
+            model.eval()
+            with torch.no_grad():
+                _logits_inf, info_inf = model(probe_x)
+            analytical["inference"] = analytical_accounting(
+                model, info_inf, config["batch_size"], eval_length,
+                spec.num_classes, training=False)
+        finally:
+            if hasattr(model, "set_routing_generator"):
+                if prev_state is not None and prev_gen is not None:
+                    prev_gen.set_state(prev_state)
+                model.set_routing_generator(prev_gen)
     except Exception:
-        analytical = None
+        analytical = {"training": None, "inference": None}
     latency = None
     try:
-        latency = measure_latency(lambda: model(probe_x), warmup=1, iterations=3,
-                                  batch_size=config["batch_size"])
+        if probe_x is not None:
+            model.eval()
+            latency = measure_latency(lambda: model(probe_x), warmup=1, iterations=3,
+                                      batch_size=config["batch_size"])
     except Exception:
         latency = None
     try:
@@ -229,14 +389,19 @@ def train_run(config, store_root=None, checkpoint_path=None, resume_from=None,
         memory = None
     stride = max(1, max(1, len(losses)) // 200)
     metrics = {"accuracy": eval_block["accuracy"], "eval": eval_block,
+               "eval_by_length": eval_by_length, "baselines": baselines,
                "train_seconds": train_seconds,
                "loss_first": losses[0] if losses else None,
                "loss_last": losses[-1] if losses else None,
                "loss_trace": losses[::stride],
                "parameters": total_params(model),
-               "steps_completed": int(end), "resumed_from_step": int(step0)}
+               "steps_completed": int(end), "resumed_from_step": int(step0),
+               "expert_invocations_training_total": int(train_invocations),
+               "expert_invocations_inference_total": int(inference_invocations)}
     resources = {"train_seconds": train_seconds, "parameters": total_params(model),
                  "memory": memory, "latency": latency, "analytical": analytical,
+                 "expert_invocations_training": int(train_invocations),
+                 "expert_invocations_inference": int(inference_invocations),
                  "state_dict_bytes": state_dict_bytes(model),
                  "torch_threads": 1, "device": "cpu"}
     if store_root is not None:
@@ -264,6 +429,9 @@ def main(argv=None):
     parser.add_argument("--checkpoint", default=None)
     parser.add_argument("--resume", default=None)
     parser.add_argument("--checkpoint-every", type=int, default=None)
+    parser.add_argument("--screen", action="store_true",
+                        help="use the frozen Stage C v2 screening config "
+                             "(width 16, 400 steps, paired lengths 8-128)")
     parser.add_argument("--overfit", action="store_true",
                         help="run the tiny-batch overfit gate instead of training")
     args = parser.parse_args(argv)
@@ -273,12 +441,16 @@ def main(argv=None):
                                modules=args.modules, hops=args.hops)
         print(json.dumps(result, indent=1, sort_keys=True))
         return result
-    config = make_config(args.architecture, args.task, args.seed, width=args.width,
-                         modules=args.modules, hops=args.hops, steps=args.steps,
-                         lr=args.lr, batch_size=args.batch_size,
-                         eval_examples=args.eval_examples,
-                         eval_length=args.eval_length,
-                         source_commit=args.source_commit)
+    if args.screen:
+        config = make_screen_config(args.architecture, args.task, args.seed,
+                                    source_commit=args.source_commit)
+    else:
+        config = make_config(args.architecture, args.task, args.seed, width=args.width,
+                             modules=args.modules, hops=args.hops, steps=args.steps,
+                             lr=args.lr, batch_size=args.batch_size,
+                             eval_examples=args.eval_examples,
+                             eval_length=args.eval_length,
+                             source_commit=args.source_commit)
 
     def work(c):
         return train_run(c, checkpoint_path=args.checkpoint,

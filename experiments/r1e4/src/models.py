@@ -72,6 +72,14 @@ class PRRT(nn.Module):
             self.router_projection = None
         self.head = nn.Linear(width, spec.num_classes)
         self.route_entropy = None
+        # Dedicated RNG for stochastic (random) routing. None => legacy global
+        # RNG behaviour; the training pipeline always attaches a seeded
+        # generator so routing draws never consume the global stream.
+        self.routing_generator = None
+
+    def set_routing_generator(self, generator):
+        """Attach the dedicated RNG used for stochastic routing draws."""
+        self.routing_generator = generator
 
     def _scores(self, token, state):
         if self.router_input == "token_state":
@@ -115,7 +123,10 @@ class PRRT(nn.Module):
             nominal = (token_id.to(torch.long) * (h + 1) + t * self.hops + h) % m
             ids = _skip_unavailable(nominal, available)
         elif mode == "random":
-            ids = torch.rand(b, m, device=state.device).masked_fill(~available, -1).argmax(-1)
+            draws = (torch.rand(b, m, device=state.device, generator=self.routing_generator)
+                     if self.routing_generator is not None
+                     else torch.rand(b, m, device=state.device))
+            ids = draws.masked_fill(~available, -1).argmax(-1)
         else:
             raise ValueError(mode)
         ids = torch.where(valid, ids, torch.zeros_like(ids))

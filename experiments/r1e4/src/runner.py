@@ -209,7 +209,8 @@ class ResultStore:
                 "unexpected_records": len(set(found) - {run_id(c) for c in expected})}
 
 
-def save_checkpoint(path, config, model, optimizer, step, data_generator=None, python_rng=None):
+def save_checkpoint(path, config, model, optimizer, step, data_generator=None, python_rng=None,
+                    routing_generator=None):
     cfg = normalize_config(config)
     if not 0 <= step <= cfg["steps"]:
         raise ResumeMismatch("checkpoint step outside configured training budget")
@@ -217,11 +218,13 @@ def save_checkpoint(path, config, model, optimizer, step, data_generator=None, p
                "model": model.state_dict(), "optimizer": optimizer.state_dict(),
                "torch_rng_state": torch.get_rng_state(),
                "data_generator_state": data_generator.get_state() if data_generator is not None else None,
-               "python_rng_state": python_rng.getstate() if python_rng is not None else None}
+               "python_rng_state": python_rng.getstate() if python_rng is not None else None,
+               "routing_generator_state": routing_generator.get_state() if routing_generator is not None else None}
     _atomic_write(Path(path), lambda handle: torch.save(payload, handle))
 
 
-def load_checkpoint(path, config, model, optimizer, data_generator=None, python_rng=None):
+def load_checkpoint(path, config, model, optimizer, data_generator=None, python_rng=None,
+                    routing_generator=None):
     cfg = normalize_config(config)
     payload = torch.load(Path(path), map_location="cpu", weights_only=False)
     if payload.get("config_hash") != config_hash(cfg):
@@ -238,6 +241,11 @@ def load_checkpoint(path, config, model, optimizer, data_generator=None, python_
     python_state = payload.get("python_rng_state")
     if python_state is not None and python_rng is not None:
         python_rng.setstate(python_state)
+    routing_state = payload.get("routing_generator_state")
+    if routing_state is not None and routing_generator is not None:
+        routing_generator.set_state(routing_state)
+    if routing_generator is not None and hasattr(model, "set_routing_generator"):
+        model.set_routing_generator(routing_generator)
     return step
 
 
