@@ -1,0 +1,5 @@
+# R1.E4 source context
+
+Self-contained corrected research code. `tasks.py` defines versioned procedural benchmarks; `reference.py` independently solves them. `models.py` implements routing, recurrent, RIM-inspired and SCRB controls. `runner.py` canonicalizes configurations and writes atomic schema-validated results. `resources.py` separates analytical operation estimates from measured latency/memory. `evaluate.py`, `train.py` and `aggregate.py` execute and summarize frozen plans.
+
+Use only relative repository paths in public JSON. Do not import or modify R1.E3. Validate changes with `py -m unittest discover -s experiments/r1e4/tests -v` from the repository root. All random streams must be explicitly seeded and all evaluation protocol fields versioned.
