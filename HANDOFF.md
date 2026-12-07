@@ -195,3 +195,29 @@ gh pr create --base main --head research/aether-x-001 --title "AETHER-X001: Inde
 ## Contact / Context
 
 This work was conducted under the AETHER research program. See `EXPERIMENT-PLAN.md` for full protocol, `LIMITATIONS.md` for scope boundaries, `CONTRIBUTION.md` for positioning relative to prior art.
+
+---
+
+## Audit Addendum (2026-12-07, lead agent)
+
+**Audited PR head (before this audit commit):** `5fd51a481f2620aa23084efbcdfb70f6a7b98212` (PR #2, 13 markdown files only).  
+**This audit commit adds:** missing Python source (`experiments/aether-x001/src`), raw results (234 JSON), aggregated summaries (7 JSON), canonical copies under `experiments/aether-x001/results/`, and `AUDIT.md`/`audit_integrity.py`/`audit_evidence.json`.
+
+### Verified
+- SHA-256 hashes for the 15 source files listed above match the local files.
+- Raw counts: E1=1, E2=30, E3=80, E4=60, E5=15, E6=30, E8=18 (total 234). Aggregated E1/E2/E3/E4/E5/E6/E8 present.
+- E2/E3 private-vs-shared composition pattern is present in saved raw/aggregated results.
+
+### Corrections / Integrity Findings
+- **Header-only (E5) was an artifact:** `packets.quantize_dequantize()` returns the payload unchanged for `header_only` (and `fp32`), and `run_batch` passes the float payload through; only serialized size differs. A true zero/random payload ablation collapses to chance (~3%). Discrete/snap restores L=128 by per-hop codebook correction. The prior "header-only 100%" claim must not be read as "header carries state".
+- **L32->L64 collapse (E2/E5/diagnostic):** consistent with accumulated continuous drift; per-hop snap/discrete correction restores 100% through L=128 in diagnostic. Mechanism is partially explained, not fully proven as sole cause.
+- **E4 aggregation bug:** `aggregate.py` reported only L=1 for replacement. Raw files show wrong_perm/incompatible replacements collapse at L>=4 (e.g. wrong_perm seed0: L1=1.0, L4=0.0273, L32=0.0313, L64=0.0430; incompatible: L1=1.0, L4=0.0313, L8=0.0234). Same-convention replacement was only evaluated/reported at L=1. The previous "incompatible/wrong_perm preserve 100%" statement is incorrect beyond L=1.
+- **E6 label mismatch:** RESULTS/HANDOFF text says private_frame+50% coverage, but `run_e6` trains/evaluates shared modules and raw E6 files have no system field / show shared naming.
+- **Hypothesis relabeling:** RESULTS/HANDOFF H1-H7 labels do not match original `HYPOTHESES.md` H1-H7. Original hypotheses were not redefined here; see `experiments/aether-x001/AUDIT.md`.
+- **Not independently reproduced on clean machine; no checkpoints; no large rerun/grid launched.**
+
+### Classification
+- **Reported (saved):** E1-E6,E8 raw+aggregated metrics.
+- **Independently verified (this audit):** source hashes; file counts; code-path inspection; header-only artifact diagnostic; zero/random payload collapse; snap/discrete correction; E4 long-length collapse in raw.
+- **Partially supported:** shared-vs-private gap; adapter threshold for frame; same-convention replacement at L=1 only.
+- **Untested/unresolved:** E7; joint32 success; clean-machine repro; confirmatory fresh-seed rerun; long-length same-convention replacement; actual no-payload transport; distributed/GPU.

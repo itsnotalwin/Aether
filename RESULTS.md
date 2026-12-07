@@ -206,3 +206,15 @@
 | joint32 | — | 110,592 |
 
 All independent modules use identical architecture (MLP: 16→128→16 ≈ 3.3K params each).
+
+---
+
+## Audit Correction (2026-12-07)
+
+This section preserves the original reported results above and records audit corrections. No historical result files were modified.
+
+- **E5 header-only:** not a no-payload ablation (`quantize_dequantize` returns unchanged for `header_only`/`fp32`; payload tensor still used). True zero/random payload => chance. "Header-only 100%" is an artifact.
+- **E4 replacement:** aggregator reported L=1 only. Raw shows wrong_perm/incompatible collapse at L>=4; same-convention only evidenced at L=1. The table claiming wrong_perm/incompatible preserve 100% is misleading (L=1 only).
+- **E6:** code/raw indicate shared system; text incorrectly says private_frame.
+- **Hypotheses:** H1-H7 labels here do not match original `HYPOTHESES.md`; original hypotheses were not redefined.
+- See `experiments/aether-x001/AUDIT.md` and `experiments/aether-x001/results/aggregated/audit_evidence.json`.

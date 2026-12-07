@@ -1,0 +1,266 @@
+{
+ "perm32_d16_wrong_perm_1": {
+  "n_seeds": 5,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "baseline_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "replaced_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "delta_L1": {
+   "mean": 0.0,
+   "std": 0.0
+  }
+ },
+ "perm32_d16_wrong_perm_8": {
+  "n_seeds": 5,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "baseline_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "replaced_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "delta_L1": {
+   "mean": 0.0,
+   "std": 0.0
+  }
+ },
+ "perm32_d16_same_1": {
+  "n_seeds": 5,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "baseline_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "replaced_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "delta_L1": {
+   "mean": 0.0,
+   "std": 0.0
+  }
+ },
+ "perm32_d16_same_8": {
+  "n_seeds": 5,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "baseline_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "replaced_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "delta_L1": {
+   "mean": 0.0,
+   "std": 0.0
+  }
+ },
+ "perm32_d16_incompatible_8": {
+  "n_seeds": 5,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "baseline_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "replaced_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "delta_L1": {
+   "mean": 0.0,
+   "std": 0.0
+  }
+ },
+ "perm32_d16_incompatible_4": {
+  "n_seeds": 5,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "baseline_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "replaced_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "delta_L1": {
+   "mean": 0.0,
+   "std": 0.0
+  }
+ },
+ "perm32_d16_same_4": {
+  "n_seeds": 5,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "baseline_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "replaced_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "delta_L1": {
+   "mean": 0.0,
+   "std": 0.0
+  }
+ },
+ "perm32_d16_wrong_perm_4": {
+  "n_seeds": 5,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "baseline_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "replaced_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "delta_L1": {
+   "mean": 0.0,
+   "std": 0.0
+  }
+ },
+ "perm32_d16_incompatible_1": {
+  "n_seeds": 5,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "baseline_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "replaced_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "delta_L1": {
+   "mean": 0.0,
+   "std": 0.0
+  }
+ },
+ "perm32_d16_partial_coverage_1": {
+  "n_seeds": 5,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "baseline_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "replaced_L1": {
+   "mean": 0.98046875,
+   "std": 0.0
+  },
+  "delta_L1": {
+   "mean": -0.01953125,
+   "std": 0.0
+  }
+ },
+ "perm32_d16_partial_coverage_8": {
+  "n_seeds": 5,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "baseline_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "replaced_L1": {
+   "mean": 0.8046875,
+   "std": 0.0
+  },
+  "delta_L1": {
+   "mean": -0.1953125,
+   "std": 0.0
+  }
+ },
+ "perm32_d16_partial_coverage_4": {
+  "n_seeds": 5,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "baseline_L1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "replaced_L1": {
+   "mean": 0.9125,
+   "std": 0.005240784322265132
+  },
+  "delta_L1": {
+   "mean": -0.0875,
+   "std": 0.005240784322265133
+  }
+ }
+}

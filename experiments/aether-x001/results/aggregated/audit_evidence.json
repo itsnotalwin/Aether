@@ -1,0 +1,73 @@
+{
+  "audit_date": "2026-12-07",
+  "auditor": "lead (DeepSeek Harness agent)",
+  "audited_commit": "5fd51a481f2620aa23084efbcdfb70f6a7b98212",
+  "scope": "AETHER-X001 PR #2 completion/integrity audit",
+  "remote_pr": {
+    "repo": "itsnotalwin/Aether",
+    "pr": 2,
+    "head": "5fd51a481f2620aa23084efbcdfb70f6a7b98212"
+  },
+  "findings": {
+    "code_results_presence": {
+      "status": "issue_confirmed_then_fixed",
+      "detail": "PR #2 contained only 13 markdown files. Local worktree had untracked src code, 234 raw JSON results, 7 aggregated summaries, and diag scripts. These are committed in this audit commit."
+    },
+    "source_hash_verification": {
+      "status": "verified",
+      "detail": "SHA-256 hashes in HANDOFF.md matched local source files for all 15 listed src files (aggregate/diag1-5/evaluate/latent_codecs/models/packets/runner/smoke/systems/tasks/train)."
+    },
+    "experiment_counts": {
+      "status": "verified_with_caveats",
+      "detail": "234 raw JSON files present (E1=1,E2=30,E3=80,E4=60,E5=15,E6=30,E8=18). Aggregated summaries exist for E1/E2/E3/E4/E5/E6/E8. E7/joint32 not present as completed runs (joint32 noted failed in RESULTS)."
+    },
+    "header_only_100_percent": {
+      "status": "artifact_explained",
+      "detail": "header_only format is NOT a true payload ablation in this implementation. packets.quantize_dequantize() returns x unchanged for header_only (and fp32). NeuralSystem.run_batch passes the full float payload through; only the serialized byte count differs. Therefore header_only==fp32 in E5 (both 100% through L=32, collapse at L=64). A true ablation (zero/random constant payload) collapses to chance (~3%). Discrete format snaps to nearest codebook each hop (receiver-side correction), which explains its perfect L=128 score. FP32 snap also restores 100% at L=128.",
+      "evidence": "Independent diagnostic on shared perm32 d=16 seed0, 2000 steps: fp32==header_only at all lengths; zero/random payload gives chance; fp32_snap/header_only_snap/discrete give 100% at L=128."
+    },
+    "length_collapse_32_64": {
+      "status": "partially_explained",
+      "detail": "Collapse is due to accumulated representation drift without correction. Per-hop accuracy stays ~1.0 through ~L32 then degrades sharply (L64 hop40 ~0.97 -> hop52 ~0.47 -> hop64 ~0.05 in fp32). Explicit codebook snapping (snap=True) or discrete snapping restores 100% at L=128, confirming drift is correctable by per-hop quantization to valid codebook states. Root cause is uncorrected continuous error accumulation; not a task-definition failure."
+    },
+    "e4_aggregation_bug": {
+      "status": "issue_confirmed",
+      "detail": "RESULTS.md/HANDOFF claim E4 incompatible/wrong_perm replacements preserve 100%. Aggregator (agg_e4) reported only L=1 baseline/replaced/delta. Raw files contain all lengths: wrong_perm replacement collapses (L1=1.0, L4~0.03, L32~0.05, L64~0.03) and incompatible replacement collapses (L1=1.0, L4~0.03, L8~0.02, L32~0.03). Same-convention replacement is 100% at L=1 but was only evaluated/reported at L=1 by the runner/aggregator design; no long-length replacement evidence exists."
+    },
+    "hypotheses_reconciliation": {
+      "status": "issue_confirmed",
+      "detail": "HYPOTHESES.md defines H1-H7 (composition/compatibility/shared constraints/adapters/replacement/compact messages/training advantages). RESULTS.md reports a different H1-H7 set (private fails/shared short/joint degrades/linear adapters/random resists/MLP no better/replaceable works). This is a post-hoc relabeling. The evidence partially supports the original intent but the mapping is not 1:1."
+    },
+    "reported_vs_verified": {
+      "status": "mixed",
+      "reported": [
+        "E1-E6,E8 raw runs exist locally",
+        "source hashes match",
+        "private-vs-shared composition gap reproduced by saved results",
+        "adapter anchor threshold pattern present in E3"
+      ],
+      "independently_verified": [
+        "source hash match",
+        "raw file counts",
+        "header_only==fp32 artifact via code inspection + diagnostic run",
+        "zero/random payload collapse diagnostic",
+        "snap/discrete correction restores L=128",
+        "E4 wrong_perm/incompat collapse present in raw"
+      ],
+      "partially_supported": [
+        "H3 shared helps but confounded by shared codebook supervision (acknowledged)",
+        "H4 linear adapter recovers frame at 16 anchors (L=1-128 in saved E3) but only one task family/depth",
+        "H5 replacement only demonstrated at L=1; wrong_perm/incompat collapse at longer lengths but aggregation hid it"
+      ],
+      "untested_or_unresolved": [
+        "E7 coordination not executed",
+        "joint32 failed/not included",
+        "no GPU/distributed test",
+        "no independent reproduction on clean machine",
+        "no statistical confirmatory rerun with fresh seeds",
+        "no long-length same-convention replacement test",
+        "header_only as actual no-payload channel not tested"
+      ]
+    }
+  }
+}
