@@ -62,6 +62,20 @@ class RoutingSemanticsTests(unittest.TestCase):
             grads = [p.grad for p in model.router.parameters()]
             self.assertTrue(any(g is not None and float(g.abs().sum()) > 0 for g in grads), kind)
 
+    def test_deterministic_route_uses_current_token_id_not_embedding(self):
+        model = build_model("deterministic", spec(v=8, c=2), width=4, modules=4, hops=1).eval()
+        x = torch.tensor([[1, 2, 3, 4], [1, 5, 6, 7], [2, 2, 3, 4]])
+        with torch.no_grad():
+            _, info = model(x, return_trace=True)
+        routes = info["routes"]
+        for t, r in enumerate(routes):
+            expected = ((x[:, t].long() + t) % 4).tolist()
+            self.assertEqual(r.tolist(), expected, t)
+        with torch.no_grad():
+            model.emb.weight.add_(10.0)
+            _, info2 = model(x, return_trace=True)
+        self.assertTrue(all(torch.equal(a, b) for a, b in zip(routes, info2["routes"])))
+
     def test_fixed_visits_every_module_and_skips_unavailable(self):
         model = build_model("fixed", spec(), width=4, modules=4, hops=2).eval()
         _, info = model(torch.zeros(1, 8, dtype=torch.long), return_trace=True)

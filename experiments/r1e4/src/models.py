@@ -87,7 +87,7 @@ class PRRT(nn.Module):
         projected = self.router_projection(value)
         return self.router(projected)
 
-    def _route(self, token, state, available, t, h, training):
+    def _route(self, token, state, available, t, h, training, token_id=None):
         b, m = available.shape
         mode = self.route_mode
         routing = self.train_routing if training else self.inference_routing
@@ -108,7 +108,11 @@ class PRRT(nn.Module):
             nominal = torch.full((b,), (t * self.hops + h) % m, dtype=torch.long, device=state.device)
             ids = _skip_unavailable(nominal, available)
         elif mode == "deterministic":
-            nominal = (token * (h + 1) + t * self.hops + h) % m
+            # Deterministic routing uses the actual integer token identifier at the
+            # current sequence position (never an embedding coordinate).
+            if token_id is None:
+                raise ValueError("deterministic routing requires token_id")
+            nominal = (token_id.to(torch.long) * (h + 1) + t * self.hops + h) % m
             ids = _skip_unavailable(nominal, available)
         elif mode == "random":
             ids = torch.rand(b, m, device=state.device).masked_fill(~available, -1).argmax(-1)
@@ -147,8 +151,9 @@ class PRRT(nn.Module):
                     valid = available.any(-1)
                     newly_failed = active & ~valid
                     fallback |= newly_failed
-                    gates, ids, valid, hard = self._route(token[:, 0] if self.route_mode == "deterministic" else token,
-                                                          state, available, t, h, self.training)
+                    gates, ids, valid, hard = self._route(token,
+                                                          state, available, t, h, self.training,
+                                                          token_id=x[:, t])
                     soft_inference = self.route_mode == "learned" and not hard
                     candidates = []
                     for m, cell in enumerate(self.blocks):

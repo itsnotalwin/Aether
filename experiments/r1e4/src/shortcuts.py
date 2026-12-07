@@ -89,6 +89,10 @@ def shortcut_audit(task_name: str, n: int = 2000, length: int = 8,
     # A near-perfect order-independent predictor invalidates a proposed primary task.
     rejected = any(accuracies[k] >= 0.95 for k in
                    ("bag_naive_bayes", "length_only", "first_token", "last_token"))
+    best_order_independent = max(accuracies[k] for k in
+                                 ("bag_naive_bayes", "length_only", "first_token", "last_token"))
+    exact_solver_accuracy = 1.0 if reference["exact"] else 1.0 - reference["mismatches"] / max(1, n)
+    within_2pp_of_exact = best_order_independent >= exact_solver_accuracy - 0.02
     return {
         "task": task_name, "task_version": spec.version, "examples_per_split": n,
         "length": length, "eval_length": eval_length or length,
@@ -97,4 +101,9 @@ def shortcut_audit(task_name: str, n: int = 2000, length: int = 8,
         "shortcut_accuracy": accuracies,
         "shuffled_reference_label_agreement": shuffled,
         "order_independent_solver_rejection": rejected,
+        "majority_baseline_accuracy": accuracies["majority"],
+        "best_order_independent_shortcut_accuracy": best_order_independent,
+        "exact_solver_accuracy": exact_solver_accuracy,
+        "rejection_rule": "reject if any order-independent shortcut >= 0.95 OR within 0.02 of exact_solver_accuracy",
+        "order_sensitive": not (rejected or within_2pp_of_exact),
     }

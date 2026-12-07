@@ -2,6 +2,18 @@
 
 You are picking up the AETHER consolidation. Everything needed is in this folder; no prior conversation is required. **Do not run training until Experiments A–B gates in NEXT-EXPERIMENTS.md clear.**
 
+## Gate A status (2026-12-07) — supersedes "documentation correction" state above
+
+Gate A engineering readiness is complete on `research/deepseek-aether-001` (see `research/deepseek-gate-a/GATE-A-VALIDATION.md`):
+- Executable R1.E4 pipeline (`experiments/r1e4/src/train.py`): seeded init, cyclic-length curriculum, disjoint eval generator, `run_one`/`ResultStore` recording, CLI.
+- Deterministic routing fixed to the actual integer token ID at the current position (`models.py` `_route(..., token_id=x[:, t])`); it previously crashed (float embedding coordinate fed to `gather`). Regression test added.
+- Checkpoints now persist the independent data-generator (and python RNG) state; interrupted (step 5/12) vs uninterrupted training verified **bitwise identical** (params, final loss, eval accuracy). Regression tests added.
+- Stage-B reconciled in writing (`research/deepseek-gate-a/stage-b-audit-v1.json`): `perm_s3` **accepted** (prior HANDOFF rejection used an unstated threshold; under the frozen ≥95%/within-2pp rule all shortcuts ≈0.32–0.34, shuffled agreement 0.3415); `carry_chain` accepted but flagged (last-token shortcut 0.7545). `experiments/r1e4/HANDOFF.md` Stage-B table corrected.
+- Registry corrected (`research/deepseek-gate-a/REGISTRY-CORRECTIONS.md`): 300 `conf_*` R1.E3 records + aggregate changed `confirmatory: true → false` (originals record `"status": "exploratory"`; frozen 3,000-step protocol was never run); task/seed/architecture/steps populated from originals where present; X001 metadata populated from git-object records. No metadata invented.
+- Tests: 41/41 pass (36 pre-existing preserved + 5 new). Tiny-batch overfit gate passes (GRU and learned_soft_soft both reach 1.0 on the fixed 8-example batch).
+- Proposed screening config frozen for review, **not executed**: `research/deepseek-gate-a/stage-c-screening-v1.json` (8 architectures × 3 tasks × 3 seeds, 400 steps). **No Stage C or confirmatory training has been run.** Next step requires lead-researcher approval.
+- `AETHER-experimental-evidence.zip` was not present on this host when searched (Desktop/Downloads/Documents/Music/Pictures, depth 4); nothing was reconstructed. Manifest verification/integration pending owner supply of the file.
+
 ## State
 
 - Work lives on branch `research/consolidation-001` in `aether-repo`, stacked on `research/deepseek-aether-001` (`de419e8`). Upstream verified via `git ls-remote origin`: main `53e16eb`, deepseek `de419e8`, x001 `4c31a7a`. PRs #1/#2 OPEN and untouched.

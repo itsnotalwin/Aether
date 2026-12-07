@@ -1,0 +1,571 @@
+{
+ "audit_version": "stage-b-audit-v1",
+ "date": "2026-12-07",
+ "notes": [
+  "Decision: rejected iff existing order_independent_solver_rejection OR best_order_independent_shortcut_accuracy >= exact_solver_accuracy - 0.02.",
+  "carry_chain flagged: last_token accuracy from this run is recorded in shortcut_accuracy.last_token; pre-verified value 0.7545 at n=2000 seed=91000.",
+  "majority_baseline_accuracy is class-balance context only and plays no role in the rejection rule."
+ ],
+ "protocol": {
+  "eval_length": 8,
+  "eval_split": "eval",
+  "length": 8,
+  "n_per_split": 2000,
+  "seed": 91000,
+  "train_split": "train"
+ },
+ "reconciliation": "HANDOFF.md Stage-B table previously rejected perm_s3 (majority 38.3%, bag 32.4%) and carry_chain (majority 52.0%, bag 70.3%) on an unstated threshold. Under the frozen EXPERIMENT-PLAN rule (>=0.95 or within 2pp of exact solver), perm_s3 shortcuts are all ~0.32-0.34 and shuffled-label agreement is 0.3415 \u2014 the task IS genuinely order-sensitive (shuffling destroys the label) and no order-independent predictor approaches the exact solver; it is therefore ACCEPTED as an order-sensitive probe, correcting the HANDOFF table. carry_chain: last-token shortcut 0.7545 and shuffled agreement 0.664 \u2014 order matters strongly but a single-token shortcut captures 75%; it does not meet the >=0.95/within-2pp rejection rule, so it is ACCEPTED by the frozen rule but FLAGGED: results on carry_chain must be reported alongside the 0.7545 last-token baseline and it should not be a primary order-sensitivity probe.",
+ "rejection_rule": "reject if any order-independent shortcut (bag_naive_bayes, length_only, first_token, last_token) >= 0.95 OR within 0.02 of exact_solver_accuracy",
+ "source": {
+  "commit": "5aa0874ba62c1b277e8a7f2f8df9ca5644850b6f",
+  "note": "Audit executed at Gate A on research/deepseek-aether-001 working tree; shortcuts.py additive fields (majority_baseline_accuracy, best_order_independent_shortcut_accuracy, exact_solver_accuracy, rejection_rule, order_sensitive) are additive-only; existing rejection logic unchanged."
+ },
+ "summary": {
+  "accepted": [
+   "perm_s3",
+   "registers2",
+   "program",
+   "context",
+   "routing",
+   "carry_chain",
+   "add_width",
+   "modarith",
+   "multistep_arith",
+   "graph_walk"
+  ],
+  "rejected": []
+ },
+ "tasks": {
+  "add_width": {
+   "best_order_independent_shortcut_accuracy": 0.4995,
+   "class_balance": {
+    "counts": [
+     258,
+     767,
+     714,
+     261
+    ],
+    "frequencies": [
+     0.1289999932050705,
+     0.38350000977516174,
+     0.3569999933242798,
+     0.13050000369548798
+    ],
+    "max_frequency": 0.38350000977516174
+   },
+   "decision": "accepted",
+   "eval_length": 8,
+   "exact_solver_accuracy": 1.0,
+   "examples_per_split": 2000,
+   "length": 8,
+   "majority_baseline_accuracy": 0.3835,
+   "options": {},
+   "order_independent_solver_rejection": false,
+   "order_sensitive": true,
+   "reasons": [],
+   "reference": {
+    "exact": true,
+    "examples": 2000,
+    "examples_of_mismatch": [],
+    "mismatches": 0,
+    "task": "add_width"
+   },
+   "rejection_rule": "reject if any order-independent shortcut >= 0.95 OR within 0.02 of exact_solver_accuracy",
+   "shortcut_accuracy": {
+    "bag_naive_bayes": 0.494,
+    "first_token": 0.362,
+    "last_token": 0.4995,
+    "length_only": 0.3835,
+    "majority": 0.3835
+   },
+   "shuffled_reference_label_agreement": 0.4255,
+   "task": "add_width",
+   "task_version": "r1e4-task-v1"
+  },
+  "carry_chain": {
+   "best_order_independent_shortcut_accuracy": 0.7545,
+   "class_balance": {
+    "counts": [
+     1025,
+     975
+    ],
+    "frequencies": [
+     0.512499988079071,
+     0.48750001192092896
+    ],
+    "max_frequency": 0.512499988079071
+   },
+   "decision": "accepted",
+   "eval_length": 8,
+   "exact_solver_accuracy": 1.0,
+   "examples_per_split": 2000,
+   "flagged": true,
+   "length": 8,
+   "majority_baseline_accuracy": 0.5125,
+   "options": {},
+   "order_independent_solver_rejection": false,
+   "order_sensitive": true,
+   "reasons": [
+    "FLAGGED: last_token shortcut 0.7545 (pre-verified); accepted by frozen rule but must be reported alongside last-token baseline; not a primary order-sensitivity probe"
+   ],
+   "reference": {
+    "exact": true,
+    "examples": 2000,
+    "examples_of_mismatch": [],
+    "mismatches": 0,
+    "task": "carry_chain"
+   },
+   "rejection_rule": "reject if any order-independent shortcut >= 0.95 OR within 0.02 of exact_solver_accuracy",
+   "shortcut_accuracy": {
+    "bag_naive_bayes": 0.7135,
+    "first_token": 0.489,
+    "last_token": 0.7545,
+    "length_only": 0.5125,
+    "majority": 0.5125
+   },
+   "shuffled_reference_label_agreement": 0.664,
+   "task": "carry_chain",
+   "task_version": "r1e4-task-v1"
+  },
+  "context": {
+   "best_order_independent_shortcut_accuracy": 0.2935,
+   "class_balance": {
+    "counts": [
+     546,
+     426,
+     420,
+     385,
+     223
+    ],
+    "frequencies": [
+     0.27300000190734863,
+     0.21299999952316284,
+     0.20999999344348907,
+     0.19249999523162842,
+     0.11150000244379044
+    ],
+    "max_frequency": 0.27300000190734863
+   },
+   "decision": "accepted",
+   "eval_length": 8,
+   "exact_solver_accuracy": 1.0,
+   "examples_per_split": 2000,
+   "length": 8,
+   "majority_baseline_accuracy": 0.273,
+   "options": {},
+   "order_independent_solver_rejection": false,
+   "order_sensitive": true,
+   "reasons": [],
+   "reference": {
+    "exact": true,
+    "examples": 2000,
+    "examples_of_mismatch": [],
+    "mismatches": 0,
+    "task": "context"
+   },
+   "rejection_rule": "reject if any order-independent shortcut >= 0.95 OR within 0.02 of exact_solver_accuracy",
+   "shortcut_accuracy": {
+    "bag_naive_bayes": 0.2575,
+    "first_token": 0.2935,
+    "last_token": 0.2685,
+    "length_only": 0.273,
+    "majority": 0.273
+   },
+   "shuffled_reference_label_agreement": 0.415,
+   "task": "context",
+   "task_version": "r1e4-task-v1"
+  },
+  "graph_walk": {
+   "best_order_independent_shortcut_accuracy": 0.3005,
+   "class_balance": {
+    "counts": [
+     493,
+     500,
+     507,
+     500
+    ],
+    "frequencies": [
+     0.24650000035762787,
+     0.25,
+     0.2535000145435333,
+     0.25
+    ],
+    "max_frequency": 0.2535000145435333
+   },
+   "decision": "accepted",
+   "eval_length": 8,
+   "exact_solver_accuracy": 1.0,
+   "examples_per_split": 2000,
+   "length": 8,
+   "majority_baseline_accuracy": 0.2535,
+   "options": {},
+   "order_independent_solver_rejection": false,
+   "order_sensitive": true,
+   "reasons": [],
+   "reference": {
+    "exact": true,
+    "examples": 2000,
+    "examples_of_mismatch": [],
+    "mismatches": 0,
+    "task": "graph_walk"
+   },
+   "rejection_rule": "reject if any order-independent shortcut >= 0.95 OR within 0.02 of exact_solver_accuracy",
+   "shortcut_accuracy": {
+    "bag_naive_bayes": 0.3005,
+    "first_token": 0.262,
+    "last_token": 0.2535,
+    "length_only": 0.2535,
+    "majority": 0.2535
+   },
+   "shuffled_reference_label_agreement": 0.373,
+   "task": "graph_walk",
+   "task_version": "r1e4-task-v1"
+  },
+  "modarith": {
+   "best_order_independent_shortcut_accuracy": 0.311,
+   "class_balance": {
+    "counts": [
+     512,
+     253,
+     243,
+     229,
+     252,
+     244,
+     267
+    ],
+    "frequencies": [
+     0.25600001215934753,
+     0.1264999955892563,
+     0.12150000035762787,
+     0.1145000010728836,
+     0.12600000202655792,
+     0.12200000137090683,
+     0.13349999487400055
+    ],
+    "max_frequency": 0.25600001215934753
+   },
+   "decision": "accepted",
+   "eval_length": 8,
+   "exact_solver_accuracy": 1.0,
+   "examples_per_split": 2000,
+   "length": 8,
+   "majority_baseline_accuracy": 0.256,
+   "options": {},
+   "order_independent_solver_rejection": false,
+   "order_sensitive": true,
+   "reasons": [],
+   "reference": {
+    "exact": true,
+    "examples": 2000,
+    "examples_of_mismatch": [],
+    "mismatches": 0,
+    "task": "modarith"
+   },
+   "rejection_rule": "reject if any order-independent shortcut >= 0.95 OR within 0.02 of exact_solver_accuracy",
+   "shortcut_accuracy": {
+    "bag_naive_bayes": 0.257,
+    "first_token": 0.2435,
+    "last_token": 0.311,
+    "length_only": 0.256,
+    "majority": 0.256
+   },
+   "shuffled_reference_label_agreement": 0.207,
+   "task": "modarith",
+   "task_version": "r1e4-task-v1"
+  },
+  "multistep_arith": {
+   "best_order_independent_shortcut_accuracy": 0.219,
+   "class_balance": {
+    "counts": [
+     246,
+     257,
+     228,
+     162,
+     321,
+     159,
+     163,
+     257,
+     207
+    ],
+    "frequencies": [
+     0.12300000339746475,
+     0.12849999964237213,
+     0.11400000005960464,
+     0.08100000023841858,
+     0.16050000488758087,
+     0.0794999971985817,
+     0.08150000125169754,
+     0.12849999964237213,
+     0.10350000113248825
+    ],
+    "max_frequency": 0.16050000488758087
+   },
+   "decision": "accepted",
+   "eval_length": 8,
+   "exact_solver_accuracy": 1.0,
+   "examples_per_split": 2000,
+   "length": 8,
+   "majority_baseline_accuracy": 0.1605,
+   "options": {},
+   "order_independent_solver_rejection": false,
+   "order_sensitive": true,
+   "reasons": [],
+   "reference": {
+    "exact": true,
+    "examples": 2000,
+    "examples_of_mismatch": [],
+    "mismatches": 0,
+    "task": "multistep_arith"
+   },
+   "rejection_rule": "reject if any order-independent shortcut >= 0.95 OR within 0.02 of exact_solver_accuracy",
+   "shortcut_accuracy": {
+    "bag_naive_bayes": 0.164,
+    "first_token": 0.1535,
+    "last_token": 0.219,
+    "length_only": 0.1605,
+    "majority": 0.1605
+   },
+   "shuffled_reference_label_agreement": 0.1385,
+   "task": "multistep_arith",
+   "task_version": "r1e4-task-v1"
+  },
+  "perm_s3": {
+   "best_order_independent_shortcut_accuracy": 0.3385,
+   "class_balance": {
+    "counts": [
+     647,
+     684,
+     669
+    ],
+    "frequencies": [
+     0.32350000739097595,
+     0.34200000762939453,
+     0.3345000147819519
+    ],
+    "max_frequency": 0.34200000762939453
+   },
+   "decision": "accepted",
+   "eval_length": 8,
+   "exact_solver_accuracy": 1.0,
+   "examples_per_split": 2000,
+   "length": 8,
+   "majority_baseline_accuracy": 0.3235,
+   "options": {},
+   "order_independent_solver_rejection": false,
+   "order_sensitive": true,
+   "reasons": [],
+   "reference": {
+    "exact": true,
+    "examples": 2000,
+    "examples_of_mismatch": [],
+    "mismatches": 0,
+    "task": "perm_s3"
+   },
+   "rejection_rule": "reject if any order-independent shortcut >= 0.95 OR within 0.02 of exact_solver_accuracy",
+   "shortcut_accuracy": {
+    "bag_naive_bayes": 0.323,
+    "first_token": 0.3225,
+    "last_token": 0.3385,
+    "length_only": 0.3235,
+    "majority": 0.3235
+   },
+   "shuffled_reference_label_agreement": 0.3415,
+   "task": "perm_s3",
+   "task_version": "r1e4-task-v1"
+  },
+  "program": {
+   "best_order_independent_shortcut_accuracy": 0.194,
+   "class_balance": {
+    "counts": [
+     318,
+     216,
+     277,
+     206,
+     299,
+     224,
+     280,
+     180
+    ],
+    "frequencies": [
+     0.1589999943971634,
+     0.1080000028014183,
+     0.13850000500679016,
+     0.10300000011920929,
+     0.14949999749660492,
+     0.1120000034570694,
+     0.14000000059604645,
+     0.09000000357627869
+    ],
+    "max_frequency": 0.1589999943971634
+   },
+   "decision": "accepted",
+   "eval_length": 8,
+   "exact_solver_accuracy": 1.0,
+   "examples_per_split": 2000,
+   "length": 8,
+   "majority_baseline_accuracy": 0.159,
+   "options": {},
+   "order_independent_solver_rejection": false,
+   "order_sensitive": true,
+   "reasons": [],
+   "reference": {
+    "exact": true,
+    "examples": 2000,
+    "examples_of_mismatch": [],
+    "mismatches": 0,
+    "task": "program"
+   },
+   "rejection_rule": "reject if any order-independent shortcut >= 0.95 OR within 0.02 of exact_solver_accuracy",
+   "shortcut_accuracy": {
+    "bag_naive_bayes": 0.1515,
+    "first_token": 0.1605,
+    "last_token": 0.194,
+    "length_only": 0.159,
+    "majority": 0.159
+   },
+   "shuffled_reference_label_agreement": 0.1295,
+   "task": "program",
+   "task_version": "r1e4-task-v1"
+  },
+  "registers2": {
+   "best_order_independent_shortcut_accuracy": 0.222,
+   "class_balance": {
+    "counts": [
+     245,
+     98,
+     94,
+     81,
+     134,
+     301,
+     118,
+     48,
+     73,
+     169,
+     257,
+     65,
+     30,
+     49,
+     121,
+     117
+    ],
+    "frequencies": [
+     0.12250000238418579,
+     0.04899999871850014,
+     0.04699999839067459,
+     0.04050000011920929,
+     0.06700000166893005,
+     0.15049999952316284,
+     0.05900000035762787,
+     0.024000000208616257,
+     0.0364999994635582,
+     0.08449999988079071,
+     0.12849999964237213,
+     0.032499998807907104,
+     0.014999999664723873,
+     0.02449999935925007,
+     0.060499999672174454,
+     0.05849999934434891
+    ],
+    "max_frequency": 0.15049999952316284
+   },
+   "decision": "accepted",
+   "eval_length": 8,
+   "exact_solver_accuracy": 1.0,
+   "examples_per_split": 2000,
+   "length": 8,
+   "majority_baseline_accuracy": 0.1505,
+   "options": {},
+   "order_independent_solver_rejection": false,
+   "order_sensitive": true,
+   "reasons": [],
+   "reference": {
+    "exact": true,
+    "examples": 2000,
+    "examples_of_mismatch": [],
+    "mismatches": 0,
+    "task": "registers2"
+   },
+   "rejection_rule": "reject if any order-independent shortcut >= 0.95 OR within 0.02 of exact_solver_accuracy",
+   "shortcut_accuracy": {
+    "bag_naive_bayes": 0.173,
+    "first_token": 0.156,
+    "last_token": 0.222,
+    "length_only": 0.1505,
+    "majority": 0.1505
+   },
+   "shuffled_reference_label_agreement": 0.1395,
+   "task": "registers2",
+   "task_version": "r1e4-task-v1"
+  },
+  "routing": {
+   "best_order_independent_shortcut_accuracy": 0.07,
+   "class_balance": {
+    "counts": [
+     136,
+     126,
+     115,
+     123,
+     120,
+     125,
+     112,
+     124,
+     133,
+     127,
+     132,
+     129,
+     132,
+     117,
+     128,
+     121
+    ],
+    "frequencies": [
+     0.06800000369548798,
+     0.06300000101327896,
+     0.057500001043081284,
+     0.061500001698732376,
+     0.05999999865889549,
+     0.0625,
+     0.0560000017285347,
+     0.06199999898672104,
+     0.06650000065565109,
+     0.06350000202655792,
+     0.06599999964237213,
+     0.06449999660253525,
+     0.06599999964237213,
+     0.05849999934434891,
+     0.06400000303983688,
+     0.060499999672174454
+    ],
+    "max_frequency": 0.06800000369548798
+   },
+   "decision": "accepted",
+   "eval_length": 8,
+   "exact_solver_accuracy": 1.0,
+   "examples_per_split": 2000,
+   "length": 8,
+   "majority_baseline_accuracy": 0.066,
+   "options": {},
+   "order_independent_solver_rejection": false,
+   "order_sensitive": true,
+   "reasons": [],
+   "reference": {
+    "exact": true,
+    "examples": 2000,
+    "examples_of_mismatch": [],
+    "mismatches": 0,
+    "task": "routing"
+   },
+   "rejection_rule": "reject if any order-independent shortcut >= 0.95 OR within 0.02 of exact_solver_accuracy",
+   "shortcut_accuracy": {
+    "bag_naive_bayes": 0.065,
+    "first_token": 0.0605,
+    "last_token": 0.07,
+    "length_only": 0.066,
+    "majority": 0.066
+   },
+   "shuffled_reference_label_agreement": 0.1275,
+   "task": "routing",
+   "task_version": "r1e4-task-v1"
+  }
+ }
+}

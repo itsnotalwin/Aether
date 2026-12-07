@@ -128,6 +128,23 @@ class ResultStoreTests(unittest.TestCase):
                 load_checkpoint(path, config(steps=800), model, optimizer)
 
 
+    def test_checkpoint_persists_independent_data_generator(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            model = torch.nn.Linear(2, 1)
+            optimizer = torch.optim.SGD(model.parameters(), lr=.1)
+            gen = torch.Generator().manual_seed(1234)
+            _ = torch.rand(3, generator=gen)
+            path = Path(tmp) / "checkpoint.pt"
+            save_checkpoint(path, config(steps=400), model, optimizer, 200,
+                            data_generator=gen)
+            expected = torch.rand(2, generator=gen)
+            resumed = torch.Generator().manual_seed(999)
+            step = load_checkpoint(path, config(steps=400), model, optimizer,
+                                   data_generator=resumed)
+            self.assertEqual(step, 200)
+            self.assertTrue(torch.equal(torch.rand(2, generator=resumed), expected))
+
+
 class ResourceTests(unittest.TestCase):
     def test_latency_memory_and_storage(self):
         tensor = torch.ones(16, 16)

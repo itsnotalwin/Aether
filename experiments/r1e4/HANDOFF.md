@@ -76,16 +76,24 @@ Test breakdown:
 
 | Task | Majority | Bag Bayes | Length | Order-Sensitive Rejection |
 |---|---|---|---|---|
-| perm_s3 | 38.3% | 32.4% | 12.3% | ✅ Rejected |
+| perm_s3 | 38.3% | 32.4% | 12.3% | Accepted (Gate A reconciliation — see note below table) |
 | registers2 | 14.8% | 17.2% | 2.1% | ✅ Accepted |
 | program | 17.2% | 11.3% | 3.1% | ✅ Accepted |
 | context | 28.1% | 25.0% | 1.4% | ✅ Accepted |
 | routing | 6.3% | 6.6% | 0.8% | ✅ Accepted |
-| carry_chain | 52.0% | 70.3% | 12.4% | ✅ Rejected |
+| carry_chain | 52.0% | 70.3% | 12.4% | Accepted by frozen rule — FLAGGED (see note below table) |
 | add_width | 37.9% | 48.0% | 4.7% | ✅ Accepted |
 | modarith | 25.8% | 22.7% | 3.2% | ✅ Accepted |
 | multistep_arith | 11.0% | 15.6% | 1.9% | ✅ Accepted |
 | graph_walk | 21.5% | 32.0% | 3.8% | ✅ Accepted |
+
+> **Gate A reconciliation (2026-12-07):** the two Rejected verdicts above used an unstated
+> threshold. Under the frozen EXPERIMENT-PLAN rule (reject if any order-independent shortcut
+> >= 0.95 or within 0.02 of the exact solver), `perm_s3` shortcuts are all ~0.32-0.34 and
+> shuffled-label agreement is 0.3415 — the task IS genuinely order-sensitive and is ACCEPTED.
+> `carry_chain` (last-token shortcut 0.7545, shuffled agreement 0.664) is ACCEPTED by the
+> frozen rule but FLAGGED: report alongside the 0.7545 last-token baseline; not a primary
+> order-sensitivity probe. Machine-readable audit: `research/deepseek-gate-a/stage-b-audit-v1.json`.
 
 ### Reference Validation
 

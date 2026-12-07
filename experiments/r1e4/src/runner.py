@@ -209,17 +209,19 @@ class ResultStore:
                 "unexpected_records": len(set(found) - {run_id(c) for c in expected})}
 
 
-def save_checkpoint(path, config, model, optimizer, step):
+def save_checkpoint(path, config, model, optimizer, step, data_generator=None, python_rng=None):
     cfg = normalize_config(config)
     if not 0 <= step <= cfg["steps"]:
         raise ResumeMismatch("checkpoint step outside configured training budget")
     payload = {"config_hash": config_hash(cfg), "step": step,
                "model": model.state_dict(), "optimizer": optimizer.state_dict(),
-               "torch_rng_state": torch.get_rng_state()}
+               "torch_rng_state": torch.get_rng_state(),
+               "data_generator_state": data_generator.get_state() if data_generator is not None else None,
+               "python_rng_state": python_rng.getstate() if python_rng is not None else None}
     _atomic_write(Path(path), lambda handle: torch.save(payload, handle))
 
 
-def load_checkpoint(path, config, model, optimizer):
+def load_checkpoint(path, config, model, optimizer, data_generator=None, python_rng=None):
     cfg = normalize_config(config)
     payload = torch.load(Path(path), map_location="cpu", weights_only=False)
     if payload.get("config_hash") != config_hash(cfg):
@@ -230,6 +232,12 @@ def load_checkpoint(path, config, model, optimizer):
     model.load_state_dict(payload["model"])
     optimizer.load_state_dict(payload["optimizer"])
     torch.set_rng_state(payload["torch_rng_state"])
+    data_state = payload.get("data_generator_state")
+    if data_state is not None and data_generator is not None:
+        data_generator.set_state(data_state)
+    python_state = payload.get("python_rng_state")
+    if python_state is not None and python_rng is not None:
+        python_rng.setstate(python_state)
     return step
 
 
