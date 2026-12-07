@@ -4,7 +4,7 @@ Complete catalog of all experiments across both AETHER tracks.
 
 ## R1.E3 — Encoder-Free Packet-Routed Computation (deepseek-aether-001)
 
-**Status:** Complete (exploratory + confirmatory)
+**Status:** Exploratory + 1,200-step exploratory follow-up (NOT confirmatory; see CLAIM-EVIDENCE-MATRIX.md C-01)
 **Commit:** `66f3976` (R1.E3 complete)
 **PR:** #1 (OPEN)
 
@@ -15,7 +15,7 @@ Complete catalog of all experiments across both AETHER tracks.
 - **Architectures:** learned, learned_soft, fixed, random, scrb, gru, gru_matched, tied, tied_matched, rim
 - **Results:** 717 JSON files in `experiments/r1e3/results/`
 
-### Confirmatory Grid
+### Follow-up Grid (exploratory, 1,200 steps — frozen plan was 3,000 + 6,000-step replication)
 - **Runs:** 300 (10 kinds × 3 tasks × 10 seeds)
 - **Budget:** 1200 steps (deviation from frozen 3000-step plan)
 - **Tasks:** parity, compose, carry8
@@ -26,7 +26,7 @@ Complete catalog of all experiments across both AETHER tracks.
 ### Key Results
 | Finding | Status |
 |---|---|
-| SCRB beats all baselines on parity | ✅ 0.999 at L32, 0.997 at L128 |
+| SCRB beats all baselines on parity | ❌ Exploratory only (0.999, seeds 0–4); follow-up 0.854 bimodal, gru_matched = 1.000 |
 | Learned routing wins only on compose | ✅ +0.277 over gru_matched, stable 10/10 seeds |
 | Learned routing does NOT beat fixed reliably | ❌ MIXED on all tasks |
 | No parameter-matched advantage for PRRT | ❌ Loses to gru_matched on parity/carry8 |
@@ -102,8 +102,8 @@ See `experiments/r1e4/HYPOTHESES.md` for full definitions.
 | Joint baseline degrades smoothly (95%→44%→0%) | ✅ Confirmed (H3) |
 | Linear adapters restore frame alignment (16 anchors) | ✅ Confirmed (H4) |
 | Random codebooks resist alignment (32 anchors, ~30% at L=1) | ✅ Confirmed (H5) |
-| MLP adapter no better than linear for frame | ✅ Confirmed (H6) |
-| Module replacement works at L=1 | ✅ Confirmed (H7, L=1 only) |
+| MLP adapter no better than linear for frame | ❌ Unsupported — saved E3 grid is linear-only (16/16) |
+| Module replacement works at L=1 | ❌ Not same-convention (codecs copied with donor); orig. H5 untested |
 | Header-only 100% is an artifact | ⚠️ Audit correction |
 | Wrong_perm/incompatible replacement collapses at L≥4 | ⚠️ Audit correction |
 | E6 system mismatch (shared, not private_frame) | ⚠️ Audit correction |
@@ -125,5 +125,5 @@ See `experiments/r1e4/HYPOTHESES.md` for full definitions.
 | Training runs | 700 (400+300) | 0 | 234 |
 | Tasks | 8 (R1.E3) + 3 (confirmatory) | 10 (new) | 4 task families |
 | Architectures | 10 kinds | 5+ (corrected) | 7 systems |
-| Key insight | SCRB > routing; weight sharing underrated | Infrastructure ready, no data yet | Alignment is the bottleneck |
-| Open questions | 6000-step replication; carry8; expressive router | Stage C screening | E7; joint32; clean-machine repro |
+| Key insight | Weight sharing/matched GRU > routing on parity; SCRB edge did not reproduce | Infrastructure ready, no data yet (2 defects open) | Alignment is the bottleneck |
+| Open questions | 6000-step replication; PRRT failure cause unisolated | Stage C screening (blocked on pipeline) | E7; genuine replacement; byte-only channel |

@@ -83,7 +83,7 @@
 
 ## Key Discoveries
 
-1. **R1.E3 is complete** — 700 total runs (400 exploratory + 300 confirmatory).
+1. **R1.E3 is complete as exploratory work** — 700 total run records (400 exploratory + 300 exploratory follow-up at 1,200 steps; frozen confirmatory plan was 3,000 + 6,000-step replication).
 2. **R1.E4 is corrected infrastructure** — 36 tests pass, 0 training runs.
 3. **AETHER-X001 is complete** — 234 raw result files, 7 experiments executed.
 4. **Both branches have open PRs** — #1 (R1.E3) and #2 (AETHER-X001).

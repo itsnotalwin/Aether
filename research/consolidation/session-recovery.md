@@ -18,13 +18,13 @@
 - Tag: `r1e3-reviewed-66f3976`
 
 ### R1.E3 Work (deepseek-aether-001 branch)
-- **Complete.** 300 confirmatory runs executed (10 kinds × 3 tasks × 10 seeds, 1200 steps).
+- **Complete as exploratory work.** 300 exploratory follow-up runs executed (10 kinds × 3 tasks × 10 seeds, 1200 steps) — frozen confirmatory plan specified 3,000 steps + 6,000-step replication; not confirmatory.
 - 400 exploratory runs also complete (10 kinds × 8 tasks × 5 seeds, 800 steps).
 - Key commit: `66f3976` — R1.E3 complete
 - PR #1 is OPEN on this branch.
 - All documentation present: ARCHITECTURE.md, RESULTS.md, LIMITATIONS.md, CONTRIBUTION.md, PR-BODY.md, HANDOFF.md, EXPERIMENT-PLAN.md, HYPOTHESES.md, CONTEXT.md
 - 717 JSON result files in `experiments/r1e3/results/`
-- Key finding: SCRB (shared-weight blackboard) is the strongest positive result (parity 0.999 at L32, 0.997 at L128 with 3.8k params). Learned routing only wins on `compose` (+0.277 over matched GRU). No general architectural advantage.
+- Key finding (corrected): SCRB's exploratory parity edge (0.999, seeds 0–4) did **not** reproduce on fresh seeds (0.854 bimodal; gru_matched = 1.000). Learned routing wins only on confounded `compose` (+0.277 over matched GRU; task is bag-computable). No general architectural advantage.
 
 ### R1.E4 Work (deepseek-aether-001 branch)
 - **Corrected infrastructure, no training runs yet.**

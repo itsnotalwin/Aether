@@ -24,7 +24,7 @@ Generated: 2026-12-07
   - `research/deepseek-aether-001` (aether-repo/)
   - `research/aether-x-001` (aether-x-001/)
 - Key commits:
-  - `66f3976` — R1.E3 complete (300 confirmatory runs)
+  - `66f3976` — R1.E3 complete (300 exploratory follow-up runs at 1,200 steps; NOT confirmatory)
   - `de419e8` — R1.E4 corrected models + tests (36 passing, 0 training runs)
   - `4c31a7a` — AETHER-X001 audit (234 raw result files)
   - `53e16eb` — R1.E2 findings and publication evidence gate

@@ -34,7 +34,7 @@ R1.E4 is a corrective revision of R1.E3. All 8 documented defects from R1.E3 hav
 ## Current State
 
 - **No training runs executed.** The protocol requires all regression tests to pass before substantive training.
-- **Stage C screening not started.** Pending protocol freeze.
+- **Stage C screening not started.** Pending protocol freeze. Two defects remain open before any run: deterministic route passes the first token at every step (`models.py:150`; float-embedding modulo in `_route` `:111` is ill-typed), and checkpoints do not persist the independent data-generator RNG (global torch RNG only). No training loop exists in `src/` yet (`run_one` takes a caller `work_fn`). Shortcut gate rejects `perm_s3` + `carry_chain` as order-sensitive probes — reconcile HANDOFF table vs plan text before freezing Stage C.
 - **Stage D/E/F not started.**
 
 ## Key Hypotheses (H1–H10)

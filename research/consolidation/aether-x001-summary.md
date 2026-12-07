@@ -35,9 +35,9 @@ Can independently trained neural modules cooperate through a standardized latent
 1. **Alignment is the bottleneck, not capacity.** Private modules achieve 100% single-step accuracy but 3-4% compositional accuracy.
 2. **Shared discrete protocol works for short programs.** 100% at L≤32, collapses to ~9% at L=64.
 3. **Joint end-to-end degrades smoothly but never reaches 100%.** 95%→44%→0% at L=8,32,128.
-4. **Orthogonal frames align with few anchors (16).** Random codebooks resist alignment (32 anchors, ~30% at L=1).
-5. **Linear adapters suffice for frame alignment.** MLP adapter matches linear; no advantage.
-6. **Modules are replaceable without retraining at L=1.** But wrong_perm/incompatible replacement collapses at L≥4.
+4. **Orthogonal frames align with few anchors (16) — linear only.** Saved E3 grid is 16/16 linear; private_random a16 L8 = 0.032. Random codebooks resist alignment (~30% at L=1, 32 anchors).
+5. **MLP adapters are untested.** No MLP rows exist in the saved E3 aggregate; "MLP no better than linear" has no evidence.
+6. **Replacement is not same-convention.** Donor codecs travel with the module; original H5 (≤2 pp L8 / ≤5 pp L32, zero retrained params) remains untested by this code.
 7. **Shared collapse at L≥64** is consistent with accumulated continuous representation drift; per-hop snap/discrete correction restores 100% through L=128.
 8. **Header-only 100% accuracy is an artifact.** The payload tensor still carries the state; `quantize_dequantize` returns unchanged for `header_only`.
 
@@ -55,15 +55,7 @@ The audit commit (`4c31a7a`) found and documented:
 
 ## Hypothesis Outcomes
 
-| Hypothesis | Prediction | Result | Status |
-|---|---|---|---|
-| H1: Private composition fails | Private at chance for L≥4 | 3-4% (chance) | ✅ Confirmed |
-| H2: Shared works short | 100% at L≤32, collapse at L≥64 | 100%→9% at L=64 | ✅ Confirmed |
-| H3: Joint degrades with length | 95%→44%→0% | 95%→44%→0% | ✅ Confirmed |
-| H4: Linear adapters suffice frames | 16 anchors → 95% recovery | 16 anchors → 100% | ✅ Confirmed |
-| H5: Random codebooks resist | 32 anchors → ~30% at L=1 | 32 anchors → 30% at L=1 | ✅ Confirmed |
-| H6: MLP no better than linear | MLP ≤ Linear | MLP = Linear | ✅ Confirmed |
-| H7: Replaceable modules work | 100% after replacement | 100% at L=1 only | ✅ Confirmed (L=1 only) |
+RESULTS.md permutes H1–H7 vs frozen HYPOTHESES.md. Canonical: HYPOTHESIS-REGISTRY.md. Original H1 (private fails) supported; original H2 (shared composes, snap-on) supported bounded; original H3 codebook-supervision confound applies; original H4 (linear alignment) supported bounded; original H5 (same-convention replacement) **not tested**; original H6 (MLP ≥ linear) unsupported — no MLP evidence; original H7/E6 misstated (shared system, coverage=null).
 
 ## Limitations
 
