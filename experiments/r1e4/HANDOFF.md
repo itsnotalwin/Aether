@@ -268,3 +268,51 @@ Update PR #1 with summary of corrected infrastructure, validation success, and S
 **The corrected R1.E4 infrastructure is complete and validated.** All regression tests pass. The original defects have been identified and corrected. The protocol requires Stage C screening before Stage E controlled comparison, as specified in `EXPERIMENT-PLAN.md`.
 
 No claims about architectural advantage are made. The framework is ready for CPU-based training when resources permit.
+---
+
+## Stage C controlled architecture screening (stage-c-screening-v2) — 2026-12-07
+
+**Protocol:** `research/deepseek-gate-a/stage-c-screening-v2.json` (v1 preserved).
+**Source commit:** `a1a742df211e06a15b79c0e8bea89ce063ba3f3c` (committed and pushed before training).
+**Results:** `experiments/r1e4/results/stage-c-screening-v2/RESULTS.md`, `aggregate.csv`, figures in `figures/`.
+**Registry:** 72 records appended to `research/consolidation/EXPERIMENT-REGISTRY.json` (959 → 1031).
+
+### What was run
+
+- 72 runs (8 architectures × registers2/routing/perm_s3 × seeds 0–2), width 16, modules 4, hops 2,
+  400 steps, batch 32, AdamW lr 0.003, train lengths 4–8 cyclic, CPU-only, 1 thread. ~19.9 min total.
+- All 72 `completed`; per-run JSON records + checkpoints (every 50 steps) persisted during execution.
+- Every model evaluated at lengths 8/16/32/64/128 (1,024 paired examples each; paired data seed
+  `seed+90000+L*1000`; independent eval routing seeds). Majority/shortcut baselines per condition.
+- Reproducibility corrections: dedicated routing Generator (`seed+20000`), eval-routing isolation,
+  routing RNG persisted in checkpoints, bitwise-resume test for random routing; non-finite losses
+  fail runs. Regression suite: 45 tests pass.
+
+### Headline findings (exploratory, n=3 — not confirmatory)
+
+- registers2 only: learned soft_soft/soft_hard lead at L8 (0.51/0.50) over GRU/tied1 (0.45),
+  fixed (0.39), tied2 (0.35), random (0.25); margins collapse beyond L8 (all ≈0.26–0.29 at L128).
+  Length generalization unsolved by all.
+- routing / perm_s3: no architecture learns (all at shortcut level; flat losses). Negative result.
+- Hard inference routing: ~3.2× fewer analytical forward MACs than dense soft, but no wall-clock
+  saving in this implementation (~19 ms vs ~20 ms per batch-32 L8 forward; GRU 0.5 ms).
+- Width-16 GRU is a same-width baseline only (2016 vs 7492 params on registers2) — no
+  parameter-matched comparison yet. tied1 ≈ GRU numerically (duplicate control).
+
+### Proposed Stage D (budget sensitivity — NOT run; needs owner approval)
+
+1. registers2 budget sweep for learned_soft_soft and learned_soft_hard: steps {400, 800, 1600}
+   (loss still falling at 400), seeds 0–4, same frozen eval. Freeze protocol before running.
+2. Parameter-matched controls: width-matched GRU (≈7492 params) and a wider/deeper tied control
+   at matched recurrent depth and matched parameter count; report paired diffs vs both.
+3. Diagnosability for routing/perm_s3 before any sweep: can any architecture learn them with
+   4× steps or width 32? If not, deprioritize both tasks.
+4. Hard-routing inference claim only with a genuinely sparse evaluation path; otherwise report
+   analytical MACs only.
+5. Confirmatory stage (Stage E) only after D identifies a surviving, controlled effect.
+
+### Pending
+
+- Historical evidence integration (`AETHER-experimental-evidence.zip`: R1.E0 25 + R1.E1 90 +
+  R1.E2 70 records) — archive not supplied; verify SHA-256 manifest and preserve bytes when it arrives.
+- PR #1 updated with this handoff; nothing merged.
