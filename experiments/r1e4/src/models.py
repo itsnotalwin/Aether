@@ -112,6 +112,11 @@ class PRRT(nn.Module):
             # Straight-through categorical estimator: exact hard forward, soft gradient.
             gates = hard + weights - weights.detach()
             return gates, ids, valid, True
+        if mode == "uniform":
+            # Stage D uniform-dense control: fixed equal weights over available
+            # modules; every available module executes (dense), no randomness.
+            ids = weights.argmax(-1)
+            return weights, ids, valid, False
         if mode == "fixed":
             nominal = torch.full((b,), (t * self.hops + h) % m, dtype=torch.long, device=state.device)
             ids = _skip_unavailable(nominal, available)
@@ -416,6 +421,8 @@ def build_model(kind, spec, width=24, modules=4, hops=2, **kwargs):
         return PRRT(spec, width, modules, hops, "learned", "hard", "hard", **kwargs)
     if kind == "learned_soft_hard":
         return PRRT(spec, width, modules, hops, "learned", "soft", "hard", **kwargs)
+    if kind == "uniform_dense":
+        return PRRT(spec, width, modules, hops, "uniform", "soft", "soft", **kwargs)
     if kind in {"fixed", "random", "deterministic"}:
         return PRRT(spec, width, modules, hops, kind, "hard", "hard", **kwargs)
     if kind in {"tied1", "tied2"}:
@@ -438,5 +445,5 @@ def total_params(model):
 
 
 REGISTRY = ("learned_soft_soft", "learned_hard_hard", "learned_soft_hard", "fixed",
-            "random", "deterministic", "tied1", "tied2", "gru", "rim",
+            "random", "deterministic", "uniform_dense", "tied1", "tied2", "gru", "rim",
             "scrb_fixed", "scrb_act", "scrb_simple")

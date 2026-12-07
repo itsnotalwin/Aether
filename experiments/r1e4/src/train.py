@@ -62,6 +62,7 @@ def _routing_policy(architecture):
         "learned_hard_hard": {"train": "hard", "inference": "hard", "router": "token_state"},
         "learned_soft_hard": {"train": "soft", "inference": "hard", "router": "token_state"},
         "fixed": {"train": "hard", "inference": "hard", "router": "none"},
+        "uniform_dense": {"train": "soft", "inference": "soft", "router": "none"},
         "random": {"train": "hard", "inference": "hard", "router": "none"},
         "deterministic": {"train": "hard", "inference": "hard", "router": "none"},
     }
@@ -134,6 +135,52 @@ def make_screen_config(architecture, task, seed, source_commit="unknown"):
     return cfg
 
 
+STAGE_D_BUDGETS = (400, 800, 1600)
+# condition -> (architecture, width, modules, hops); width-33 controls are
+# parameter-matched to the 7492-param learned model (7507, +0.2%), NOT
+# computation-matched (recorded in stage-d-budget-v1.json).
+STAGE_D_CONDITIONS = {
+    "gru16": ("gru", 16, 4, 2),
+    "gru_pm": ("gru", 33, 4, 2),
+    "tied2_16": ("tied2", 16, 4, 2),
+    "tied2_pm": ("tied2", 33, 4, 2),
+    "fixed": ("fixed", 16, 4, 2),
+    "learned_soft_soft": ("learned_soft_soft", 16, 4, 2),
+    "learned_hard_hard": ("learned_hard_hard", 16, 4, 2),
+    "uniform_dense": ("uniform_dense", 16, 4, 2),
+}
+
+
+def make_budget_config(condition, seed, source_commit="unknown"):
+    """Frozen Stage D config (protocol stage-d-budget-v1).
+
+    One continuous 1600-step trajectory per (condition, seed), evaluated at
+    budget checkpoints 400/800/1600 along the trajectory. The
+    learned_soft_soft trajectory is additionally evaluated under hard top-1
+    inference at every checkpoint (eval-time override only).
+    """
+    architecture, width, modules, hops = STAGE_D_CONDITIONS[condition]
+    cfg = make_config(architecture, "registers2", seed, width=width,
+                      modules=modules, hops=hops, steps=1600, lr=0.003,
+                      batch_size=32, eval_examples=1024, eval_length=8,
+                      source_commit=source_commit)
+    cfg["condition"] = condition
+    cfg["evaluation"] = {
+        "examples_per_length": 1024,
+        "examples": 1024,
+        "length": 8,
+        "lengths": list(STAGE_C_LENGTHS),
+        "protocol": EVALUATION_PROTOCOL,
+        "budget_protocol": "stage-d-budget-v1",
+        "budget_checkpoints": list(STAGE_D_BUDGETS),
+        "data_seed_by_length": {str(L): int(seed) + EVAL_SEED_OFFSET + int(L) * 1000
+                                  for L in STAGE_C_LENGTHS},
+    }
+    cfg["training"]["routing_seed_offset"] = ROUTING_SEED_OFFSET
+    cfg["training"]["budget_checkpoints"] = list(STAGE_D_BUDGETS)
+    return cfg
+
+
 def _build_seeded(architecture, spec, seed, width, modules, hops):
     saved = torch.get_rng_state()
     try:
@@ -170,7 +217,7 @@ def _restore_routing_generator(model, prev_gen, prev_state):
 
 @torch.no_grad()
 def evaluate(model, task_name, n, length, seed, routing_seed=None,
-             num_classes=None, return_counts=False):
+             num_classes=None, return_counts=False, routing_override=None):
     """Evaluate on paired data (seed) with a private routing generator.
 
     When routing_seed is given, a dedicated generator is attached for the
@@ -195,7 +242,10 @@ def evaluate(model, task_name, n, length, seed, routing_seed=None,
         while seen < n:
             take = min(256, n - seen)
             x, y = generate(task_name, take, length, gen, split="eval")
-            logits, info = model(x)
+            if routing_override is not None and hasattr(model, "inference_routing"):
+                logits, info = model(x, routing=routing_override)
+            else:
+                logits, info = model(x)
             pred = logits.argmax(-1)
             correct += int((pred == y).sum().item())
             if return_counts:
@@ -295,6 +345,9 @@ def train_run(config, store_root=None, checkpoint_path=None, resume_from=None,
 
     losses = []
     train_invocations = 0
+    budget_checkpoints = sorted(
+        int(b) for b in config.get("training", {}).get("budget_checkpoints", []))
+    budget_evals = {}
     started = time.perf_counter()
     for step in range(step0, end):
         length = _curriculum_length(step, curriculum, eval_length)
@@ -315,6 +368,38 @@ def train_run(config, store_root=None, checkpoint_path=None, resume_from=None,
         torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
         optimizer.step()
         losses.append(float(loss.detach()))
+        if (step + 1) in budget_checkpoints and (step + 1) < end:
+            # Stage D budget checkpoint: evaluate the live model in place.
+            # evaluate() swaps/restores the routing generator and sets
+            # model.eval(); the loop re-enters model.train() next step, so the
+            # training trajectory (data/routing streams) is unperturbed.
+            _lens = eval_cfg.get("lengths") or [eval_length]
+            _ex = int(eval_cfg.get("examples_per_length",
+                                   eval_cfg.get("examples", 1024)))
+            _blk = {}
+            for _L in _lens:
+                _blk[str(int(_L))] = evaluate(
+                    model, config["task"], _ex, int(_L), eval_seed(seed, int(_L)),
+                    routing_seed=seed + EVAL_ROUTING_SEED_OFFSET + int(_L) * 1000,
+                    num_classes=spec.num_classes, return_counts=True)
+            _entry = {"eval_by_length": _blk,
+                      "expert_invocations_inference_total": int(sum(
+                          b.get("expert_invocations_inference_total", 0)
+                          for b in _blk.values()))}
+            if config.get("condition") == "learned_soft_soft":
+                _hblk = {}
+                for _L in _lens:
+                    _hblk[str(int(_L))] = evaluate(
+                        model, config["task"], _ex, int(_L),
+                        eval_seed(seed, int(_L)),
+                        routing_seed=seed + EVAL_ROUTING_SEED_OFFSET + int(_L) * 1000,
+                        num_classes=spec.num_classes, return_counts=True,
+                        routing_override="hard")
+                _entry["hard_inference_by_length"] = _hblk
+                _entry["hard_inference_invocations_total"] = int(sum(
+                    b.get("expert_invocations_inference_total", 0)
+                    for b in _hblk.values()))
+            budget_evals[str(step + 1)] = _entry
         if checkpoint_path and checkpoint_every and (step + 1) % checkpoint_every == 0:
             save_checkpoint(checkpoint_path, config, model, optimizer, step + 1,
                             data_generator=data_gen, python_rng=py_rng,
@@ -339,6 +424,30 @@ def train_run(config, store_root=None, checkpoint_path=None, resume_from=None,
         inference_invocations += int(block.get("expert_invocations_inference_total", 0))
     eval_block = eval_by_length.get(str(int(eval_length))) or next(iter(eval_by_length.values()))
     baselines = baseline_accuracies(config["task"], seed, lengths, n=examples)
+    hard_inference_by_length = None
+    if config.get("condition") == "learned_soft_soft":
+        # Stage D: same trained parameters evaluated under hard top-1
+        # inference (override on the eval pass only; no extra training).
+        hard_inference_by_length = {}
+        for L in lengths:
+            hard_inference_by_length[str(int(L))] = evaluate(
+                model, config["task"], examples, int(L), eval_seed(seed, int(L)),
+                routing_seed=seed + EVAL_ROUTING_SEED_OFFSET + int(L) * 1000,
+                num_classes=spec.num_classes, return_counts=True,
+                routing_override="hard")
+        budget_evals[str(int(end))] = {
+            "eval_by_length": eval_by_length,
+            "expert_invocations_inference_total": int(inference_invocations),
+            "hard_inference_by_length": hard_inference_by_length,
+            "hard_inference_invocations_total": int(sum(
+                b.get("expert_invocations_inference_total", 0)
+                for b in hard_inference_by_length.values())),
+        }
+    elif budget_checkpoints:
+        budget_evals[str(int(end))] = {
+            "eval_by_length": eval_by_length,
+            "expert_invocations_inference_total": int(inference_invocations),
+        }
 
     # --- Resource accounting: measured invocations + split MACs ------------
     # Probe at eval_length with training=True and training=False separately.
@@ -390,6 +499,8 @@ def train_run(config, store_root=None, checkpoint_path=None, resume_from=None,
     stride = max(1, max(1, len(losses)) // 200)
     metrics = {"accuracy": eval_block["accuracy"], "eval": eval_block,
                "eval_by_length": eval_by_length, "baselines": baselines,
+               "budgets": budget_evals,
+               "hard_inference_by_length": hard_inference_by_length,
                "train_seconds": train_seconds,
                "loss_first": losses[0] if losses else None,
                "loss_last": losses[-1] if losses else None,
