@@ -316,3 +316,38 @@ No claims about architectural advantage are made. The framework is ready for CPU
 - Historical evidence integration (`AETHER-experimental-evidence.zip`: R1.E0 25 + R1.E1 90 +
   R1.E2 70 records) — archive not supplied; verify SHA-256 manifest and preserve bytes when it arrives.
 - PR #1 updated with this handoff; nothing merged.
+
+---
+
+## Stage D capacity / computation / budget sensitivity (stage-d-budget-v1) — 2026-12-07
+
+**Protocol:** `research/deepseek-gate-a/stage-d-budget-v1.json` (frozen before training).
+**Pre-training commit:** `abbf948` on `research/deepseek-aether-001` (pushed). **Base:** Stage C `511c093`.
+**Results:** `experiments/r1e4/results/stage-d-budget-v1/RESULTS.md`, `aggregate.json` / `aggregate.csv`,
+figures in `figures/`, 40 raw JSON records in `raw/` (checkpoints local-only via `.gitignore`).
+**Registry:** 40 records appended to `research/consolidation/EXPERIMENT-REGISTRY.json` (1031 → 1071).
+
+### What was run
+
+- registers2 only; 8 conditions × seeds 0–4 × one continuous 1,600-step trajectory each, evaluated at
+  400/800/1,600 steps (continuous trajectory, never restarted), lengths 8/16/32/64/128, 1,024 paired
+  examples/length. All 40 `completed` in ~32 min CPU. Exploratory (seeds 0–2 seen in Stage C); no selection.
+- Controls added: parameter-matched GRU/Tied2 at width 33 (7,507 params, +0.2% of 7,492 target) and a
+  uniform dense mixture (no router, fixed 1/4 weights) isolating learned weighting from multi-module combining.
+  `learned_soft_soft` trained once/seed and additionally evaluated under hard top-1 inference at each budget.
+- HARD finding at 1,600 steps (5pp meaningful threshold): learned routing does **not** beat parameter-matched
+  GRU (−1.5 pp L8) or parameter-matched Tied2 (−0.5 pp L8, ≈0 everywhere). It beats fixed routing
+  (+5.0…+9.8 pp) and uniform combining at short lengths only (+6.1 pp L8, +6.5 pp L16; <5 pp at L32–L128).
+  Length generalization unsolved by all (L128 ≈ 0.43 best). Hard top-1 inference on the soft checkpoint and
+  hard–hard training both underperform soft inference; hard–hard ≈ fixed (+0.5…+0.9 pp).
+- Resources: parameter-matched ≠ computation-matched (gru_pm 1.69e6 vs learned 3.45e6 train fwd MACs);
+  learned_soft_soft needs ~8× gru_pm training wall-clock and ~31× its inference latency for parity accuracy.
+  Sparse hard inference saves analytical MACs (3.2×) with no measured wall-clock saving here.
+
+### Recommendation (per frozen decision rule)
+
+- **learned_soft_soft & learned_hard_hard: DEPRIORITIZE** the current PRRT implementation. Do not escalate
+  budgets. (Not a general falsification of packet-routed architectures.)
+- **fixed / uniform_dense: retain as controls. gru_pm / tied2_pm: retain as reference baselines** (≥5 pp,
+  matched params + reported compute) any redesign must clear under a fresh frozen protocol.
+- **Stage E not launched.** Historical evidence archive still not supplied; integration pending.

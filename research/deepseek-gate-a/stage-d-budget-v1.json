@@ -1,128 +1,158 @@
 {
-  "protocol": "stage-d-budget-v1",
+ "protocol": "stage-d-budget-v1",
+ "date": "2026-12-07",
+ "status": "frozen_for_execution",
+ "frozen_by": "Stage D mission authorization (owner instruction 2026-12-07). Frozen before any Stage D training; Stage C source/results preserved unchanged.",
+ "base_commit": "511c093cc50506db4bb294067667bc6789de29a8",
+ "supersedes": "none (Stage C protocol stage-c-screening-v2.json preserved; Stage D continues from its results)",
+ "primary_benchmark": "registers2",
+ "primary_question": "Does learned packet routing provide an advantage attributable to routing itself, rather than additional parameters, computation or optimization differences? Stage C established a small short-sequence advantage (L8) but no convincing long-sequence advantage.",
+ "conditions": {
+  "gru16": {
+   "architecture": "gru",
+   "width": 16,
+   "note": "same-width GRU baseline (Stage C control), 2016 params on registers2"
+  },
+  "gru_pm": {
+   "architecture": "gru",
+   "width": 33,
+   "note": "parameter-matched GRU, target 7492 params within +/-5%; verified 7507 params (+0.2%)"
+  },
+  "tied2_16": {
+   "architecture": "tied2",
+   "width": 16,
+   "note": "shared-weight recurrence, 2 hops (Stage C control), 2016 params"
+  },
+  "tied2_pm": {
+   "architecture": "tied2",
+   "width": 33,
+   "note": "parameter-matched Tied2, verified 7507 params (+0.2% of 7492 target)"
+  },
+  "fixed": {
+   "architecture": "fixed",
+   "width": 16,
+   "modules": 4,
+   "hops": 2,
+   "note": "corrected cyclic fixed routing, 6912 params (no router parameters)"
+  },
+  "learned_soft_soft": {
+   "architecture": "learned_soft_soft",
+   "width": 16,
+   "modules": 4,
+   "hops": 2,
+   "note": "soft train / soft inference, 7492 params; trained once per seed, evaluated at every budget checkpoint under BOTH soft and hard top-1 inference (routing override on the eval pass only; trained parameters identical)"
+  },
+  "learned_hard_hard": {
+   "architecture": "learned_hard_hard",
+   "width": 16,
+   "modules": 4,
+   "hops": 2,
+   "note": "hard STE train / hard inference, 7492 params; separate training condition"
+  },
+  "uniform_dense": {
+   "architecture": "uniform_dense",
+   "width": 16,
+   "modules": 4,
+   "hops": 2,
+   "note": "uniform dense mixture of 4 independently parameterized GRUCell modules with NO learned router and NO router parameters; every module executes on every example/hop and outputs are averaged with fixed weight 1/4. Isolates learned weighting from multi-module combining. 6912 params (identical modules to fixed; only combination weights differ). Implemented as PRRT route_mode='uniform'."
+  }
+ },
+ "parameter_matching": {
+  "target": 7492,
+  "tolerance": "+/-5%",
+  "gru_pm_width33_params": 7507,
+  "tied2_pm_width33_params": 7507,
+  "label_rule": "parameter-matched models must NOT be described as computation-matched unless independently verified (different widths imply different per-step MACs; reported per run)"
+ },
+ "training": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "max_steps": 1600,
+  "evaluation_checkpoints_steps": [
+   400,
+   800,
+   1600
+  ],
+  "batch_size": 32,
+  "learning_rate": 0.003,
+  "optimizer": "adamw",
+  "curriculum": {
+   "type": "cyclic_length",
+   "base": 4,
+   "cycle": 5,
+   "note": "length(step) = 4 + (step % 5), identical to Stage C"
+  },
+  "routed_width": 16,
+  "modules": 4,
+  "hops": 2,
+  "device": "cpu-only, torch threads = 1",
+  "max_trajectories": 40,
+  "trajectories_formula": "8 conditions x 5 seeds = 40 continuous trajectory runs (one training run per condition/seed, evaluated at 400/800/1600 along the same continuous trajectory, never restarted). The learned_soft_soft trajectory additionally yields a hard-inference evaluation at each checkpoint at no extra training cost (condition count 8, evaluation variants 9).",
+  "note_seeds": "Seeds 0-2 were previously examined in Stage C (400 steps). This entire study remains exploratory; no seed selection, no discarding of failed runs."
+ },
+ "evaluation": {
+  "lengths": [
+   8,
+   16,
+   32,
+   64,
+   128
+  ],
+  "examples_per_length": 1024,
+  "paired": "same evaluation examples across conditions within (task, seed): eval data seed = seed + 90000 + length*1000 (Stage C convention, unchanged)",
+  "independent_eval_seeds": "dedicated per-length generators; private eval routing generator restored afterwards; evaluation never draws from training generators",
+  "recorded": [
+   "accuracy and per-class accuracy per length per budget checkpoint",
+   "learning curves (loss trajectory)",
+   "majority and shortcut baselines per length",
+   "paired differences (learned soft/hard inference vs gru_pm, tied2_pm, fixed, uniform_dense, and vs gru16/tied2_16 as secondary)",
+   "convergence rates (accuracy at 400/800/1600)",
+   "training-mode and inference-mode expert evaluations (measured, separate)",
+   "analytical MACs (training-mode and inference-mode forwards, separate; r1e4-analytical-v1)",
+   "measured latency, parameter counts, memory",
+   "routing distributions where applicable (per-module selection/gate mass in eval blocks)"
+  ],
+  "minimum_meaningful_advantage_pp": 5,
+  "decision_rule": "Assess whether learned routing beats parameter-matched GRU, parameter-matched Tied2, fixed routing and the uniform dense mixture by at least 5 percentage points, maintains a meaningful advantage beyond training lengths (L>8, esp. L32-L128), and provides a useful accuracy-resource trade-off. Report uncertainty (mean +/- sd over 5 seeds, paired per-seed differences). If no meaningful advantage survives at 1600 steps, recommend deprioritizing the current PRRT architecture rather than escalating budgets. This does not universally falsify packet-routed architectures."
+ },
+ "reproducibility": {
+  "model_init": "torch.manual_seed(seed) under saved/restored global RNG (train._build_seeded)",
+  "training_data_rng": "torch.Generator(seed + 10000)",
+  "routing_rng": "dedicated torch.Generator(seed + 20000) attached to PRRT via set_routing_generator (uniform_dense/fixed/gru/tied do not consume it)",
+  "checkpoint_contents": [
+   "model state_dict",
+   "optimizer state_dict",
+   "global torch RNG",
+   "data_generator_state",
+   "routing_generator_state",
+   "python_rng_state"
+  ],
+  "evaluation_rng": "dedicated per-length generators; routing generator state saved before evaluation and restored after, so intermediate-checkpoint evaluation cannot perturb the training trajectory",
+  "budget_evaluation": "at each budget checkpoint (400/800/1600) the live model is evaluated WITHOUT resetting any RNG stream (eval routing swap is restored, restoring the training routing generator object and any consumed uniform-routing draws impossible by construction: uniform mode draws no randomness)",
+  "resume_test": "bitwise resume equivalence (GRU + random routing) from Stage C remains in the regression suite"
+ },
+ "run_integrity": {
+  "nonfinite_loss": "any non-finite training loss aborts the trajectory as failed (never completed); partial budget checkpoints of a failed trajectory are still recorded with status failed",
+  "persistence": "each trajectory writes its result JSON atomically via runner.ResultStore (config-hash identity) at completion; checkpoints saved every 50 steps during training; driver resumable (existing records skipped)",
+  "no_seed_selection": "all 5 seeds reported; failures retained"
+ },
+ "resource_accounting": {
+  "invocations": "measured expert_evaluations: training-mode total over all 1600 steps reported separately from summed inference-mode eval invocations; dense soft/uniform training is NOT estimated from sparse inference counts",
+  "macs": "analytical_accounting per budget checkpoint for training-mode and inference-mode forwards separately; documented 3x forward+backward heuristic for training estimates, labelled as estimate",
+  "parameters": "recorded per run; parameter-matched != computation-matched (width-33 controls have ~4.3x the per-transition MACs of width-16 routed modules but far fewer module executions; both reported)"
+ },
+ "historical_evidence": "AETHER-experimental-evidence.zip not supplied at freeze time; integration pending (verify SHA-256 manifest, preserve bytes/provenance, do not publish the preliminary manuscript) if the owner supplies it during/after Stage D.",
+ "excluded": "Stage E confirmatory experiments NOT authorized by this protocol. No additional benchmark sweeps or architecture redesigns.",
+ "execution": {
+  "executed": true,
   "date": "2026-12-07",
-  "status": "frozen_for_execution",
-  "frozen_by": "Stage D mission authorization (owner instruction 2026-12-07). Frozen before any Stage D training; Stage C source/results preserved unchanged.",
-  "base_commit": "511c093cc50506db4bb294067667bc6789de29a8",
-  "supersedes": "none (Stage C protocol stage-c-screening-v2.json preserved; Stage D continues from its results)",
-  "primary_benchmark": "registers2",
-  "primary_question": "Does learned packet routing provide an advantage attributable to routing itself, rather than additional parameters, computation or optimization differences? Stage C established a small short-sequence advantage (L8) but no convincing long-sequence advantage.",
-  "conditions": {
-    "gru16": {
-      "architecture": "gru",
-      "width": 16,
-      "note": "same-width GRU baseline (Stage C control), 2016 params on registers2"
-    },
-    "gru_pm": {
-      "architecture": "gru",
-      "width": 33,
-      "note": "parameter-matched GRU, target 7492 params within +/-5%; verified 7507 params (+0.2%)"
-    },
-    "tied2_16": {
-      "architecture": "tied2",
-      "width": 16,
-      "note": "shared-weight recurrence, 2 hops (Stage C control), 2016 params"
-    },
-    "tied2_pm": {
-      "architecture": "tied2",
-      "width": 33,
-      "note": "parameter-matched Tied2, verified 7507 params (+0.2% of 7492 target)"
-    },
-    "fixed": {
-      "architecture": "fixed",
-      "width": 16,
-      "modules": 4,
-      "hops": 2,
-      "note": "corrected cyclic fixed routing, 6912 params (no router parameters)"
-    },
-    "learned_soft_soft": {
-      "architecture": "learned_soft_soft",
-      "width": 16,
-      "modules": 4,
-      "hops": 2,
-      "note": "soft train / soft inference, 7492 params; trained once per seed, evaluated at every budget checkpoint under BOTH soft and hard top-1 inference (routing override on the eval pass only; trained parameters identical)"
-    },
-    "learned_hard_hard": {
-      "architecture": "learned_hard_hard",
-      "width": 16,
-      "modules": 4,
-      "hops": 2,
-      "note": "hard STE train / hard inference, 7492 params; separate training condition"
-    },
-    "uniform_dense": {
-      "architecture": "uniform_dense",
-      "width": 16,
-      "modules": 4,
-      "hops": 2,
-      "note": "uniform dense mixture of 4 independently parameterized GRUCell modules with NO learned router and NO router parameters; every module executes on every example/hop and outputs are averaged with fixed weight 1/4. Isolates learned weighting from multi-module combining. 6912 params (identical modules to fixed; only combination weights differ). Implemented as PRRT route_mode='uniform'."
-    }
-  },
-  "parameter_matching": {
-    "target": 7492,
-    "tolerance": "+/-5%",
-    "gru_pm_width33_params": 7507,
-    "tied2_pm_width33_params": 7507,
-    "label_rule": "parameter-matched models must NOT be described as computation-matched unless independently verified (different widths imply different per-step MACs; reported per run)"
-  },
-  "training": {
-    "seeds": [0, 1, 2, 3, 4],
-    "max_steps": 1600,
-    "evaluation_checkpoints_steps": [400, 800, 1600],
-    "batch_size": 32,
-    "learning_rate": 0.003,
-    "optimizer": "adamw",
-    "curriculum": {
-      "type": "cyclic_length",
-      "base": 4,
-      "cycle": 5,
-      "note": "length(step) = 4 + (step % 5), identical to Stage C"
-    },
-    "routed_width": 16,
-    "modules": 4,
-    "hops": 2,
-    "device": "cpu-only, torch threads = 1",
-    "max_trajectories": 40,
-    "trajectories_formula": "8 conditions x 5 seeds = 40 continuous trajectory runs (one training run per condition/seed, evaluated at 400/800/1600 along the same continuous trajectory, never restarted). The learned_soft_soft trajectory additionally yields a hard-inference evaluation at each checkpoint at no extra training cost (condition count 8, evaluation variants 9).",
-    "note_seeds": "Seeds 0-2 were previously examined in Stage C (400 steps). This entire study remains exploratory; no seed selection, no discarding of failed runs."
-  },
-  "evaluation": {
-    "lengths": [8, 16, 32, 64, 128],
-    "examples_per_length": 1024,
-    "paired": "same evaluation examples across conditions within (task, seed): eval data seed = seed + 90000 + length*1000 (Stage C convention, unchanged)",
-    "independent_eval_seeds": "dedicated per-length generators; private eval routing generator restored afterwards; evaluation never draws from training generators",
-    "recorded": [
-      "accuracy and per-class accuracy per length per budget checkpoint",
-      "learning curves (loss trajectory)",
-      "majority and shortcut baselines per length",
-      "paired differences (learned soft/hard inference vs gru_pm, tied2_pm, fixed, uniform_dense, and vs gru16/tied2_16 as secondary)",
-      "convergence rates (accuracy at 400/800/1600)",
-      "training-mode and inference-mode expert evaluations (measured, separate)",
-      "analytical MACs (training-mode and inference-mode forwards, separate; r1e4-analytical-v1)",
-      "measured latency, parameter counts, memory",
-      "routing distributions where applicable (per-module selection/gate mass in eval blocks)"
-    ],
-    "minimum_meaningful_advantage_pp": 5,
-    "decision_rule": "Assess whether learned routing beats parameter-matched GRU, parameter-matched Tied2, fixed routing and the uniform dense mixture by at least 5 percentage points, maintains a meaningful advantage beyond training lengths (L>8, esp. L32-L128), and provides a useful accuracy-resource trade-off. Report uncertainty (mean +/- sd over 5 seeds, paired per-seed differences). If no meaningful advantage survives at 1600 steps, recommend deprioritizing the current PRRT architecture rather than escalating budgets. This does not universally falsify packet-routed architectures."
-  },
-  "reproducibility": {
-    "model_init": "torch.manual_seed(seed) under saved/restored global RNG (train._build_seeded)",
-    "training_data_rng": "torch.Generator(seed + 10000)",
-    "routing_rng": "dedicated torch.Generator(seed + 20000) attached to PRRT via set_routing_generator (uniform_dense/fixed/gru/tied do not consume it)",
-    "checkpoint_contents": ["model state_dict", "optimizer state_dict", "global torch RNG", "data_generator_state", "routing_generator_state", "python_rng_state"],
-    "evaluation_rng": "dedicated per-length generators; routing generator state saved before evaluation and restored after, so intermediate-checkpoint evaluation cannot perturb the training trajectory",
-    "budget_evaluation": "at each budget checkpoint (400/800/1600) the live model is evaluated WITHOUT resetting any RNG stream (eval routing swap is restored, restoring the training routing generator object and any consumed uniform-routing draws impossible by construction: uniform mode draws no randomness)",
-    "resume_test": "bitwise resume equivalence (GRU + random routing) from Stage C remains in the regression suite"
-  },
-  "run_integrity": {
-    "nonfinite_loss": "any non-finite training loss aborts the trajectory as failed (never completed); partial budget checkpoints of a failed trajectory are still recorded with status failed",
-    "persistence": "each trajectory writes its result JSON atomically via runner.ResultStore (config-hash identity) at completion; checkpoints saved every 50 steps during training; driver resumable (existing records skipped)",
-    "no_seed_selection": "all 5 seeds reported; failures retained"
-  },
-  "resource_accounting": {
-    "invocations": "measured expert_evaluations: training-mode total over all 1600 steps reported separately from summed inference-mode eval invocations; dense soft/uniform training is NOT estimated from sparse inference counts",
-    "macs": "analytical_accounting per budget checkpoint for training-mode and inference-mode forwards separately; documented 3x forward+backward heuristic for training estimates, labelled as estimate",
-    "parameters": "recorded per run; parameter-matched != computation-matched (width-33 controls have ~4.3x the per-transition MACs of width-16 routed modules but far fewer module executions; both reported)"
-  },
-  "historical_evidence": "AETHER-experimental-evidence.zip not supplied at freeze time; integration pending (verify SHA-256 manifest, preserve bytes/provenance, do not publish the preliminary manuscript) if the owner supplies it during/after Stage D.",
-  "excluded": "Stage E confirmatory experiments NOT authorized by this protocol. No additional benchmark sweeps or architecture redesigns."
+  "results_commit_note": "40/40 trajectories completed (fails=0) in ~32 min CPU; see experiments/r1e4/results/stage-d-budget-v1/RESULTS.md",
+  "pre_training_commit": "abbf948 (message: Stage D protocol + code (pre-training))",
+  "outcome_summary": "No meaningful learned-routing advantage vs parameter-matched GRU/Tied2 at 1600 steps; see RESULTS.md recommendation (deprioritize current PRRT). Stage E not launched."
+ }
 }
