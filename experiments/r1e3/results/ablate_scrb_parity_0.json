@@ -1,0 +1,17 @@
+{
+  "status": "exploratory",
+  "row": {
+    "kind": "scrb",
+    "task": "parity",
+    "seed": 0,
+    "parameters": 3843,
+    "active_parameters": 3843,
+    "cond": {
+      "clean": 1.0,
+      "per_example_d25": 1.0,
+      "per_example_d50": 1.0,
+      "per_example_d75": 1.0,
+      "complete_unavail": 1.0
+    }
+  }
+}

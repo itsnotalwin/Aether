@@ -1,0 +1,79 @@
+{
+  "status": "exploratory",
+  "row": {
+    "kind": "tied_matched",
+    "task": "compose",
+    "seed": 11,
+    "config": {
+      "kind": "tied_matched",
+      "task": "compose",
+      "seed": 11,
+      "steps": 1200,
+      "batch": 32,
+      "width": 24,
+      "modules": 4,
+      "hops": 2,
+      "lr": 0.003,
+      "dropout": 0.0,
+      "overfit": 1,
+      "output": "C:\\Users\\Operations 3\\Music\\aether-clone\\experiments\\r1e3\\results\\conf_tied_matched_compose_11.json",
+      "smoke": false
+    },
+    "parameters": 14742,
+    "active_parameters": 14742,
+    "train_seconds": 4.311552299999676,
+    "train_examples": 38400,
+    "last_loss": 0.013930033892393112,
+    "overfit_acc": 1.0,
+    "peak_rss_kb": 0,
+    "torch": "2.15.0+cpu",
+    "python": "3.12.10",
+    "tests": {
+      "L8": {
+        "accuracy": 1.0,
+        "majority": 0.34375,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      },
+      "L16": {
+        "accuracy": 0.34375,
+        "majority": 0.26953125,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      },
+      "L32": {
+        "accuracy": 0.044921875,
+        "majority": 0.2265625,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      },
+      "L64": {
+        "accuracy": 0.345703125,
+        "majority": 0.1796875,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      },
+      "L128": {
+        "accuracy": 0.21484375,
+        "majority": 0.205078125,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "exploratory",
+  "row": {
+    "kind": "learned",
+    "task": "parity",
+    "seed": 2,
+    "parameters": 14718,
+    "active_parameters": 3918,
+    "cond": {
+      "clean": 1.0,
+      "per_example_d25": 0.71484375,
+      "per_example_d50": 0.548828125,
+      "per_example_d75": 0.509765625,
+      "complete_unavail": 0.54296875,
+      "keep_mod0": 0.54296875,
+      "keep_mod01": 0.529296875,
+      "without_mod0": 0.48046875,
+      "without_mod1": 0.49609375,
+      "without_mod2": 1.0,
+      "without_mod3": 0.529296875
+    }
+  }
+}
