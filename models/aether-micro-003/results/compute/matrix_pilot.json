@@ -1,0 +1,62 @@
+[
+  {
+    "phase": "pilot",
+    "arch": "hybrid",
+    "condition": "natural",
+    "seed": 0,
+    "out": "results\\runs\\pilot_hybrid_natural_seed0",
+    "returncode": 0,
+    "wall_time_s": 22.7,
+    "tail": "{\n  \"out\": \"C:\\\\Users\\\\Operations 3\\\\Music\\\\aether\\\\aether-repo\\\\models\\\\aether-micro-003\\\\results\\\\runs\\\\pilot_hybrid_natural_seed0\",\n  \"arch\": \"hybrid\",\n  \"condition\": \"natural\",\n  \"seed\": 0,\n  \"parameters\": 333312,\n  \"steps\": 122,\n  \"final\": {\n    \"val_bits_per_byte\": 3.557686989313442,\n    \"val_loss_nats_per_byte\": 2.4660007059574127,\n    \"val_next_byte_accuracy\": 0.3623046875,\n    \"step\": 122,\n    \"train_bytes\": 499712,\n    \"train_loss\": 2.1289772987365723,\n    \"best_val_bits_per_byte\": 3.557686989313442,\n    \"milestones\": {\n      \"499712\": {\n        \"step\": 122,\n        \"train_bytes\": 499712,\n        \"val_bits_per_byte\": 3.557686989313442,\n        \"val_loss_nats_per_byte\": 2.4660007059574127,\n        \"val_next_byte_accuracy\": 0.3623046875\n      }\n    }\n  },\n  \"wall_time_s\": 13.350164413452148\n}\n"
+  },
+  {
+    "phase": "pilot",
+    "arch": "hybrid",
+    "condition": "mixed",
+    "seed": 0,
+    "out": "results\\runs\\pilot_hybrid_mixed_seed0",
+    "returncode": 0,
+    "wall_time_s": 52.77,
+    "tail": "{\n  \"out\": \"C:\\\\Users\\\\Operations 3\\\\Music\\\\aether\\\\aether-repo\\\\models\\\\aether-micro-003\\\\results\\\\runs\\\\pilot_hybrid_mixed_seed0\",\n  \"arch\": \"hybrid\",\n  \"condition\": \"mixed\",\n  \"seed\": 0,\n  \"parameters\": 333312,\n  \"steps\": 122,\n  \"final\": {\n    \"val_bits_per_byte\": 3.708231830763551,\n    \"val_loss_nats_per_byte\": 2.5703504383563995,\n    \"val_next_byte_accuracy\": 0.339080810546875,\n    \"step\": 122,\n    \"train_bytes\": 499712,\n    \"train_loss\": 2.34000825881958,\n    \"best_val_bits_per_byte\": 3.708231830763551,\n    \"milestones\": {\n      \"499712\": {\n        \"step\": 122,\n        \"train_bytes\": 499712,\n        \"val_bits_per_byte\": 3.708231830763551,\n        \"val_loss_nats_per_byte\": 2.5703504383563995,\n        \"val_next_byte_accuracy\": 0.339080810546875\n      }\n    }\n  },\n  \"wall_time_s\": 47.48395609855652\n}\n"
+  },
+  {
+    "phase": "pilot",
+    "arch": "conv",
+    "condition": "natural",
+    "seed": 0,
+    "out": "results\\runs\\pilot_conv_natural_seed0",
+    "returncode": 0,
+    "wall_time_s": 43.69,
+    "tail": "{\n  \"out\": \"C:\\\\Users\\\\Operations 3\\\\Music\\\\aether\\\\aether-repo\\\\models\\\\aether-micro-003\\\\results\\\\runs\\\\pilot_conv_natural_seed0\",\n  \"arch\": \"conv\",\n  \"condition\": \"natural\",\n  \"seed\": 0,\n  \"parameters\": 336384,\n  \"steps\": 122,\n  \"final\": {\n    \"val_bits_per_byte\": 3.383507905020802,\n    \"val_loss_nats_per_byte\": 2.345268964767456,\n    \"val_next_byte_accuracy\": 0.386505126953125,\n    \"step\": 122,\n    \"train_bytes\": 499712,\n    \"train_loss\": 2.0191686153411865,\n    \"best_val_bits_per_byte\": 3.383507905020802,\n    \"milestones\": {\n      \"499712\": {\n        \"step\": 122,\n        \"train_bytes\": 499712,\n        \"val_bits_per_byte\": 3.383507905020802,\n        \"val_loss_nats_per_byte\": 2.345268964767456,\n        \"val_next_byte_accuracy\": 0.386505126953125\n      }\n    }\n  },\n  \"wall_time_s\": 36.666282176971436\n}\n"
+  },
+  {
+    "phase": "pilot",
+    "arch": "conv",
+    "condition": "mixed",
+    "seed": 0,
+    "out": "results\\runs\\pilot_conv_mixed_seed0",
+    "returncode": 0,
+    "wall_time_s": 33.08,
+    "tail": "{\n  \"out\": \"C:\\\\Users\\\\Operations 3\\\\Music\\\\aether\\\\aether-repo\\\\models\\\\aether-micro-003\\\\results\\\\runs\\\\pilot_conv_mixed_seed0\",\n  \"arch\": \"conv\",\n  \"condition\": \"mixed\",\n  \"seed\": 0,\n  \"parameters\": 336384,\n  \"steps\": 122,\n  \"final\": {\n    \"val_bits_per_byte\": 3.5144537755612357,\n    \"val_loss_nats_per_byte\": 2.4360337257385254,\n    \"val_next_byte_accuracy\": 0.36663818359375,\n    \"step\": 122,\n    \"train_bytes\": 499712,\n    \"train_loss\": 2.184326648712158,\n    \"best_val_bits_per_byte\": 3.5144537755612357,\n    \"milestones\": {\n      \"499712\": {\n        \"step\": 122,\n        \"train_bytes\": 499712,\n        \"val_bits_per_byte\": 3.5144537755612357,\n        \"val_loss_nats_per_byte\": 2.4360337257385254,\n        \"val_next_byte_accuracy\": 0.36663818359375\n      }\n    }\n  },\n  \"wall_time_s\": 20.29722809791565\n}\n"
+  },
+  {
+    "phase": "pilot",
+    "arch": "transformer",
+    "condition": "natural",
+    "seed": 0,
+    "out": "results\\runs\\pilot_transformer_natural_seed0",
+    "returncode": 0,
+    "wall_time_s": 49.19,
+    "tail": "{\n  \"out\": \"C:\\\\Users\\\\Operations 3\\\\Music\\\\aether\\\\aether-repo\\\\models\\\\aether-micro-003\\\\results\\\\runs\\\\pilot_transformer_natural_seed0\",\n  \"arch\": \"transformer\",\n  \"condition\": \"natural\",\n  \"seed\": 0,\n  \"parameters\": 335040,\n  \"steps\": 122,\n  \"final\": {\n    \"val_bits_per_byte\": 3.978568048988771,\n    \"val_loss_nats_per_byte\": 2.7577332258224487,\n    \"val_next_byte_accuracy\": 0.26104736328125,\n    \"step\": 122,\n    \"train_bytes\": 499712,\n    \"train_loss\": 2.520958185195923,\n    \"best_val_bits_per_byte\": 3.978568048988771,\n    \"milestones\": {\n      \"499712\": {\n        \"step\": 122,\n        \"train_bytes\": 499712,\n        \"val_bits_per_byte\": 3.978568048988771,\n        \"val_loss_nats_per_byte\": 2.7577332258224487,\n        \"val_next_byte_accuracy\": 0.26104736328125\n      }\n    }\n  },\n  \"wall_time_s\": 43.32473921775818\n}\n"
+  },
+  {
+    "phase": "pilot",
+    "arch": "transformer",
+    "condition": "mixed",
+    "seed": 0,
+    "out": "results\\runs\\pilot_transformer_mixed_seed0",
+    "returncode": 0,
+    "wall_time_s": 18.21,
+    "tail": "{\n  \"out\": \"C:\\\\Users\\\\Operations 3\\\\Music\\\\aether\\\\aether-repo\\\\models\\\\aether-micro-003\\\\results\\\\runs\\\\pilot_transformer_mixed_seed0\",\n  \"arch\": \"transformer\",\n  \"condition\": \"mixed\",\n  \"seed\": 0,\n  \"parameters\": 335040,\n  \"steps\": 122,\n  \"final\": {\n    \"val_bits_per_byte\": 4.104297384758897,\n    \"val_loss_nats_per_byte\": 2.844882160425186,\n    \"val_next_byte_accuracy\": 0.248809814453125,\n    \"step\": 122,\n    \"train_bytes\": 499712,\n    \"train_loss\": 2.659616470336914,\n    \"best_val_bits_per_byte\": 4.104297384758897,\n    \"milestones\": {\n      \"499712\": {\n        \"step\": 122,\n        \"train_bytes\": 499712,\n        \"val_bits_per_byte\": 4.104297384758897,\n        \"val_loss_nats_per_byte\": 2.844882160425186,\n        \"val_next_byte_accuracy\": 0.248809814453125\n      }\n    }\n  },\n  \"wall_time_s\": 12.762751340866089\n}\n"
+  }
+]

@@ -1,0 +1,659 @@
+{
+  "experiment": "aether-micro-003",
+  "title": "Learned Memory, Attention and Language Development",
+  "frozen_on": "2026-12-08",
+  "branch": "research/aether-micro-003",
+  "base_commit": "8197852d5c081b214e96cd357378bce917112ac4",
+  "base_milestone": "AETHER-M002 (validated commit)",
+  "status": "frozen protocol (pre-training)",
+  "vocab": {
+    "name": "utf8-bytes-256",
+    "size": 256,
+    "special_tokens": [],
+    "note": "Byte values 0-255 map to ids 0-255. No special tokens; natural windows never cross document boundaries."
+  },
+  "context_len": 128,
+  "batch_size": 32,
+  "milestones_train_bytes": [
+    1000000,
+    5000000,
+    10000000
+  ],
+  "eval_every_train_bytes": 500000,
+  "seeds": {
+    "pilot": [
+      0
+    ],
+    "main": [
+      0,
+      1
+    ]
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08
+  },
+  "schedule": {
+    "name": "cosine",
+    "warmup_fraction": 0.05,
+    "min_lr_fraction": 0.1
+  },
+  "grad_clip": 1,
+  "threads": 4,
+  "validation_windows": 256,
+  "eval_windows": 1024,
+  "eval_seed": 999,
+  "context_eval_targets": 2048,
+  "repeat_probe_targets": 1024,
+  "retrieval_eval": {
+    "in_distribution_items": 256,
+    "ood_items": 256,
+    "counterfactual_pairs": 256,
+    "eval_seeds": {
+      "in_distribution": 7000001,
+      "heldout_template": 7000002,
+      "counterfactual": 7000003
+    }
+  },
+  "architectures": {
+    "hybrid": {
+      "role": "candidate_aether_hybrid",
+      "model_config": {
+        "d_model": 128,
+        "conv_dilations": [
+          1,
+          2,
+          4
+        ],
+        "conv_kernel": 3,
+        "attn_layers": 2,
+        "n_heads": 4,
+        "ff_hidden": 192,
+        "context_len": 128,
+        "use_position_embedding": true
+      },
+      "parameters": 333312,
+      "note": "3 local dilated-conv blocks (dilations 1,2,4) then 2 causal self-attention blocks; learned absolute positions added before attention; tied byte head."
+    },
+    "conv": {
+      "role": "control_m002_style_serial_dilated_conv",
+      "model_config": {
+        "d_model": 128,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "conv_kernel": 3,
+        "context_len": 128
+      },
+      "parameters": 336384,
+      "note": "M002 conv_pm specification reproduced exactly; theoretical convolution receptive field 127 positions (first byte of a 128-byte window not visible at the final position)."
+    },
+    "transformer": {
+      "role": "control_conventional_causal_transformer",
+      "model_config": {
+        "d_model": 144,
+        "n_layers": 2,
+        "n_heads": 4,
+        "ff_hidden": 192,
+        "context_len": 128,
+        "use_position_embedding": true
+      },
+      "parameters": 335040,
+      "note": "M002-equivalent conventional causal Transformer control; full 128-position attention."
+    }
+  },
+  "parameter_matching": {
+    "target_architecture": "hybrid",
+    "target_parameters": 335000,
+    "counts": {
+      "hybrid": 333312,
+      "conv": 336384,
+      "transformer": 335040
+    },
+    "deviation_from_target": {
+      "hybrid": -0.005039,
+      "conv": 0.004131,
+      "transformer": 0.000119
+    },
+    "max_pairwise_spread_fraction": 0.009217,
+    "tolerance_fraction": 0.05,
+    "note": "All three primary architectures within 0.92% of each other (much tighter than the required 5%). Parameter matching is not compute matching; measured throughput and MAC estimates are reported separately."
+  },
+  "compute_accounting": {
+    "benchmark_file": "results/compute/benchmark.json",
+    "measured_cpu": {
+      "hybrid_train_bytes_per_second": 40516.4,
+      "conv_train_bytes_per_second": 35079.9,
+      "transformer_train_bytes_per_second": 52373.8,
+      "hybrid_inference_bytes_per_second": 384.79,
+      "conv_inference_bytes_per_second": 298.56,
+      "transformer_inference_bytes_per_second": 1130.06,
+      "threads": 4,
+      "batch_size": 32,
+      "context_len": 128
+    },
+    "approx_macs_per_predicted_byte": {
+      "hybrid": 377984,
+      "conv": 329984,
+      "transformer": 387072
+    },
+    "mac_assumptions": "One MAC per dense multiply-accumulate; embedding gathers, normalization, GELU, softmax and biases excluded; depthwise conv taps counted; attention score+weighted-sum cost 2*T*d per layer at T=128.",
+    "frozen_budget": {
+      "trajectories": 12,
+      "processed_bytes_per_trajectory": 10000000,
+      "total_processed_bytes": 120000000,
+      "estimated_minutes_12_runs": 57,
+      "wall_clock_target_s": 7200,
+      "rule": "Budget frozen BEFORE main training from the benchmark above. No automatic budget increase after unfavorable results."
+    }
+  },
+  "data": {
+    "shuffle_capacity": 512,
+    "source": "Project Gutenberg public-domain texts streamed incrementally with bounded memory; local cache used as incremental read source with --prefer-cache.",
+    "license_note": "Project Gutenberg texts: public domain in the United States; see https://www.gutenberg.org/license",
+    "split_rule": "Document-disjoint. Train: 12 books. Validation: Dracula + Great Expectations (selection only; M002 validation documents). Test: Huckleberry Finn + Middlemarch, fresh sources never examined in M001/M002. M002 test books (Moby-Dick, Odyssey) are historical development evidence only.",
+    "stream_vs_cache": "Primary training path is incremental cached streaming over local cache files (--prefer-cache), not whole-corpus loading; live HTTP streaming is supported and was used for the one-time fetch; both paths share the same byte-stream normalization.",
+    "documents": [
+      {
+        "id": "a-tale-of-two-cities-98",
+        "url": "https://www.gutenberg.org/files/98/98-0.txt",
+        "split": "train",
+        "origin": "cached_legacy",
+        "cache_path": "models/aether-micro-002/data/raw/a-tale-of-two-cities-98.txt",
+        "raw_bytes": 771600,
+        "body_bytes": 771304,
+        "unique_body_bytes": 771304,
+        "raw_sha256": "e3dfeb67feb904ac0f73a35204a175c58248422c2be8556802cb8820d958d67c",
+        "body_sha256": "eeb076c411703b1a262ff00fb42255e350bdb3ca6ac22a3f466d748ec1ea1eba"
+      },
+      {
+        "id": "alice-wonderland-11",
+        "url": "https://www.gutenberg.org/files/11/11-0.txt",
+        "split": "train",
+        "origin": "cached_legacy",
+        "cache_path": "models/aether-micro-002/data/raw/alice-wonderland-11.txt",
+        "raw_bytes": 151191,
+        "body_bytes": 151024,
+        "unique_body_bytes": 151024,
+        "raw_sha256": "a3a27f8edbf7fcd9b8ba8435494440e24952deaa3e2f2d65192d4cb7ca403754",
+        "body_sha256": "b93e125a004c191f463c4b70fdbfa9417abe8a163b4b0e46048ecfd1f4c48bbb"
+      },
+      {
+        "id": "brothers-karamazov-28054",
+        "url": "https://www.gutenberg.org/files/28054/28054-0.txt",
+        "split": "train",
+        "origin": "fetched",
+        "cache_path": "models/aether-micro-003/data/raw/brothers-karamazov-28054.txt",
+        "raw_bytes": 1982184,
+        "body_bytes": 1981587,
+        "unique_body_bytes": 1981587,
+        "raw_sha256": "5c82b5038b7759b306a31b580d9407b12ee1890694c422d33c72cca76be8e3b2",
+        "body_sha256": "eae7d922ac94a0e3e3ac962f93ef685b692201e9be1cfebf3796e1cdf91a669f"
+      },
+      {
+        "id": "dracula-345",
+        "url": "https://www.gutenberg.org/files/345/345-0.txt",
+        "split": "validation",
+        "origin": "cached_legacy",
+        "cache_path": "models/aether-micro-002/data/raw/dracula-345.txt",
+        "raw_bytes": 870683,
+        "body_bytes": 870539,
+        "unique_body_bytes": 870539,
+        "raw_sha256": "8cf05c0f0ac5b282d84f2fb36dbccd744bdb5bce7b5612438a63b43cbe27b472",
+        "body_sha256": "184efaf5bfa4d3e92ba69e746dacc307315e8b29fce2ddaa88f72fb0fe6c1fe8"
+      },
+      {
+        "id": "emma-158",
+        "url": "https://www.gutenberg.org/files/158/158-0.txt",
+        "split": "train",
+        "origin": "fetched",
+        "cache_path": "models/aether-micro-003/data/raw/emma-158.txt",
+        "raw_bytes": 897582,
+        "body_bytes": 897228,
+        "unique_body_bytes": 897228,
+        "raw_sha256": "f2719c1869d7d124783ff422fa93d6d16b2994506269410f64f81304586b2253",
+        "body_sha256": "fe70dc8861afb58491ae61a90600597fb23a6a17c6efae95bce244e34d45d987"
+      },
+      {
+        "id": "great-expectations-1400",
+        "url": "https://www.gutenberg.org/files/1400/1400-0.txt",
+        "split": "validation",
+        "origin": "cached_legacy",
+        "cache_path": "models/aether-micro-002/data/raw/great-expectations-1400.txt",
+        "raw_bytes": 1038512,
+        "body_bytes": 1038404,
+        "unique_body_bytes": 1038404,
+        "raw_sha256": "48dd8f292e68ff2856675a60b48bcd80b1ebe6ed58ac3e6f91a2bb2400f1e345",
+        "body_sha256": "421683845fa9797f8d33b7f5d7fbc6fff588311803914d26264a7250ae14ad6f"
+      },
+      {
+        "id": "heart-of-darkness-219",
+        "url": "https://www.gutenberg.org/files/219/219-0.txt",
+        "split": "train",
+        "origin": "cached_legacy",
+        "cache_path": "models/aether-micro-002/data/raw/heart-of-darkness-219.txt",
+        "raw_bytes": 214041,
+        "body_bytes": 213925,
+        "unique_body_bytes": 213925,
+        "raw_sha256": "e6ceaf2ba7cafd3973b58719983d75b444d65dff5c94462c1a0b88947f62c581",
+        "body_sha256": "a6adf357e62cb5c30eff212407c4557a8bd002c7366505a3d1a63a6edc39ccaf"
+      },
+      {
+        "id": "huckleberry-finn-76",
+        "url": "https://www.gutenberg.org/files/76/76-0.txt",
+        "split": "test",
+        "origin": "fetched",
+        "cache_path": "models/aether-micro-003/data/raw/huckleberry-finn-76.txt",
+        "raw_bytes": 590757,
+        "body_bytes": 590468,
+        "unique_body_bytes": 590468,
+        "raw_sha256": "871bff91213ee10c95a7e05a84ca5de423ff7cd0a4dd4aafc8bea992acd6d1da",
+        "body_sha256": "c501e7bd363f366bb59f36b279af39f50e29ee8a94ad1ea2440a5a52350e6bbb"
+      },
+      {
+        "id": "jane-eyre-1260",
+        "url": "https://www.gutenberg.org/files/1260/1260-0.txt",
+        "split": "train",
+        "origin": "fetched",
+        "cache_path": "models/aether-micro-003/data/raw/jane-eyre-1260.txt",
+        "raw_bytes": 1044063,
+        "body_bytes": 1043776,
+        "unique_body_bytes": 1043776,
+        "raw_sha256": "693618b2da336410626b96d793af9988215d39a8e5f192e3e7800c5f927d6c43",
+        "body_sha256": "b03763bbde39ae2ccb9ce7cf6b100b465ae069aced14029d98e66de4052048c0"
+      },
+      {
+        "id": "middlemarch-145",
+        "url": "https://www.gutenberg.org/files/145/145-0.txt",
+        "split": "test",
+        "origin": "fetched",
+        "cache_path": "models/aether-micro-003/data/raw/middlemarch-145.txt",
+        "raw_bytes": 1812793,
+        "body_bytes": 1812298,
+        "unique_body_bytes": 1812298,
+        "raw_sha256": "23640c07fcad3eecf144073fab9f2452beb4735271becb179fdd2ac9f61eca75",
+        "body_sha256": "d438ae05d2f4e66477d9c4d8770fc0b041a1eaa9c9cad3d38cb89abcab61702e"
+      },
+      {
+        "id": "moby-dick-2701",
+        "url": "https://www.gutenberg.org/files/2701/2701-0.txt",
+        "split": "historical_test",
+        "origin": "cached_legacy",
+        "cache_path": "models/aether-micro-002/data/raw/moby-dick-2701.txt",
+        "raw_bytes": 1234646,
+        "body_bytes": 1234329,
+        "unique_body_bytes": 1234329,
+        "raw_sha256": "f12eb530502755ef2b8f535e2ecef3e95802eab584e60ac7992ccf856256fdbe",
+        "body_sha256": "6fa8f560713eb2b3ada5dc835d8e274d51c50dde6cdc31b6680d5a0769e20d66"
+      },
+      {
+        "id": "picture-of-dorian-gray-174",
+        "url": "https://www.gutenberg.org/files/174/174-0.txt",
+        "split": "train",
+        "origin": "cached_legacy",
+        "cache_path": "models/aether-micro-002/data/raw/picture-of-dorian-gray-174.txt",
+        "raw_bytes": 446090,
+        "body_bytes": 445978,
+        "unique_body_bytes": 445978,
+        "raw_sha256": "7782dd93e6a457979ef451735c9fe4bd666968c314859d545f0d27a8c9b86aa2",
+        "body_sha256": "cff1585005b24cf871b1aadec2b4413ecc742c8f926c6a39ab76322c2fcf19c0"
+      },
+      {
+        "id": "pride-and-prejudice-1342",
+        "url": "https://www.gutenberg.org/files/1342/1342-0.txt",
+        "split": "train",
+        "origin": "cached_legacy",
+        "cache_path": "models/aether-micro-002/data/raw/pride-and-prejudice-1342.txt",
+        "raw_bytes": 738046,
+        "body_bytes": 737464,
+        "unique_body_bytes": 737464,
+        "raw_sha256": "81300b79e8a8d65ac530a97578417d06137e3bbc90622a10a65e5036183d2500",
+        "body_sha256": "76c0c74446b2a0aea3a934e1c7359bc1cabd715ff5a7d0f63b3a676d1ac4f716"
+      },
+      {
+        "id": "scarlet-letter-25344",
+        "url": "https://www.gutenberg.org/files/25344/25344-0.txt",
+        "split": "train",
+        "origin": "cached_legacy",
+        "cache_path": "models/aether-micro-002/data/raw/scarlet-letter-25344.txt",
+        "raw_bytes": 497782,
+        "body_bytes": 497519,
+        "unique_body_bytes": 497519,
+        "raw_sha256": "62bdf2d100322b0d77675e690d9beec12dc77971443e0bfeced95f318862e3e4",
+        "body_sha256": "5dacd5426d7f58d714b281b823120520268d1160d92de9bbfc1e36f5e3a2a127"
+      },
+      {
+        "id": "sherlock-holmes-1661",
+        "url": "https://www.gutenberg.org/files/1661/1661-0.txt",
+        "split": "train",
+        "origin": "cached_legacy",
+        "cache_path": "models/aether-micro-002/data/raw/sherlock-holmes-1661.txt",
+        "raw_bytes": 607504,
+        "body_bytes": 587714,
+        "unique_body_bytes": 587714,
+        "raw_sha256": "b9c105a5c0cf9fcb37c7d0211658851ed56074519c9455d15e20f04c0c5a3174",
+        "body_sha256": "2b7238758a350af441475489c7db10b8d8e9686a3897b1acebd7e81723960f80"
+      },
+      {
+        "id": "the-odyssey-1727",
+        "url": "https://www.gutenberg.org/files/1727/1727-0.txt",
+        "split": "historical_test",
+        "origin": "cached_legacy",
+        "cache_path": "models/aether-micro-002/data/raw/the-odyssey-1727.txt",
+        "raw_bytes": 686287,
+        "body_bytes": 686043,
+        "unique_body_bytes": 686043,
+        "raw_sha256": "ebe112680b85df26a92ce34a66edec77a4d6748cc13261be6716ad4fc95fe4b4",
+        "body_sha256": "eb1e4da45d6a988bc8f64fc135b1cb7b30d20c49a88cb7ece8ca1729badae1a2"
+      },
+      {
+        "id": "the-time-machine-35",
+        "url": "https://www.gutenberg.org/files/35/35-0.txt",
+        "split": "train",
+        "origin": "cached_legacy",
+        "cache_path": "models/aether-micro-002/data/raw/the-time-machine-35.txt",
+        "raw_bytes": 181575,
+        "body_bytes": 181405,
+        "unique_body_bytes": 181405,
+        "raw_sha256": "507f5cca3fa0b2bac1d7e6daac24852564639d62a8b9247a7f714511a0b8e032",
+        "body_sha256": "ad87cd2c90e29b1b342cba7cfb13c50d4ebe207b76e47e5ad34c6495cf63ca2e"
+      },
+      {
+        "id": "treasure-island-120",
+        "url": "https://www.gutenberg.org/files/120/120-0.txt",
+        "split": "train",
+        "origin": "cached_legacy",
+        "cache_path": "models/aether-micro-002/data/raw/treasure-island-120.txt",
+        "raw_bytes": 372720,
+        "body_bytes": 372456,
+        "unique_body_bytes": 372456,
+        "raw_sha256": "f65a6168abcaaa8d31d1aa31992edb8bb21e54210b7b755c44cfb5e5ee90a5c6",
+        "body_sha256": "a73299456144866c6e4e97d1cd254705fb2e128c440e7babf93cb01dd47a36b5"
+      }
+    ],
+    "split_totals_bytes": {
+      "train": 7881380,
+      "validation": 1908943,
+      "test": 2402766,
+      "historical_test": 1920372
+    },
+    "unique_source_bytes": {
+      "train": 7881380,
+      "validation": 1908943,
+      "test": 2402766,
+      "historical_test": 1920372
+    },
+    "integrity": {
+      "exact_duplicate_groups": [],
+      "cross_split_near_duplicates": [],
+      "split_disjoint_by_doc_id": true,
+      "method": "Body SHA-256 exact duplicates + 2KB-block fingerprint Jaccard >= 0.5 across splits"
+    }
+  },
+  "procedural_data": {
+    "ratio": 0.15,
+    "role": "condition B intervention: frozen 15% of supervised target bytes are procedural retrieval episodes; condition A has ratio 0.0 and the same natural stream.",
+    "budget_control": "Total processed target bytes (10M) and supervised target counts are identical across conditions; natural vs procedural target bytes are reported separately. Condition B therefore sees 85% as many natural bytes as condition A.",
+    "generator_module": "src/procedural.py",
+    "generator_config": {
+      "context_len": 128,
+      "train": {
+        "templates": [
+          "kv_compact",
+          "kv_bracket",
+          "kv_remember"
+        ],
+        "distractor_set": "train",
+        "key_len": [
+          4,
+          10
+        ],
+        "value_len": [
+          4,
+          8
+        ],
+        "pairs": [
+          1,
+          2
+        ],
+        "episodes": [
+          1,
+          2
+        ],
+        "p_second_episode": 0.45,
+        "distance": [
+          16,
+          100
+        ]
+      },
+      "eval_in_distribution": {
+        "templates": [
+          "kv_compact",
+          "kv_bracket",
+          "kv_remember"
+        ],
+        "distractor_set": "eval",
+        "key_len": [
+          4,
+          10
+        ],
+        "value_len": [
+          4,
+          10
+        ],
+        "pairs": [
+          1,
+          2
+        ],
+        "distance": [
+          16,
+          110
+        ]
+      },
+      "eval_heldout_template": {
+        "templates": [
+          "kv_arrow",
+          "kv_verbose"
+        ],
+        "distractor_set": "ood",
+        "key_len": [
+          4,
+          10
+        ],
+        "value_len": [
+          6,
+          12
+        ],
+        "pairs": [
+          2,
+          3
+        ],
+        "distance": [
+          32,
+          118
+        ]
+      },
+      "eval_seed_floor": 7000000,
+      "train_seed_floor": 1000000,
+      "n_episodes_window": 2
+    },
+    "task_families": [
+      "random identifier recall",
+      "earlier key-value association",
+      "delayed string copying",
+      "multiple competing identifiers",
+      "distractor text",
+      "variable retrieval distances",
+      "repeated patterns",
+      "previously unseen identifiers and combinations"
+    ],
+    "generalization_integrity": {
+      "train_vs_eval_seeds": "disjoint seed ranges (train >= 1,000,000; eval >= 7,000,000)",
+      "templates": "two formatting templates (kv_arrow, kv_verbose) held out from training",
+      "distractor_vocabulary": "three disjoint distractor word sets (train/eval/ood)",
+      "values_and_keys": "procedurally random, unseen at evaluation",
+      "combinations": "held-out template x distance x pair-count combinations; OOD split uses 2-3 competing pairs with longer values and distances",
+      "answer_positions": "variable across windows; no fixed answer slot",
+      "counterfactuals": "paired prompts where only the earlier stored value changes; the correct generated answer must change accordingly",
+      "runtime": "no symbolic retrieval or answer substitution inside the model; all answers are neural predictions"
+    },
+    "answer_loss_weight": 6.0,
+    "loss_weighting": "Procedural answer-span target positions carry 6x weight in the training loss (natural positions 1x). Total processed bytes and supervised target counts are unchanged; this retrieval-oriented emphasis is reported and applied identically in every mixed run. All answers are still predicted by learned weights.",
+    "value_alphabet": "Values use lowercase letters only (keys remain lowercase alnum random ids); lower per-byte value entropy makes the copy task learnable at a tiny budget.",
+    "extra_query": "Windows with 2+ competing key-value definitions add a second query for a different earlier key when it fits, doubling answer spans and eliminating wasted padding."
+  },
+  "baselines": {
+    "unigram_alpha": 1,
+    "bigram_alpha": 0.1,
+    "trigram_alpha": 0.05,
+    "interpolation_weights_trigram_bigram_unigram": [
+      0.55,
+      0.35,
+      0.1
+    ]
+  },
+  "run_matrix": {
+    "pilot": {
+      "architectures": [
+        "hybrid",
+        "conv",
+        "transformer"
+      ],
+      "conditions": [
+        "natural",
+        "mixed"
+      ],
+      "seeds": [
+        0
+      ],
+      "train_bytes": 500000,
+      "purpose": "training-stability and procedural-task-integrity pilot before main runs; not part of the 12 main trajectories"
+    },
+    "main": {
+      "architectures": [
+        "hybrid",
+        "conv",
+        "transformer"
+      ],
+      "conditions": [
+        "natural",
+        "mixed"
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "trajectories": 12,
+      "milestones_train_bytes": [
+        1000000,
+        5000000,
+        10000000
+      ],
+      "note": "2 paired exploratory seeds x 3 architectures x 2 data conditions = 12 main trajectories (the frozen maximum)."
+    }
+  },
+  "prompts": [
+    "Alice was beginning to get very tired",
+    "The man said to the woman,",
+    "Once upon a time there was a",
+    "It was a bright cold day in April, and the clocks were striking",
+    "Call me Ishmael. Some years ago",
+    "Sing to me of the man of many turns"
+  ],
+  "generation": {
+    "greedy": true,
+    "temperature": 0.8,
+    "top_k": 40,
+    "max_new_bytes": 300,
+    "seed": 0
+  },
+  "checkpointing": {
+    "training_format": "aether-m003-training-v1 (trusted-local pickle; atomic write)",
+    "inference_format": "aether-m003-inference-v1 (weights_only=True; tensors + primitives + run identity + config identity SHA-256)",
+    "contents": [
+      "model state_dict",
+      "optimizer state",
+      "RNG states",
+      "mixed-stream cursor (natural + procedural + mixture RNG)",
+      "scheduler state",
+      "run configuration identity SHA-256",
+      "data provenance",
+      "historical best validation BPB",
+      "metrics incl. milestone records"
+    ]
+  },
+  "evaluation": {
+    "language_quality": [
+      "held-out bits per byte on validation and fresh test",
+      "next-byte accuracy",
+      "repetition (repeated-trigram rate, max byte repeat run)",
+      "actual strict UTF-8 validity",
+      "prompt sensitivity",
+      "verbatim generated samples",
+      "unigram/bigram/trigram/interpolated n-gram baselines"
+    ],
+    "context_utilization": [
+      "fixed-target BPB at 9/16/32/64/128-byte contexts",
+      "corrected repeat-distance probe bounded to the preceding 128-byte window",
+      "earlier-context counterfactual sensitivity",
+      "autoregressive exact-copy accuracy",
+      "per-byte retrieval accuracy",
+      "retrieval success versus distance",
+      "held-out template generalization"
+    ],
+    "resource_efficiency": [
+      "trainable parameters",
+      "actual weight bytes",
+      "training wall-clock",
+      "inference throughput",
+      "estimated MACs with explicit assumptions",
+      "peak working set where measurable"
+    ],
+    "retrieval_probes_for_every_primary_architecture": true,
+    "corrected_m002_defects": [
+      "teacher-forced exact-copy replaced by genuine autoregressive generation accuracy; teacher-forced next-byte loss retained only as a separate diagnostic",
+      "repeat-distance probe searches only inside the relevant preceding 128-byte context window",
+      "UTF-8 validity measured by actual strict decoding, not a hard-coded True",
+      "inference exports and evaluation records retain checkpoint seed, training budget, step, architecture/config identity hash",
+      "receptive-field text corrected: 127 positions do not cover every position of a 128-byte window (first byte is outside the final convolution receptive field)",
+      "completed runs are validated by identity/budget/milestone metadata before being skipped",
+      "new scripts/reports use repo-relative portable paths",
+      "retrieval probes executed for every primary architecture and both training conditions"
+    ]
+  },
+  "proposed_continuation_criteria": {
+    "status": "FROZEN BEFORE SUBSTANTIVE TRAINING; proposed exploratory thresholds, not assumed outcomes",
+    "primary": "autoregressive exact-copy accuracy on held-out in-distribution procedural items (unseen seeds/values) >= 0.50",
+    "improvement_over_m002_style_baseline": "hybrid+mixed exact-copy >= conv+mixed + 0.10 absolute (meaningful improvement over the M002-style serial-conv control)",
+    "transfer_heldout_templates": "hybrid+mixed held-out-template exact-copy >= 0.20 and >= conv+mixed + 0.05",
+    "transfer_distances": "hybrid+mixed exact-copy at retrieval distance >= 64 bytes >= 0.30",
+    "counterfactual_dependence": ">= 0.90 of counterfactual pairs change the generated answer when only the stored value changes; >= 0.50 of pairs match their own stored value",
+    "natural_language_guardrail": "hybrid+mixed fresh-test BPB no more than 5% worse (relative) than hybrid+natural (corresponding natural-only control)",
+    "deployment": "best model remains runnable offline on CPU with the delivered inference package",
+    "caution": "Passing synthetic retrieval alone does not establish general intelligence or coherent language understanding."
+  },
+  "m002_baseline_preservation": {
+    "selected_by": "validation BPB only (lowest best_val_bits_per_byte among completed M002 primary runs)",
+    "run": "models/aether-micro-002/results/runs/conv_pm_seed2",
+    "arch": "conv_pm",
+    "parameters": 336384,
+    "best_val_bits_per_byte": 2.0764211628393316,
+    "preserved": "M002 artifacts are untouched; the strongest checkpoint is copied into the M003 deliverable package for runnable comparison."
+  },
+  "design_iteration": {
+    "recorded": "2026-12-08, before main training",
+    "pilot_1m_probe": "At 500k and 1M bytes the initial design showed answer-position learning but 0% exact copy; the frozen protocol was strengthened before main training with lower-entropy values, answer-span loss weighting (6x) and second queries. No main trajectory had been run.",
+    "rule": "Budget unchanged at 12 trajectories x 10M bytes."
+  }
+}

@@ -1,0 +1,7 @@
+data/raw/
+data/cache/
+data/stream-cache/
+results/runs/
+tests/_tmp/
+__pycache__/
+*.pyc

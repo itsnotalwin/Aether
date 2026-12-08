@@ -1,0 +1,71 @@
+{
+  "batch_size": 32,
+  "context_len": 128,
+  "threads": 4,
+  "warmup_steps": 5,
+  "measured_steps": 20,
+  "training": [
+    {
+      "arch": "hybrid",
+      "parameters": 333312,
+      "steps": 20,
+      "batch_size": 32,
+      "context_len": 128,
+      "threads": 4,
+      "wall_time_s": 2.022,
+      "train_bytes_per_second": 40516.4,
+      "ms_per_step": 101.1
+    },
+    {
+      "arch": "conv",
+      "parameters": 336384,
+      "steps": 20,
+      "batch_size": 32,
+      "context_len": 128,
+      "threads": 4,
+      "wall_time_s": 2.335,
+      "train_bytes_per_second": 35079.9,
+      "ms_per_step": 116.8
+    },
+    {
+      "arch": "transformer",
+      "parameters": 335040,
+      "steps": 20,
+      "batch_size": 32,
+      "context_len": 128,
+      "threads": 4,
+      "wall_time_s": 1.564,
+      "train_bytes_per_second": 52373.8,
+      "ms_per_step": 78.2
+    }
+  ],
+  "inference": [
+    {
+      "arch": "hybrid",
+      "generated_bytes": 64,
+      "wall_time_s": 0.166,
+      "bytes_per_second": 384.79
+    },
+    {
+      "arch": "conv",
+      "generated_bytes": 64,
+      "wall_time_s": 0.214,
+      "bytes_per_second": 298.56
+    },
+    {
+      "arch": "transformer",
+      "generated_bytes": 64,
+      "wall_time_s": 0.057,
+      "bytes_per_second": 1130.06
+    }
+  ],
+  "peak_working_set_mb": 0.0,
+  "budget": {
+    "slowest_train_bytes_per_second": 35079.9,
+    "estimated_seconds_12_runs_10m_each": 3420.8,
+    "estimated_minutes_12_runs_10m_each": 57.0,
+    "frozen_total_processed_bytes": 120000000,
+    "frozen_total_training_wall_clock_target_s": 7200,
+    "note": "Budget frozen before main training: 12 trajectories x 10M processed bytes, CPU only, no automatic budget increase."
+  }
+}
