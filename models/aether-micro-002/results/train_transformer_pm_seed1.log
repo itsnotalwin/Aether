@@ -1,0 +1,49 @@
+﻿py.exe : C:\Users\Operations 3\Music\aether\aether-repo\models\aether-micro-002\src\models.py:283: UserWarning: 
+enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+At C:\Users\Operations 3\Music\aether\aether-repo\models\aether-micro-002\run_matrix.ps1:16 char:3
++   & $py -3 src/train.py --arch $arch --seed $seed --prefer-cache --ou ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Operat..._first was True:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  self.transformer = nn.TransformerEncoder(layer, num_layers=n_layers)
+{
+  "out": "results\\runs\\transformer_pm_seed1",
+  "arch": "transformer_pm",
+  "seed": 1,
+  "parameters": 335040,
+  "steps": 2441,
+  "final": {
+    "val_bits_per_byte": 2.3434969769651572,
+    "val_loss_nats_per_byte": 1.6243883222341537,
+    "val_next_byte_accuracy": 0.522247314453125,
+    "step": 2441,
+    "train_bytes": 9998336,
+    "train_loss": 1.4172481298446655,
+    "best_val_bits_per_byte": 2.211790169185981,
+    "milestones": {
+      "999424": {
+        "step": 244,
+        "train_bytes": 999424,
+        "val_bits_per_byte": 3.2833723824171384,
+        "val_loss_nats_per_byte": 2.27586030960083,
+        "val_next_byte_accuracy": 0.349945068359375
+      },
+      "4997120": {
+        "step": 1220,
+        "train_bytes": 4997120,
+        "val_bits_per_byte": 2.6032150723174325,
+        "val_loss_nats_per_byte": 1.8044111877679825,
+        "val_next_byte_accuracy": 0.4920654296875
+      },
+      "9998336": {
+        "step": 2441,
+        "train_bytes": 9998336,
+        "val_bits_per_byte": 2.3434969769651572,
+        "val_loss_nats_per_byte": 1.6243883222341537,
+        "val_next_byte_accuracy": 0.522247314453125
+      }
+    }
+  },
+  "wall_time_s": 309.60530042648315
+}
