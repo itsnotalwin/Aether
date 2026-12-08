@@ -1,0 +1,35 @@
+{
+  "experiment": "aether-micro-001",
+  "frozen_on": "2026-12-08",
+  "base_commit": "13603cf0060ddbddb2d2aea25d509b3d68ab71ea",
+  "vocab": {"name": "utf8-bytes-256", "size": 256, "special_tokens": [], "note": "Fixed UTF-8 byte vocabulary: byte values 0-255 map to ids 0-255. No special tokens are used; training windows are raw byte streams and generation seeds from the prompt bytes (empty prompt falls back to a single space byte, documented in src/infer.py)."},
+  "context_len": 128,
+  "batch_size": 32,
+  "train_bytes_budget": 1000000,
+  "seeds": {"smoke": [0], "main": [0, 1, 2]},
+  "optimizer": {"name": "AdamW", "lr": 0.003, "weight_decay": 0.01, "betas": [0.9, 0.999], "eps": 1e-08},
+  "schedule": {"name": "cosine", "warmup_fraction": 0.05, "min_lr_fraction": 0.1},
+  "grad_clip": 1.0,
+  "eval_every_train_bytes": 100000,
+  "m0_gru": {"arch": "gru", "d_model": 128, "n_layers": 2, "dropout": 0.0, "tie_embeddings": false},
+  "m1_micro": {"arch": "micro", "d_model": 128, "n_blocks": 2, "n_modules": 3, "ff_expansion": 1, "conv_kernel": 9, "dropout": 0.0, "norm": "layernorm_pre", "tie_embeddings": true, "module_combination": "uniform_mean_fixed"},
+  "baselines": {"unigram_alpha": 1.0, "bigram_alpha": 0.1},
+  "data": {
+    "sources": [
+      {"id": "alice-wonderland-11", "url": "https://www.gutenberg.org/files/11/11-0.txt", "split": "train"},
+      {"id": "pride-and-prejudice-1342", "url": "https://www.gutenberg.org/files/1342/1342-0.txt", "split": "train"},
+      {"id": "sherlock-holmes-1661", "url": "https://www.gutenberg.org/files/1661/1661-0.txt", "split": "train"},
+      {"id": "treasure-island-120", "url": "https://www.gutenberg.org/files/120/120-0.txt", "split": "train"},
+      {"id": "picture-of-dorian-gray-174", "url": "https://www.gutenberg.org/files/174/174-0.txt", "split": "train"},
+      {"id": "frankenstein-84", "url": "https://www.gutenberg.org/files/84/84-0.txt", "split": "test"},
+      {"id": "dracula-345", "url": "https://www.gutenberg.org/files/345/345-0.txt", "split": "validation"},
+      {"id": "great-expectations-1400", "url": "https://www.gutenberg.org/files/1400/1400-0.txt", "split": "validation"}
+    ],
+    "split_rule": "document-level: each whole Gutenberg text assigned to exactly one split; validation uses first 60% of its documents concatenated as val-A; test documents held out entirely from training and selection",
+    "normalization": "strip Gutenberg header/footer markers; keep body bytes as-is (UTF-8); collapse 3+ newlines to 2; no case folding"
+  },
+  "prompts": ["Alice was beginning to get very tired", "The man said to the woman,", "Once upon a time there was a", "It was a bright cold day in April, and the clocks were striking"],
+  "generation": {"greedy": true, "temperature": 0.8, "top_k": 0, "max_new_bytes": 200},
+  "threads": 4,
+  "budget_note": "train_bytes_budget counts processed training bytes (batch windows consumed). 1M bytes ~= 244 steps at batch 32 x 128. No budget increase without new frozen config."
+}

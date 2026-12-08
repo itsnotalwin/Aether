@@ -1,0 +1,104 @@
+{
+  "status": "exploratory",
+  "row": {
+    "kind": "scrb",
+    "task": "compose",
+    "seed": 11,
+    "config": {
+      "kind": "scrb",
+      "task": "compose",
+      "seed": 11,
+      "steps": 1200,
+      "batch": 32,
+      "width": 24,
+      "modules": 4,
+      "hops": 2,
+      "lr": 0.003,
+      "dropout": 0.0,
+      "overfit": 1,
+      "output": "C:\\Users\\Operations 3\\Music\\aether-clone\\experiments\\r1e3\\results\\conf_scrb_compose_11.json",
+      "smoke": false
+    },
+    "parameters": 4039,
+    "active_parameters": 4039,
+    "train_seconds": 6.845007200001419,
+    "train_examples": 38400,
+    "last_loss": 0.20603010058403015,
+    "overfit_acc": 1.0,
+    "peak_rss_kb": 0,
+    "torch": "2.15.0+cpu",
+    "python": "3.12.10",
+    "tests": {
+      "L8": {
+        "accuracy": 0.95703125,
+        "majority": 0.34375,
+        "n": 512,
+        "route_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": 2
+      },
+      "L16": {
+        "accuracy": 0.140625,
+        "majority": 0.26953125,
+        "n": 512,
+        "route_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": 2
+      },
+      "L32": {
+        "accuracy": 0.177734375,
+        "majority": 0.2265625,
+        "n": 512,
+        "route_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": 2
+      },
+      "L64": {
+        "accuracy": 0.20703125,
+        "majority": 0.1796875,
+        "n": 512,
+        "route_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": 2
+      },
+      "L128": {
+        "accuracy": 0.171875,
+        "majority": 0.205078125,
+        "n": 512,
+        "route_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": 2
+      }
+    }
+  }
+}

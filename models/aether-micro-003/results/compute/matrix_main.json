@@ -1,0 +1,122 @@
+[
+  {
+    "phase": "main",
+    "arch": "hybrid",
+    "condition": "natural",
+    "seed": 0,
+    "out": "results\\runs\\main_hybrid_natural_seed0",
+    "returncode": 0,
+    "wall_time_s": 439.46,
+    "tail": "s\\\\runs\\\\main_hybrid_natural_seed0\",\n  \"arch\": \"hybrid\",\n  \"condition\": \"natural\",\n  \"seed\": 0,\n  \"parameters\": 333312,\n  \"steps\": 2441,\n  \"final\": {\n    \"val_bits_per_byte\": 2.173780025544815,\n    \"val_loss_nats_per_byte\": 1.5067494958639145,\n    \"val_next_byte_accuracy\": 0.557708740234375,\n    \"step\": 2441,\n    \"train_bytes\": 9998336,\n    \"train_loss\": 1.3972864151000977,\n    \"best_val_bits_per_byte\": 2.103948705936433,\n    \"milestones\": {\n      \"999424\": {\n        \"step\": 244,\n        \"train_bytes\": 999424,\n        \"val_bits_per_byte\": 3.127973201659439,\n        \"val_loss_nats_per_byte\": 2.1681458055973053,\n        \"val_next_byte_accuracy\": 0.441741943359375\n      },\n      \"4997120\": {\n        \"step\": 1220,\n        \"train_bytes\": 4997120,\n        \"val_bits_per_byte\": 2.7827285854875474,\n        \"val_loss_nats_per_byte\": 1.9288404732942581,\n        \"val_next_byte_accuracy\": 0.506744384765625\n      },\n      \"9998336\": {\n        \"step\": 2441,\n        \"train_bytes\": 9998336,\n        \"val_bits_per_byte\": 2.173780025544815,\n        \"val_loss_nats_per_byte\": 1.5067494958639145,\n        \"val_next_byte_accuracy\": 0.557708740234375\n      }\n    }\n  },\n  \"wall_time_s\": 433.28532123565674\n}\n"
+  },
+  {
+    "phase": "main",
+    "arch": "hybrid",
+    "condition": "natural",
+    "seed": 1,
+    "out": "results\\runs\\main_hybrid_natural_seed1",
+    "returncode": 0,
+    "wall_time_s": 465.27,
+    "tail": "\\\\results\\\\runs\\\\main_hybrid_natural_seed1\",\n  \"arch\": \"hybrid\",\n  \"condition\": \"natural\",\n  \"seed\": 1,\n  \"parameters\": 333312,\n  \"steps\": 2441,\n  \"final\": {\n    \"val_bits_per_byte\": 2.676984192691295,\n    \"val_loss_nats_per_byte\": 1.8555440455675125,\n    \"val_next_byte_accuracy\": 0.53173828125,\n    \"step\": 2441,\n    \"train_bytes\": 9998336,\n    \"train_loss\": 1.4157450199127197,\n    \"best_val_bits_per_byte\": 2.6759895955235242,\n    \"milestones\": {\n      \"999424\": {\n        \"step\": 244,\n        \"train_bytes\": 999424,\n        \"val_bits_per_byte\": 3.0302827134074293,\n        \"val_loss_nats_per_byte\": 2.1004319190979004,\n        \"val_next_byte_accuracy\": 0.4412841796875\n      },\n      \"4997120\": {\n        \"step\": 1220,\n        \"train_bytes\": 4997120,\n        \"val_bits_per_byte\": 2.8356427456524838,\n        \"val_loss_nats_per_byte\": 1.9655177742242813,\n        \"val_next_byte_accuracy\": 0.502838134765625\n      },\n      \"9998336\": {\n        \"step\": 2441,\n        \"train_bytes\": 9998336,\n        \"val_bits_per_byte\": 2.676984192691295,\n        \"val_loss_nats_per_byte\": 1.8555440455675125,\n        \"val_next_byte_accuracy\": 0.53173828125\n      }\n    }\n  },\n  \"wall_time_s\": 456.45573353767395\n}\n"
+  },
+  {
+    "phase": "main",
+    "arch": "hybrid",
+    "condition": "mixed",
+    "seed": 0,
+    "out": "results\\runs\\main_hybrid_mixed_seed0",
+    "returncode": 0,
+    "wall_time_s": 1889.08,
+    "tail": "esults\\\\runs\\\\main_hybrid_mixed_seed0\",\n  \"arch\": \"hybrid\",\n  \"condition\": \"mixed\",\n  \"seed\": 0,\n  \"parameters\": 333312,\n  \"steps\": 2441,\n  \"final\": {\n    \"val_bits_per_byte\": 2.1548421774428883,\n    \"val_loss_nats_per_byte\": 1.4936227798461914,\n    \"val_next_byte_accuracy\": 0.5518798828125,\n    \"step\": 2441,\n    \"train_bytes\": 9998336,\n    \"train_loss\": 1.3450881242752075,\n    \"best_val_bits_per_byte\": 2.1548421774428883,\n    \"milestones\": {\n      \"999424\": {\n        \"step\": 244,\n        \"train_bytes\": 999424,\n        \"val_bits_per_byte\": 3.1477740802012266,\n        \"val_loss_nats_per_byte\": 2.1818707287311554,\n        \"val_next_byte_accuracy\": 0.434600830078125\n      },\n      \"4997120\": {\n        \"step\": 1220,\n        \"train_bytes\": 4997120,\n        \"val_bits_per_byte\": 2.7737943877448634,\n        \"val_loss_nats_per_byte\": 1.9226477593183517,\n        \"val_next_byte_accuracy\": 0.49871826171875\n      },\n      \"9998336\": {\n        \"step\": 2441,\n        \"train_bytes\": 9998336,\n        \"val_bits_per_byte\": 2.1548421774428883,\n        \"val_loss_nats_per_byte\": 1.4936227798461914,\n        \"val_next_byte_accuracy\": 0.5518798828125\n      }\n    }\n  },\n  \"wall_time_s\": 1882.4133064746857\n}\n"
+  },
+  {
+    "phase": "main",
+    "arch": "hybrid",
+    "condition": "mixed",
+    "seed": 1,
+    "out": "results\\runs\\main_hybrid_mixed_seed1",
+    "returncode": 0,
+    "wall_time_s": 330.1,
+    "tail": "3\\\\results\\\\runs\\\\main_hybrid_mixed_seed1\",\n  \"arch\": \"hybrid\",\n  \"condition\": \"mixed\",\n  \"seed\": 1,\n  \"parameters\": 333312,\n  \"steps\": 2441,\n  \"final\": {\n    \"val_bits_per_byte\": 2.7830019949067566,\n    \"val_loss_nats_per_byte\": 1.9290299862623215,\n    \"val_next_byte_accuracy\": 0.51385498046875,\n    \"step\": 2441,\n    \"train_bytes\": 9998336,\n    \"train_loss\": 2.028219699859619,\n    \"best_val_bits_per_byte\": 2.759965929221757,\n    \"milestones\": {\n      \"999424\": {\n        \"step\": 244,\n        \"train_bytes\": 999424,\n        \"val_bits_per_byte\": 3.249080503687627,\n        \"val_loss_nats_per_byte\": 2.2520909905433655,\n        \"val_next_byte_accuracy\": 0.41937255859375\n      },\n      \"4997120\": {\n        \"step\": 1220,\n        \"train_bytes\": 4997120,\n        \"val_bits_per_byte\": 2.902006830525978,\n        \"val_loss_nats_per_byte\": 2.0115178525447845,\n        \"val_next_byte_accuracy\": 0.49761962890625\n      },\n      \"9998336\": {\n        \"step\": 2441,\n        \"train_bytes\": 9998336,\n        \"val_bits_per_byte\": 2.7830019949067566,\n        \"val_loss_nats_per_byte\": 1.9290299862623215,\n        \"val_next_byte_accuracy\": 0.51385498046875\n      }\n    }\n  },\n  \"wall_time_s\": 320.2088038921356\n}\n"
+  },
+  {
+    "phase": "main",
+    "arch": "conv",
+    "condition": "natural",
+    "seed": 0,
+    "out": "results\\runs\\main_conv_natural_seed0",
+    "returncode": 0,
+    "wall_time_s": 351.13,
+    "tail": "ro-003\\\\results\\\\runs\\\\main_conv_natural_seed0\",\n  \"arch\": \"conv\",\n  \"condition\": \"natural\",\n  \"seed\": 0,\n  \"parameters\": 336384,\n  \"steps\": 2441,\n  \"final\": {\n    \"val_bits_per_byte\": 2.1708762274719846,\n    \"val_loss_nats_per_byte\": 1.5047367364168167,\n    \"val_next_byte_accuracy\": 0.5634765625,\n    \"step\": 2441,\n    \"train_bytes\": 9998336,\n    \"train_loss\": 1.40162992477417,\n    \"best_val_bits_per_byte\": 2.1016758047204616,\n    \"milestones\": {\n      \"999424\": {\n        \"step\": 244,\n        \"train_bytes\": 999424,\n        \"val_bits_per_byte\": 3.0688838324326224,\n        \"val_loss_nats_per_byte\": 2.1271881759166718,\n        \"val_next_byte_accuracy\": 0.446441650390625\n      },\n      \"4997120\": {\n        \"step\": 1220,\n        \"train_bytes\": 4997120,\n        \"val_bits_per_byte\": 2.8056801646953105,\n        \"val_loss_nats_per_byte\": 1.9447492957115173,\n        \"val_next_byte_accuracy\": 0.50946044921875\n      },\n      \"9998336\": {\n        \"step\": 2441,\n        \"train_bytes\": 9998336,\n        \"val_bits_per_byte\": 2.1708762274719846,\n        \"val_loss_nats_per_byte\": 1.5047367364168167,\n        \"val_next_byte_accuracy\": 0.5634765625\n      }\n    }\n  },\n  \"wall_time_s\": 345.7825689315796\n}\n"
+  },
+  {
+    "phase": "main",
+    "arch": "conv",
+    "condition": "natural",
+    "seed": 1,
+    "out": "results\\runs\\main_conv_natural_seed1",
+    "returncode": 0,
+    "wall_time_s": 366.61,
+    "tail": "3\\\\results\\\\runs\\\\main_conv_natural_seed1\",\n  \"arch\": \"conv\",\n  \"condition\": \"natural\",\n  \"seed\": 1,\n  \"parameters\": 336384,\n  \"steps\": 2441,\n  \"final\": {\n    \"val_bits_per_byte\": 2.598845681089612,\n    \"val_loss_nats_per_byte\": 1.8013825565576553,\n    \"val_next_byte_accuracy\": 0.536163330078125,\n    \"step\": 2441,\n    \"train_bytes\": 9998336,\n    \"train_loss\": 1.3960634469985962,\n    \"best_val_bits_per_byte\": 2.598845681089612,\n    \"milestones\": {\n      \"999424\": {\n        \"step\": 244,\n        \"train_bytes\": 999424,\n        \"val_bits_per_byte\": 3.0240840287137067,\n        \"val_loss_nats_per_byte\": 2.0961353182792664,\n        \"val_next_byte_accuracy\": 0.4482421875\n      },\n      \"4997120\": {\n        \"step\": 1220,\n        \"train_bytes\": 4997120,\n        \"val_bits_per_byte\": 2.8018125543492136,\n        \"val_loss_nats_per_byte\": 1.9420684725046158,\n        \"val_next_byte_accuracy\": 0.50347900390625\n      },\n      \"9998336\": {\n        \"step\": 2441,\n        \"train_bytes\": 9998336,\n        \"val_bits_per_byte\": 2.598845681089612,\n        \"val_loss_nats_per_byte\": 1.8013825565576553,\n        \"val_next_byte_accuracy\": 0.536163330078125\n      }\n    }\n  },\n  \"wall_time_s\": 360.38105154037476\n}\n"
+  },
+  {
+    "phase": "main",
+    "arch": "conv",
+    "condition": "mixed",
+    "seed": 0,
+    "out": "results\\runs\\main_conv_mixed_seed0",
+    "returncode": 0,
+    "wall_time_s": 351.01,
+    "tail": "\\\\results\\\\runs\\\\main_conv_mixed_seed0\",\n  \"arch\": \"conv\",\n  \"condition\": \"mixed\",\n  \"seed\": 0,\n  \"parameters\": 336384,\n  \"steps\": 2441,\n  \"final\": {\n    \"val_bits_per_byte\": 2.1479884538276917,\n    \"val_loss_nats_per_byte\": 1.4888721406459808,\n    \"val_next_byte_accuracy\": 0.558380126953125,\n    \"step\": 2441,\n    \"train_bytes\": 9998336,\n    \"train_loss\": 1.3288533687591553,\n    \"best_val_bits_per_byte\": 2.1479884538276917,\n    \"milestones\": {\n      \"999424\": {\n        \"step\": 244,\n        \"train_bytes\": 999424,\n        \"val_bits_per_byte\": 3.1275122881551267,\n        \"val_loss_nats_per_byte\": 2.167826324701309,\n        \"val_next_byte_accuracy\": 0.438873291015625\n      },\n      \"4997120\": {\n        \"step\": 1220,\n        \"train_bytes\": 4997120,\n        \"val_bits_per_byte\": 2.745500554449012,\n        \"val_loss_nats_per_byte\": 1.903035968542099,\n        \"val_next_byte_accuracy\": 0.507537841796875\n      },\n      \"9998336\": {\n        \"step\": 2441,\n        \"train_bytes\": 9998336,\n        \"val_bits_per_byte\": 2.1479884538276917,\n        \"val_loss_nats_per_byte\": 1.4888721406459808,\n        \"val_next_byte_accuracy\": 0.558380126953125\n      }\n    }\n  },\n  \"wall_time_s\": 344.8265745639801\n}\n"
+  },
+  {
+    "phase": "main",
+    "arch": "conv",
+    "condition": "mixed",
+    "seed": 1,
+    "out": "results\\runs\\main_conv_mixed_seed1",
+    "returncode": 0,
+    "wall_time_s": 378.2,
+    "tail": "\\\\results\\\\runs\\\\main_conv_mixed_seed1\",\n  \"arch\": \"conv\",\n  \"condition\": \"mixed\",\n  \"seed\": 1,\n  \"parameters\": 336384,\n  \"steps\": 2441,\n  \"final\": {\n    \"val_bits_per_byte\": 2.7199589595149174,\n    \"val_loss_nats_per_byte\": 1.8853318840265274,\n    \"val_next_byte_accuracy\": 0.523773193359375,\n    \"step\": 2441,\n    \"train_bytes\": 9998336,\n    \"train_loss\": 5.815834999084473,\n    \"best_val_bits_per_byte\": 2.7199286260748714,\n    \"milestones\": {\n      \"999424\": {\n        \"step\": 244,\n        \"train_bytes\": 999424,\n        \"val_bits_per_byte\": 3.218229739827904,\n        \"val_loss_nats_per_byte\": 2.2307068705558777,\n        \"val_next_byte_accuracy\": 0.42572021484375\n      },\n      \"4997120\": {\n        \"step\": 1220,\n        \"train_bytes\": 4997120,\n        \"val_bits_per_byte\": 2.8490361095667387,\n        \"val_loss_nats_per_byte\": 1.9748013466596603,\n        \"val_next_byte_accuracy\": 0.500518798828125\n      },\n      \"9998336\": {\n        \"step\": 2441,\n        \"train_bytes\": 9998336,\n        \"val_bits_per_byte\": 2.7199589595149174,\n        \"val_loss_nats_per_byte\": 1.8853318840265274,\n        \"val_next_byte_accuracy\": 0.523773193359375\n      }\n    }\n  },\n  \"wall_time_s\": 365.8399348258972\n}\n"
+  },
+  {
+    "phase": "main",
+    "arch": "transformer",
+    "condition": "natural",
+    "seed": 0,
+    "out": "results\\runs\\main_transformer_natural_seed0",
+    "returncode": 0,
+    "wall_time_s": 257.94,
+    "tail": "ns\\\\main_transformer_natural_seed0\",\n  \"arch\": \"transformer\",\n  \"condition\": \"natural\",\n  \"seed\": 0,\n  \"parameters\": 335040,\n  \"steps\": 2441,\n  \"final\": {\n    \"val_bits_per_byte\": 2.297888059367426,\n    \"val_loss_nats_per_byte\": 1.5927746295928955,\n    \"val_next_byte_accuracy\": 0.53155517578125,\n    \"step\": 2441,\n    \"train_bytes\": 9998336,\n    \"train_loss\": 1.5089293718338013,\n    \"best_val_bits_per_byte\": 2.213281194275467,\n    \"milestones\": {\n      \"999424\": {\n        \"step\": 244,\n        \"train_bytes\": 999424,\n        \"val_bits_per_byte\": 3.853165652237935,\n        \"val_loss_nats_per_byte\": 2.6708109080791473,\n        \"val_next_byte_accuracy\": 0.28863525390625\n      },\n      \"4997120\": {\n        \"step\": 1220,\n        \"train_bytes\": 4997120,\n        \"val_bits_per_byte\": 3.1552821978029564,\n        \"val_loss_nats_per_byte\": 2.1870749592781067,\n        \"val_next_byte_accuracy\": 0.452911376953125\n      },\n      \"9998336\": {\n        \"step\": 2441,\n        \"train_bytes\": 9998336,\n        \"val_bits_per_byte\": 2.297888059367426,\n        \"val_loss_nats_per_byte\": 1.5927746295928955,\n        \"val_next_byte_accuracy\": 0.53155517578125\n      }\n    }\n  },\n  \"wall_time_s\": 251.335275888443\n}\n"
+  },
+  {
+    "phase": "main",
+    "arch": "transformer",
+    "condition": "natural",
+    "seed": 1,
+    "out": "results\\runs\\main_transformer_natural_seed1",
+    "returncode": 0,
+    "wall_time_s": 258.25,
+    "tail": "ts\\\\runs\\\\main_transformer_natural_seed1\",\n  \"arch\": \"transformer\",\n  \"condition\": \"natural\",\n  \"seed\": 1,\n  \"parameters\": 335040,\n  \"steps\": 2441,\n  \"final\": {\n    \"val_bits_per_byte\": 2.757403301732576,\n    \"val_loss_nats_per_byte\": 1.911286324262619,\n    \"val_next_byte_accuracy\": 0.50469970703125,\n    \"step\": 2441,\n    \"train_bytes\": 9998336,\n    \"train_loss\": 1.4824717044830322,\n    \"best_val_bits_per_byte\": 2.757403301732576,\n    \"milestones\": {\n      \"999424\": {\n        \"step\": 244,\n        \"train_bytes\": 999424,\n        \"val_bits_per_byte\": 3.721486791639524,\n        \"val_loss_nats_per_byte\": 2.5795380771160126,\n        \"val_next_byte_accuracy\": 0.306396484375\n      },\n      \"4997120\": {\n        \"step\": 1220,\n        \"train_bytes\": 4997120,\n        \"val_bits_per_byte\": 2.96250409272842,\n        \"val_loss_nats_per_byte\": 2.053451359272003,\n        \"val_next_byte_accuracy\": 0.47357177734375\n      },\n      \"9998336\": {\n        \"step\": 2441,\n        \"train_bytes\": 9998336,\n        \"val_bits_per_byte\": 2.757403301732576,\n        \"val_loss_nats_per_byte\": 1.911286324262619,\n        \"val_next_byte_accuracy\": 0.50469970703125\n      }\n    }\n  },\n  \"wall_time_s\": 252.91621112823486\n}\n"
+  },
+  {
+    "phase": "main",
+    "arch": "transformer",
+    "condition": "mixed",
+    "seed": 0,
+    "out": "results\\runs\\main_transformer_mixed_seed0",
+    "returncode": 0,
+    "wall_time_s": 265.85,
+    "tail": "esults\\\\runs\\\\main_transformer_mixed_seed0\",\n  \"arch\": \"transformer\",\n  \"condition\": \"mixed\",\n  \"seed\": 0,\n  \"parameters\": 335040,\n  \"steps\": 2441,\n  \"final\": {\n    \"val_bits_per_byte\": 2.277003410653395,\n    \"val_loss_nats_per_byte\": 1.57829849421978,\n    \"val_next_byte_accuracy\": 0.525146484375,\n    \"step\": 2441,\n    \"train_bytes\": 9998336,\n    \"train_loss\": 1.4268248081207275,\n    \"best_val_bits_per_byte\": 2.277003410653395,\n    \"milestones\": {\n      \"999424\": {\n        \"step\": 244,\n        \"train_bytes\": 999424,\n        \"val_bits_per_byte\": 3.9994485916170124,\n        \"val_loss_nats_per_byte\": 2.7722065150737762,\n        \"val_next_byte_accuracy\": 0.25970458984375\n      },\n      \"4997120\": {\n        \"step\": 1220,\n        \"train_bytes\": 4997120,\n        \"val_bits_per_byte\": 3.0479124399690622,\n        \"val_loss_nats_per_byte\": 2.112651914358139,\n        \"val_next_byte_accuracy\": 0.448028564453125\n      },\n      \"9998336\": {\n        \"step\": 2441,\n        \"train_bytes\": 9998336,\n        \"val_bits_per_byte\": 2.277003410653395,\n        \"val_loss_nats_per_byte\": 1.57829849421978,\n        \"val_next_byte_accuracy\": 0.525146484375\n      }\n    }\n  },\n  \"wall_time_s\": 260.24431109428406\n}\n"
+  },
+  {
+    "phase": "main",
+    "arch": "transformer",
+    "condition": "mixed",
+    "seed": 1,
+    "out": "results\\runs\\main_transformer_mixed_seed1",
+    "returncode": 0,
+    "wall_time_s": 257.79,
+    "tail": "uns\\\\main_transformer_mixed_seed1\",\n  \"arch\": \"transformer\",\n  \"condition\": \"mixed\",\n  \"seed\": 1,\n  \"parameters\": 335040,\n  \"steps\": 2441,\n  \"final\": {\n    \"val_bits_per_byte\": 2.9664000802119093,\n    \"val_loss_nats_per_byte\": 2.0561518520116806,\n    \"val_next_byte_accuracy\": 0.465667724609375,\n    \"step\": 2441,\n    \"train_bytes\": 9998336,\n    \"train_loss\": 5.86419153213501,\n    \"best_val_bits_per_byte\": 2.953320520141985,\n    \"milestones\": {\n      \"999424\": {\n        \"step\": 244,\n        \"train_bytes\": 999424,\n        \"val_bits_per_byte\": 4.305806920030749,\n        \"val_loss_nats_per_byte\": 2.9845579266548157,\n        \"val_next_byte_accuracy\": 0.230377197265625\n      },\n      \"4997120\": {\n        \"step\": 1220,\n        \"train_bytes\": 4997120,\n        \"val_bits_per_byte\": 3.250892426905792,\n        \"val_loss_nats_per_byte\": 2.2533469200134277,\n        \"val_next_byte_accuracy\": 0.42425537109375\n      },\n      \"9998336\": {\n        \"step\": 2441,\n        \"train_bytes\": 9998336,\n        \"val_bits_per_byte\": 2.9664000802119093,\n        \"val_loss_nats_per_byte\": 2.0561518520116806,\n        \"val_next_byte_accuracy\": 0.465667724609375\n      }\n    }\n  },\n  \"wall_time_s\": 251.39780402183533\n}\n"
+  }
+]

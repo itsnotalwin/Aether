@@ -1,0 +1,71 @@
+{
+ "architecture_notes": {
+  "fixed": "cyclic fixed routing",
+  "gru": "param-matched recurrent control",
+  "learned_hard_hard": "hard STE train / hard inference",
+  "learned_soft_hard": "soft train / hard inference (deliberate mismatch control)",
+  "learned_soft_soft": "soft train / soft inference",
+  "random": "random routing control",
+  "tied1": "shared-weight recurrence, 1 hop",
+  "tied2": "shared-weight recurrence, 2 hops"
+ },
+ "architectures": [
+  "gru",
+  "tied1",
+  "tied2",
+  "fixed",
+  "random",
+  "learned_soft_soft",
+  "learned_hard_hard",
+  "learned_soft_hard"
+ ],
+ "batch_size": 32,
+ "curriculum": {
+  "base": 4,
+  "cycle": 5,
+  "note": "length(step) = 4 + (step % 5), R1.E3 convention",
+  "type": "cyclic_length"
+ },
+ "data_seed": "seed + 10000 (training generator); seed + 90000 (evaluation generator, disjoint)",
+ "date": "2026-12-07",
+ "evaluation": {
+  "examples": 1024,
+  "length": 8,
+  "protocol": "r1e4-eval-v1"
+ },
+ "excluded_tasks": {
+  "carry_chain": "accepted by frozen rule but flagged (last-token shortcut 0.7545); excluded from primary screening",
+  "program": "held-out-pair structure suited to length-generalization follow-up, not first screening",
+  "remaining": "context, add_width, modarith, multistep_arith, graph_walk reserved for later stages"
+ },
+ "execution": {
+  "executed": false,
+  "note": "NOT executed in Gate A. Requires explicit lead-researcher approval. Materialize via train.make_config and record through runner.ResultStore (canonical config hash identity)."
+ },
+ "frozen_by": "Gate A engineering pass; requires lead-researcher approval before execution",
+ "hops": 2,
+ "learning_rate": 0.003,
+ "modules": 4,
+ "optimizer": "adamw",
+ "protocol": "stage-c-screening-v1",
+ "runs_formula": "8 architectures x 3 tasks x 3 seeds",
+ "runs_total": 72,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "status": "proposed_not_executed",
+ "steps": 400,
+ "task_notes": {
+  "perm_s3": "accepted per reconciliation in stage-b-audit-v1.json; noncommutative composition",
+  "registers2": "primary order-sensitive probe (shuffled agreement 0.1395)",
+  "routing": "operation-family routing probe; oracle_routes available"
+ },
+ "tasks": [
+  "registers2",
+  "routing",
+  "perm_s3"
+ ],
+ "width": 16
+}
