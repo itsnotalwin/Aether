@@ -39,7 +39,17 @@ definitions, distractors, a repeated key cue and a verbatim answer. Task
 families: random identifier recall, earlier key-value association, delayed
 string copying, multiple competing identifiers, distractor text, variable
 retrieval distances, repeated patterns, previously unseen identifiers and
-combinations. All answers are produced by learned weights.
+combinations. Pre-main learnability probe (pure copy_numbered, 20x answer
+weighting, 0.31M bytes): hybrid reached fresh teacher-forced answer accuracy
+1.000 by step 500 and transformer 0.69 at step 1200, confirming the copy
+circuit is learnable at toy scale before the mixed-condition budget is spent.
+All answers are produced by learned weights. Values use a
+lowercase-only alphabet (keys remain lowercase alnum random ids) to keep the
+copy task learnable at a tiny budget. Procedural answer-span target positions
+carry 20x loss weight (natural positions 1x); total processed bytes and
+supervised target counts are unchanged and this weighting is applied
+identically in every mixed run. Windows with 2+ competing definitions add a
+second query for a different earlier key when it fits, doubling answer spans.
 
 Data: 12 document-disjoint public-domain training books (7,881,380 body bytes),
 2 validation books (selection only), 2 FRESH test books never examined in
@@ -105,6 +115,14 @@ Regression tests for all of the above live in tests/.
 - Resources: parameters, weight bytes, training wall-clock, inference
   throughput, approximate MACs with assumptions, peak working set where
   measurable.
+
+## Model selection (validation evidence only)
+
+Among the 12 main checkpoints, rank by a dedicated procedural SELECTION split
+(seeds 6,000,001-3, 128 items each; disjoint from training seeds and from final
+evaluation seeds 7,000,001-3), then per-byte retrieval accuracy, then
+validation-split BPB. Final test metrics are never used for selection. The
+selected checkpoint is evaluated once on final held-out evaluation seeds.
 
 ## Proposed continuation criteria (exploratory, frozen)
 

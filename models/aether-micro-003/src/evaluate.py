@@ -56,16 +56,27 @@ def load_run_json(checkpoint: Path) -> dict | None:
 
 
 def verify_identity(checkpoint: Path, meta: dict) -> dict:
-    """Validate checkpoint identity against its run.json before evaluation."""
+    """Validate checkpoint identity against its run.json before evaluation.
+
+    The checkpoint's ``config_identity_sha256`` is the canonical hash of its
+    frozen ``run_identity`` subset (see checkpoints.config_identity), NOT of
+    the whole run.json, which also carries runtime fields (started_at_unix,
+    environment, total_steps, ...) that legitimately differ. Hashing all of
+    run.json therefore never matches; extract the run_identity subset first.
+    """
     run = load_run_json(checkpoint)
     if run is None:
         return {"validated": False, "reason": "run.json not found next to checkpoint"}
+    run_identity = meta.get("run_identity") or {}
+    subset = {k: run[k] for k in run_identity if k in run}
+    subset_matches = subset == run_identity
     checks = {
         "arch": run.get("arch") == meta.get("arch"),
         "seed": run.get("seed") == meta.get("seed"),
         "model_config": run.get("model_config") == meta.get("model_config"),
+        "run_identity_subset_present": subset_matches,
         "config_identity": (
-            canonical_sha256(run) == meta.get("config_identity_sha256")),
+            canonical_sha256(subset) == meta.get("config_identity_sha256")),
     }
     return {"validated": all(checks.values()), "checks": checks,
             "config_identity_sha256": meta.get("config_identity_sha256")}

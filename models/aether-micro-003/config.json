@@ -412,7 +412,8 @@
         "templates": [
           "kv_compact",
           "kv_bracket",
-          "kv_remember"
+          "kv_remember",
+          "copy_numbered"
         ],
         "distractor_set": "train",
         "key_len": [
@@ -441,7 +442,8 @@
         "templates": [
           "kv_compact",
           "kv_bracket",
-          "kv_remember"
+          "kv_remember",
+          "copy_numbered"
         ],
         "distractor_set": "eval",
         "key_len": [
@@ -508,10 +510,11 @@
       "counterfactuals": "paired prompts where only the earlier stored value changes; the correct generated answer must change accordingly",
       "runtime": "no symbolic retrieval or answer substitution inside the model; all answers are neural predictions"
     },
-    "answer_loss_weight": 6.0,
-    "loss_weighting": "Procedural answer-span target positions carry 6x weight in the training loss (natural positions 1x). Total processed bytes and supervised target counts are unchanged; this retrieval-oriented emphasis is reported and applied identically in every mixed run. All answers are still predicted by learned weights.",
+    "answer_loss_weight": 20.0,
+    "loss_weighting": "Procedural answer-span target positions carry 20x weight in the training loss (natural positions 1x). Total processed bytes and supervised target counts are unchanged; this retrieval-oriented emphasis is reported and applied identically in every mixed run. All answers are still predicted by learned weights.",
     "value_alphabet": "Values use lowercase letters only (keys remain lowercase alnum random ids); lower per-byte value entropy makes the copy task learnable at a tiny budget.",
-    "extra_query": "Windows with 2+ competing key-value definitions add a second query for a different earlier key when it fits, doubling answer spans and eliminating wasted padding."
+    "extra_query": "Windows with 2+ competing key-value definitions add a second query for a different earlier key when it fits, doubling answer spans and eliminating wasted padding.",
+    "copy_task": "Fixed short numeric markers (COPY1:, COPY2:) with random lowercase strings test pure delayed string copying; random alnum keys test associative recall. Task id is recorded per item and reported separately."
   },
   "baselines": {
     "unigram_alpha": 1,
@@ -653,7 +656,18 @@
   },
   "design_iteration": {
     "recorded": "2026-12-08, before main training",
-    "pilot_1m_probe": "At 500k and 1M bytes the initial design showed answer-position learning but 0% exact copy; the frozen protocol was strengthened before main training with lower-entropy values, answer-span loss weighting (6x) and second queries. No main trajectory had been run.",
+    "pilot_1m_probe": "At 500k and 1M bytes the initial design showed answer-position learning but 0% exact copy; the frozen protocol was strengthened before main training with lower-entropy values, answer-span loss weighting (20x) and second queries. No main trajectory had been run.",
     "rule": "Budget unchanged at 12 trajectories x 10M bytes."
+  },
+  "model_selection": {
+    "rule": "Among the 12 main checkpoints, rank by selection in-distribution autoregressive exact-copy rate, then per-byte retrieval accuracy, then validation BPB.",
+    "selection_seeds": {
+      "eval_in_distribution": 6000001,
+      "eval_heldout_template": 6000002,
+      "counterfactual": 6000003
+    },
+    "selection_items": 128,
+    "evidence_used": "validation-split BPB + dedicated procedural selection seeds; final test/evaluation seeds (7000001+) are not used",
+    "note": "The selected checkpoint is evaluated exactly once on final held-out test/evaluation seeds by evaluate.py."
   }
 }

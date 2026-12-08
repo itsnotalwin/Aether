@@ -31,9 +31,11 @@ inference APIs, no retrieval at model runtime.
 - src/evaluate.py — formal per-checkpoint evaluation and identity-checked
   result reuse.
 - src/infer.py — offline inference CLI (--info, prompt, interactive).
+- src/select_model.py — validation-evidence-only checkpoint selection.
+- src/export_package.py — portable selected-model package + SHA-256 manifest.
 - src/benchmark.py, src/run_matrix.py — frozen throughput benchmark and
   pilot/main matrix driver.
-- tests/ — 45 regression tests (architectures, causality/reach, generator
+- tests/ — 54 regression tests (architectures, causality/reach, generator
   integrity, streaming, checkpoints/resume, evaluation corrections, inference).
 - results/ — frozen benchmark, run logs/summaries, evaluation JSON, checkpoint
   hashes, model package manifest. Large .pt weights are local and gitignored

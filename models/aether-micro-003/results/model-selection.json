@@ -1,0 +1,576 @@
+{
+  "experiment": "aether-micro-003",
+  "rule": "Rank by selection in-distribution autoregressive exact-copy rate, then per-byte accuracy, then validation BPB. Selection seeds 6,000,001-3 are disjoint from final evaluation seeds 7,000,001-3 and from training seeds. Final test metrics are not used.",
+  "selection_seeds": {
+    "eval_in_distribution": 6000001,
+    "eval_heldout_template": 6000002,
+    "counterfactual": 6000003
+  },
+  "selection_items": 128,
+  "candidates": [
+    {
+      "checkpoint": "results\\runs\\main_hybrid_natural_seed0\\best.weights.pt",
+      "run_dir": "results\\runs\\main_hybrid_natural_seed0",
+      "arch": "hybrid",
+      "condition": "natural",
+      "seed": 0,
+      "parameters": 333312,
+      "validation_bits_per_byte": 2.103948705936433,
+      "selection_in_distribution": {
+        "n_items": 128,
+        "n_answer_bytes": 838,
+        "correct_answer_bytes": 9,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.010739856801909307
+      },
+      "selection_heldout_template": {
+        "n_items": 128,
+        "n_answer_bytes": 1103,
+        "correct_answer_bytes": 23,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.02085222121486854
+      },
+      "selection_counterfactual": {
+        "n_pairs": 64,
+        "answer_change_rate": 0.09375,
+        "both_exact_rate": 0.0,
+        "changed_and_each_correct_rate": 0.0,
+        "base_exact_rate": 0.0,
+        "alt_exact_rate": 0.0,
+        "per_byte_accuracy": 0.011037527593818985
+      }
+    },
+    {
+      "checkpoint": "results\\runs\\main_hybrid_natural_seed1\\best.weights.pt",
+      "run_dir": "results\\runs\\main_hybrid_natural_seed1",
+      "arch": "hybrid",
+      "condition": "natural",
+      "seed": 1,
+      "parameters": 333312,
+      "validation_bits_per_byte": 2.6759895955235242,
+      "selection_in_distribution": {
+        "n_items": 128,
+        "n_answer_bytes": 838,
+        "correct_answer_bytes": 12,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.014319809069212411
+      },
+      "selection_heldout_template": {
+        "n_items": 128,
+        "n_answer_bytes": 1103,
+        "correct_answer_bytes": 28,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.025385312783318223
+      },
+      "selection_counterfactual": {
+        "n_pairs": 64,
+        "answer_change_rate": 0.140625,
+        "both_exact_rate": 0.0,
+        "changed_and_each_correct_rate": 0.0,
+        "base_exact_rate": 0.0,
+        "alt_exact_rate": 0.0,
+        "per_byte_accuracy": 0.009933774834437087
+      }
+    },
+    {
+      "checkpoint": "results\\runs\\main_hybrid_mixed_seed0\\best.weights.pt",
+      "run_dir": "results\\runs\\main_hybrid_mixed_seed0",
+      "arch": "hybrid",
+      "condition": "mixed",
+      "seed": 0,
+      "parameters": 333312,
+      "validation_bits_per_byte": 2.1548421774428883,
+      "selection_in_distribution": {
+        "n_items": 128,
+        "n_answer_bytes": 838,
+        "correct_answer_bytes": 35,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.041766109785202864
+      },
+      "selection_heldout_template": {
+        "n_items": 128,
+        "n_answer_bytes": 1103,
+        "correct_answer_bytes": 28,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.025385312783318223
+      },
+      "selection_counterfactual": {
+        "n_pairs": 64,
+        "answer_change_rate": 0.296875,
+        "both_exact_rate": 0.0,
+        "changed_and_each_correct_rate": 0.0,
+        "base_exact_rate": 0.0,
+        "alt_exact_rate": 0.0,
+        "per_byte_accuracy": 0.024282560706401765
+      }
+    },
+    {
+      "checkpoint": "results\\runs\\main_hybrid_mixed_seed1\\best.weights.pt",
+      "run_dir": "results\\runs\\main_hybrid_mixed_seed1",
+      "arch": "hybrid",
+      "condition": "mixed",
+      "seed": 1,
+      "parameters": 333312,
+      "validation_bits_per_byte": 2.759965929221757,
+      "selection_in_distribution": {
+        "n_items": 128,
+        "n_answer_bytes": 838,
+        "correct_answer_bytes": 479,
+        "exact_items": 32,
+        "exact_item_rate": 0.25,
+        "per_byte_accuracy": 0.5715990453460621
+      },
+      "selection_heldout_template": {
+        "n_items": 128,
+        "n_answer_bytes": 1103,
+        "correct_answer_bytes": 79,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.07162284678150499
+      },
+      "selection_counterfactual": {
+        "n_pairs": 64,
+        "answer_change_rate": 1.0,
+        "both_exact_rate": 0.015625,
+        "changed_and_each_correct_rate": 0.015625,
+        "base_exact_rate": 0.203125,
+        "alt_exact_rate": 0.015625,
+        "per_byte_accuracy": 0.4392935982339956
+      }
+    },
+    {
+      "checkpoint": "results\\runs\\main_conv_natural_seed0\\best.weights.pt",
+      "run_dir": "results\\runs\\main_conv_natural_seed0",
+      "arch": "conv",
+      "condition": "natural",
+      "seed": 0,
+      "parameters": 336384,
+      "validation_bits_per_byte": 2.1016758047204616,
+      "selection_in_distribution": {
+        "n_items": 128,
+        "n_answer_bytes": 838,
+        "correct_answer_bytes": 9,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.010739856801909307
+      },
+      "selection_heldout_template": {
+        "n_items": 128,
+        "n_answer_bytes": 1103,
+        "correct_answer_bytes": 16,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.014505893019038985
+      },
+      "selection_counterfactual": {
+        "n_pairs": 64,
+        "answer_change_rate": 0.015625,
+        "both_exact_rate": 0.0,
+        "changed_and_each_correct_rate": 0.0,
+        "base_exact_rate": 0.0,
+        "alt_exact_rate": 0.0,
+        "per_byte_accuracy": 0.005518763796909493
+      }
+    },
+    {
+      "checkpoint": "results\\runs\\main_conv_natural_seed1\\best.weights.pt",
+      "run_dir": "results\\runs\\main_conv_natural_seed1",
+      "arch": "conv",
+      "condition": "natural",
+      "seed": 1,
+      "parameters": 336384,
+      "validation_bits_per_byte": 2.598845681089612,
+      "selection_in_distribution": {
+        "n_items": 128,
+        "n_answer_bytes": 838,
+        "correct_answer_bytes": 14,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.016706443914081145
+      },
+      "selection_heldout_template": {
+        "n_items": 128,
+        "n_answer_bytes": 1103,
+        "correct_answer_bytes": 34,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.030825022665457842
+      },
+      "selection_counterfactual": {
+        "n_pairs": 64,
+        "answer_change_rate": 0.0,
+        "both_exact_rate": 0.0,
+        "changed_and_each_correct_rate": 0.0,
+        "base_exact_rate": 0.0,
+        "alt_exact_rate": 0.0,
+        "per_byte_accuracy": 0.01434878587196468
+      }
+    },
+    {
+      "checkpoint": "results\\runs\\main_conv_mixed_seed0\\best.weights.pt",
+      "run_dir": "results\\runs\\main_conv_mixed_seed0",
+      "arch": "conv",
+      "condition": "mixed",
+      "seed": 0,
+      "parameters": 336384,
+      "validation_bits_per_byte": 2.1479884538276917,
+      "selection_in_distribution": {
+        "n_items": 128,
+        "n_answer_bytes": 838,
+        "correct_answer_bytes": 29,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.034606205250596656
+      },
+      "selection_heldout_template": {
+        "n_items": 128,
+        "n_answer_bytes": 1103,
+        "correct_answer_bytes": 22,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.019945602901178604
+      },
+      "selection_counterfactual": {
+        "n_pairs": 64,
+        "answer_change_rate": 0.34375,
+        "both_exact_rate": 0.0,
+        "changed_and_each_correct_rate": 0.0,
+        "base_exact_rate": 0.0,
+        "alt_exact_rate": 0.0,
+        "per_byte_accuracy": 0.029801324503311258
+      }
+    },
+    {
+      "checkpoint": "results\\runs\\main_conv_mixed_seed1\\best.weights.pt",
+      "run_dir": "results\\runs\\main_conv_mixed_seed1",
+      "arch": "conv",
+      "condition": "mixed",
+      "seed": 1,
+      "parameters": 336384,
+      "validation_bits_per_byte": 2.7199286260748714,
+      "selection_in_distribution": {
+        "n_items": 128,
+        "n_answer_bytes": 838,
+        "correct_answer_bytes": 21,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.025059665871121718
+      },
+      "selection_heldout_template": {
+        "n_items": 128,
+        "n_answer_bytes": 1103,
+        "correct_answer_bytes": 43,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.038984587488667274
+      },
+      "selection_counterfactual": {
+        "n_pairs": 64,
+        "answer_change_rate": 0.359375,
+        "both_exact_rate": 0.0,
+        "changed_and_each_correct_rate": 0.0,
+        "base_exact_rate": 0.0,
+        "alt_exact_rate": 0.0,
+        "per_byte_accuracy": 0.03421633554083885
+      }
+    },
+    {
+      "checkpoint": "results\\runs\\main_transformer_natural_seed0\\best.weights.pt",
+      "run_dir": "results\\runs\\main_transformer_natural_seed0",
+      "arch": "transformer",
+      "condition": "natural",
+      "seed": 0,
+      "parameters": 335040,
+      "validation_bits_per_byte": 2.213281194275467,
+      "selection_in_distribution": {
+        "n_items": 128,
+        "n_answer_bytes": 838,
+        "correct_answer_bytes": 12,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.014319809069212411
+      },
+      "selection_heldout_template": {
+        "n_items": 128,
+        "n_answer_bytes": 1103,
+        "correct_answer_bytes": 24,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.021758839528558477
+      },
+      "selection_counterfactual": {
+        "n_pairs": 64,
+        "answer_change_rate": 0.03125,
+        "both_exact_rate": 0.0,
+        "changed_and_each_correct_rate": 0.0,
+        "base_exact_rate": 0.0,
+        "alt_exact_rate": 0.0,
+        "per_byte_accuracy": 0.011037527593818985
+      }
+    },
+    {
+      "checkpoint": "results\\runs\\main_transformer_natural_seed1\\best.weights.pt",
+      "run_dir": "results\\runs\\main_transformer_natural_seed1",
+      "arch": "transformer",
+      "condition": "natural",
+      "seed": 1,
+      "parameters": 335040,
+      "validation_bits_per_byte": 2.757403301732576,
+      "selection_in_distribution": {
+        "n_items": 128,
+        "n_answer_bytes": 838,
+        "correct_answer_bytes": 4,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.00477326968973747
+      },
+      "selection_heldout_template": {
+        "n_items": 128,
+        "n_answer_bytes": 1103,
+        "correct_answer_bytes": 35,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.03173164097914778
+      },
+      "selection_counterfactual": {
+        "n_pairs": 64,
+        "answer_change_rate": 0.03125,
+        "both_exact_rate": 0.0,
+        "changed_and_each_correct_rate": 0.0,
+        "base_exact_rate": 0.0,
+        "alt_exact_rate": 0.0,
+        "per_byte_accuracy": 0.009933774834437087
+      }
+    },
+    {
+      "checkpoint": "results\\runs\\main_transformer_mixed_seed0\\best.weights.pt",
+      "run_dir": "results\\runs\\main_transformer_mixed_seed0",
+      "arch": "transformer",
+      "condition": "mixed",
+      "seed": 0,
+      "parameters": 335040,
+      "validation_bits_per_byte": 2.277003410653395,
+      "selection_in_distribution": {
+        "n_items": 128,
+        "n_answer_bytes": 838,
+        "correct_answer_bytes": 67,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.07995226730310262
+      },
+      "selection_heldout_template": {
+        "n_items": 128,
+        "n_answer_bytes": 1103,
+        "correct_answer_bytes": 26,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.02357207615593835
+      },
+      "selection_counterfactual": {
+        "n_pairs": 64,
+        "answer_change_rate": 0.921875,
+        "both_exact_rate": 0.0,
+        "changed_and_each_correct_rate": 0.0,
+        "base_exact_rate": 0.0,
+        "alt_exact_rate": 0.0,
+        "per_byte_accuracy": 0.04746136865342163
+      }
+    },
+    {
+      "checkpoint": "results\\runs\\main_transformer_mixed_seed1\\best.weights.pt",
+      "run_dir": "results\\runs\\main_transformer_mixed_seed1",
+      "arch": "transformer",
+      "condition": "mixed",
+      "seed": 1,
+      "parameters": 335040,
+      "validation_bits_per_byte": 2.953320520141985,
+      "selection_in_distribution": {
+        "n_items": 128,
+        "n_answer_bytes": 838,
+        "correct_answer_bytes": 33,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.03937947494033413
+      },
+      "selection_heldout_template": {
+        "n_items": 128,
+        "n_answer_bytes": 1103,
+        "correct_answer_bytes": 37,
+        "exact_items": 0,
+        "exact_item_rate": 0.0,
+        "per_byte_accuracy": 0.033544877606527655
+      },
+      "selection_counterfactual": {
+        "n_pairs": 64,
+        "answer_change_rate": 0.25,
+        "both_exact_rate": 0.0,
+        "changed_and_each_correct_rate": 0.0,
+        "base_exact_rate": 0.0,
+        "alt_exact_rate": 0.0,
+        "per_byte_accuracy": 0.03200883002207505
+      }
+    }
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "run_dir": "results\\runs\\main_hybrid_mixed_seed1",
+      "arch": "hybrid",
+      "condition": "mixed",
+      "seed": 1,
+      "selection_exact": 0.25,
+      "selection_byte": 0.5715990453460621,
+      "validation_bits_per_byte": 2.759965929221757
+    },
+    {
+      "rank": 2,
+      "run_dir": "results\\runs\\main_transformer_mixed_seed0",
+      "arch": "transformer",
+      "condition": "mixed",
+      "seed": 0,
+      "selection_exact": 0.0,
+      "selection_byte": 0.07995226730310262,
+      "validation_bits_per_byte": 2.277003410653395
+    },
+    {
+      "rank": 3,
+      "run_dir": "results\\runs\\main_hybrid_mixed_seed0",
+      "arch": "hybrid",
+      "condition": "mixed",
+      "seed": 0,
+      "selection_exact": 0.0,
+      "selection_byte": 0.041766109785202864,
+      "validation_bits_per_byte": 2.1548421774428883
+    },
+    {
+      "rank": 4,
+      "run_dir": "results\\runs\\main_transformer_mixed_seed1",
+      "arch": "transformer",
+      "condition": "mixed",
+      "seed": 1,
+      "selection_exact": 0.0,
+      "selection_byte": 0.03937947494033413,
+      "validation_bits_per_byte": 2.953320520141985
+    },
+    {
+      "rank": 5,
+      "run_dir": "results\\runs\\main_conv_mixed_seed0",
+      "arch": "conv",
+      "condition": "mixed",
+      "seed": 0,
+      "selection_exact": 0.0,
+      "selection_byte": 0.034606205250596656,
+      "validation_bits_per_byte": 2.1479884538276917
+    },
+    {
+      "rank": 6,
+      "run_dir": "results\\runs\\main_conv_mixed_seed1",
+      "arch": "conv",
+      "condition": "mixed",
+      "seed": 1,
+      "selection_exact": 0.0,
+      "selection_byte": 0.025059665871121718,
+      "validation_bits_per_byte": 2.7199286260748714
+    },
+    {
+      "rank": 7,
+      "run_dir": "results\\runs\\main_conv_natural_seed1",
+      "arch": "conv",
+      "condition": "natural",
+      "seed": 1,
+      "selection_exact": 0.0,
+      "selection_byte": 0.016706443914081145,
+      "validation_bits_per_byte": 2.598845681089612
+    },
+    {
+      "rank": 8,
+      "run_dir": "results\\runs\\main_transformer_natural_seed0",
+      "arch": "transformer",
+      "condition": "natural",
+      "seed": 0,
+      "selection_exact": 0.0,
+      "selection_byte": 0.014319809069212411,
+      "validation_bits_per_byte": 2.213281194275467
+    },
+    {
+      "rank": 9,
+      "run_dir": "results\\runs\\main_hybrid_natural_seed1",
+      "arch": "hybrid",
+      "condition": "natural",
+      "seed": 1,
+      "selection_exact": 0.0,
+      "selection_byte": 0.014319809069212411,
+      "validation_bits_per_byte": 2.6759895955235242
+    },
+    {
+      "rank": 10,
+      "run_dir": "results\\runs\\main_conv_natural_seed0",
+      "arch": "conv",
+      "condition": "natural",
+      "seed": 0,
+      "selection_exact": 0.0,
+      "selection_byte": 0.010739856801909307,
+      "validation_bits_per_byte": 2.1016758047204616
+    },
+    {
+      "rank": 11,
+      "run_dir": "results\\runs\\main_hybrid_natural_seed0",
+      "arch": "hybrid",
+      "condition": "natural",
+      "seed": 0,
+      "selection_exact": 0.0,
+      "selection_byte": 0.010739856801909307,
+      "validation_bits_per_byte": 2.103948705936433
+    },
+    {
+      "rank": 12,
+      "run_dir": "results\\runs\\main_transformer_natural_seed1",
+      "arch": "transformer",
+      "condition": "natural",
+      "seed": 1,
+      "selection_exact": 0.0,
+      "selection_byte": 0.00477326968973747,
+      "validation_bits_per_byte": 2.757403301732576
+    }
+  ],
+  "selected": {
+    "checkpoint": "results\\runs\\main_hybrid_mixed_seed1\\best.weights.pt",
+    "run_dir": "results\\runs\\main_hybrid_mixed_seed1",
+    "arch": "hybrid",
+    "condition": "mixed",
+    "seed": 1,
+    "parameters": 333312,
+    "validation_bits_per_byte": 2.759965929221757,
+    "selection_in_distribution": {
+      "n_items": 128,
+      "n_answer_bytes": 838,
+      "correct_answer_bytes": 479,
+      "exact_items": 32,
+      "exact_item_rate": 0.25,
+      "per_byte_accuracy": 0.5715990453460621
+    },
+    "selection_heldout_template": {
+      "n_items": 128,
+      "n_answer_bytes": 1103,
+      "correct_answer_bytes": 79,
+      "exact_items": 0,
+      "exact_item_rate": 0.0,
+      "per_byte_accuracy": 0.07162284678150499
+    },
+    "selection_counterfactual": {
+      "n_pairs": 64,
+      "answer_change_rate": 1.0,
+      "both_exact_rate": 0.015625,
+      "changed_and_each_correct_rate": 0.015625,
+      "base_exact_rate": 0.203125,
+      "alt_exact_rate": 0.015625,
+      "per_byte_accuracy": 0.4392935982339956
+    }
+  }
+}

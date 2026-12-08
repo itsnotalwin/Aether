@@ -48,9 +48,16 @@ import torch
 CONTEXT_LEN = 128
 WINDOW_BYTES = CONTEXT_LEN + 1
 
-TRAIN_TEMPLATE_IDS = ("kv_compact", "kv_bracket", "kv_remember")
+TRAIN_TEMPLATE_IDS = ("kv_compact", "kv_bracket", "kv_remember",
+                     "copy_numbered")
 EVAL_INDIST_TEMPLATE_IDS = TRAIN_TEMPLATE_IDS
 EVAL_OOD_TEMPLATE_IDS = ("kv_arrow", "kv_verbose")
+
+# The copy task uses fixed short numeric markers ("COPY1:", "COPY2:") and a
+# random lowercase string; pure delayed string copying is easier than random
+# key->value association and bootstraps the copy/induction circuit.
+TEMPLATE_WEIGHTS = {"kv_compact": 1.2, "kv_bracket": 1.0, "kv_remember": 1.0,
+                    "copy_numbered": 3.0, "kv_arrow": 1.0, "kv_verbose": 1.0}
 
 _KEY_ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789"
 _TOKEN_ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789"
@@ -156,6 +163,8 @@ def _definition_parts(template: str, key: bytes) -> tuple[bytes, bytes]:
         return b"item " + key + b" -> ", b" | "
     if template == "kv_verbose":
         return b"note " + key + b"=", b"; "
+    if template == "copy_numbered":
+        return b"COPY" + key + b":", b" "
     raise ValueError(f"unknown template: {template}")
 
 
@@ -170,6 +179,9 @@ def _cue(template: str, key: bytes) -> bytes:
         return b"lookup " + key + b" -> "
     if template == "kv_verbose":
         return b"fetch " + key + b": "
+    if template == "copy_numbered":
+        return b"COPY" + key + b":"
+
     raise ValueError(f"unknown template: {template}")
 
 
@@ -243,11 +255,15 @@ def _plan_episode(rng: random.Random, split_cfg: dict,
     plo, phi = split_cfg["pairs"]
     dlo, dhi = split_cfg["distance"]
     for _ in range(60):
-        template = rng.choice(templates)
+        weights = [TEMPLATE_WEIGHTS.get(t, 1.0) for t in templates]
+        template = rng.choices(templates, weights=weights, k=1)[0]
         n_pairs = rng.randint(int(plo), int(phi))
         if template == "kv_verbose" and n_pairs > 2:
             n_pairs = 2  # long-form held-out template only fits two pairs in 128B
-        keys = _distinct_tokens(rng, n_pairs, klo, khi, set())
+        if template == "copy_numbered":
+            keys = [str(i + 1).encode() for i in range(n_pairs)]
+        else:
+            keys = _distinct_tokens(rng, n_pairs, klo, khi, set())
         values = _distinct_tokens(rng, n_pairs, vlo, vhi, set(keys))
         # _distinct_tokens uses the shared alnum alphabet; overwrite values with
         # the lowercase-only value alphabet while preserving distinctness.
@@ -278,6 +294,7 @@ def _plan_episode(rng: random.Random, split_cfg: dict,
             continue
         return {
             "template": template,
+            "task": ("copy" if template == "copy_numbered" else "kv"),
             "keys": keys,
             "values": values,
             "target_idx": target_idx,
@@ -312,6 +329,7 @@ def _materialize(plan: dict, target_value: bytes | None = None) -> dict:
     distance = len(prefix) - target_value_end
     return {
         "template": plan["template"],
+        "task": plan.get("task", "kv"),
         "prefix": prefix,
         "answer": answer,
         "full": prefix + answer,
@@ -350,7 +368,9 @@ def generate_window(rng: random.Random, split: str = "train",
     # the longer distances and 2-pair competing-identifier cases.
     compact_cfg = dict(split_cfg)
     compact_cfg.update({"pairs": (1, 1), "distance": (16, 38),
-                        "key_len": (4, 8), "value_len": (4, 8)})
+                        "key_len": (4, 8), "value_len": (4, 8),
+                        "templates": [t for t in split_cfg["templates"]
+                                      if t != "copy_numbered"] or list(split_cfg["templates"])})
 
     if n_episodes == 2:
         pieces = []
@@ -390,6 +410,7 @@ def generate_window(rng: random.Random, split: str = "train",
             "value": ep["value"],
             "distance": int(ep["distance"]),
             "template": ep["template"],
+            "task": ep.get("task", "kv"),
         })
     # Second query in a competing-identifier window: ask for a *different*
     # earlier key as well, adding a second genuine retrieval span (and filling
@@ -411,6 +432,7 @@ def generate_window(rng: random.Random, split: str = "train",
                 "start": int(ans_start), "length": len(value),
                 "key": ep["keys"][idx], "value": value,
                 "distance": int(dist), "template": ep["template"],
+                "task": ep.get("task", "kv"),
             })
             break
     if len(raw) > CONTEXT_LEN:
@@ -466,6 +488,7 @@ def generate_eval_items(n: int, split: str, seed: int,
             "answer_start": base["answer_start"],
             "distance": base["distance"],
             "template": base["template"],
+            "task": base.get("task", "kv"),
             "key": base["key"],
             "value": base["value"],
             "n_pairs": base["n_pairs"],
@@ -487,6 +510,7 @@ def generate_eval_items(n: int, split: str, seed: int,
                 "answer_start": alt["answer_start"],
                 "distance": alt["distance"],
                 "template": alt["template"],
+                "task": alt.get("task", "kv"),
                 "key": alt["key"],
                 "value": alt["value"],
                 "n_pairs": alt["n_pairs"],

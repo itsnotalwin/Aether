@@ -96,6 +96,7 @@ def _finalize(bucket: dict) -> dict:
 def _sample(item: dict, generated: bytes) -> dict:
     return {
         "template": item["template"],
+        "task": item.get("task", "kv"),
         "n_pairs": item["n_pairs"],
         "distance": item["distance"],
         "prompt_text": item["prompt"].decode("latin-1"),
@@ -110,6 +111,7 @@ def evaluate_items(model: torch.nn.Module, items: list[dict],
     totals = _empty_bucket()
     by_distance: dict[str, dict] = {}
     by_template: dict[str, dict] = {}
+    by_task: dict[str, dict] = {}
     tf_bits = 0.0
     tf_correct = 0
     tf_exact = 0
@@ -128,6 +130,8 @@ def evaluate_items(model: torch.nn.Module, items: list[dict],
                                     _empty_bucket()), exact, correct,
              len(item["answer"]))
         _add(by_template.setdefault(item["template"], _empty_bucket()), exact,
+             correct, len(item["answer"]))
+        _add(by_task.setdefault(item.get("task", "kv"), _empty_bucket()), exact,
              correct, len(item["answer"]))
         tf = teacher_forced_metrics(model, item["full_bytes"],
                                     item["answer_start"], len(item["answer"]),
@@ -167,6 +171,7 @@ def evaluate_items(model: torch.nn.Module, items: list[dict],
         },
         "by_distance": {k: _finalize(v) for k, v in sorted(by_distance.items())},
         "by_template": {k: _finalize(v) for k, v in sorted(by_template.items())},
+        "by_task": {k: _finalize(v) for k, v in sorted(by_task.items())},
         "samples": samples,
         "note": ("primary = autoregressive generation with model-produced prefix; "
                  "teacher_forced_* is a diagnostic only and is not copy accuracy"),
