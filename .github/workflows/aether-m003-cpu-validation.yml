@@ -1,0 +1,56 @@
+# Only runs on manual owner dispatch after the workflow lands on the default branch.
+# CI validation is not part of M003's frozen exploratory training budget.
+name: AETHER M003 bounded CPU verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Offline engineering checks, not full-model training"
+        type: choice
+        required: true
+        default: tests
+        options:
+          - tests
+          - fixture-smoke
+
+permissions:
+  contents: read
+
+jobs:
+  verify-m003:
+    if: github.repository == 'itsnotalwin/Aether'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    defaults:
+      run:
+        working-directory: models/aether-micro-003
+
+    steps:
+      - name: Checkout without persisted credentials
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install CPU-only PyTorch and NumPy
+        run: |
+          python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu "torch==2.7.1"
+          python -m pip install --disable-pip-version-check "numpy>=1.26,<3"
+
+      - name: Offline regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Optional two-step synthetic training smoke
+        if: inputs.mode == 'fixture-smoke'
+        run: |
+          python src/train.py --arch hybrid --condition mixed --seed 0 --fixture --train-bytes 8192 --milestones 8192 --out results/runs/ci_fixture_smoke --threads 2
+          python -c "import json, pathlib; p=pathlib.Path('results/runs/ci_fixture_smoke/summary.json'); d=json.loads(p.read_text()); assert d['train_bytes_processed_total'] == 8192; assert d['completed_steps_this_invocation'] == 2; print('offline fixture smoke passed')"
