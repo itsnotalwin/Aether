@@ -1,9 +1,5 @@
 # workflows — CONTEXT
 
-Purpose: opt-in GitHub Actions verification for AETHER, not a general-purpose training farm.
+Manual, bounded engineering CI for AETHER; not a training farm. The existing workflow filename is retained for continuity. Select M003, M004 or M005 on a ref containing that generation's model directory and offline unittest suite. M004/M005 paths and test/dependency conventions are provisional until their source is available. Only M003 has a known two-step fixture adapter; other fixture requests fail closed.
 
-Key file: `aether-m003-cpu-validation.yml` runs the M003 offline regression tests and, optionally, a two-step synthetic-fixture training smoke. Its inputs cannot invoke the full research matrix.
-
-Connections: reads `models/aether-micro-003/src/` and `tests/`; installs pinned CPU-only PyTorch plus NumPy. It does not fetch the natural-language corpus, upload checkpoints, commit results, or use repository secrets.
-
-Change and verify: keep `workflow_dispatch` as the only trigger, `contents: read`, a hard job timeout and no artifact upload. Workflow dispatch requires this workflow to exist on the default branch. Results are engineering CI checks, never confirmatory research evidence.
+Read-only token, CPU dependencies, 20-minute job cap, single concurrency group, no automatic trigger, corpus download command or artifact upload. Review each new generation's tests for offline behavior and checkpoint privacy before dispatch. Manual dispatch requires the workflow on main; no merge of research branches is implied. No CI result is scientific training evidence.
