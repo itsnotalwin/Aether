@@ -4,6 +4,6 @@ Purpose: optional cloud CPU development for AETHER using GitHub Codespaces and t
 
 Key file: `devcontainer.json` selects a standard Python image and installs CPU-only PyTorch/NumPy into the gitignored workspace virtual environment on first manual Codespace creation.
 
-Connections: `models/aether-micro-003/` training scripts accept the virtual environment's Python, e.g. `.venv/bin/python -m unittest discover -s models/aether-micro-003/tests -v` after changing into the model folder as documented.
+Connections: `models/aether-micro-003/` training scripts accept the virtual environment's Python, e.g. run `cd models/aether-micro-003` then `../../.venv/bin/python -m unittest discover -s tests -v`.
 
 Change and verify: do not add automatic training or artifact publication; no API keys or secrets. Verify the container build manually before claiming it works. Codespaces consumes account compute/storage quota while running; stop it when not needed and check billing settings. No GPU is assumed.
