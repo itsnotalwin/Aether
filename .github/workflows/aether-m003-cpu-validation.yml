@@ -1,0 +1,70 @@
+# Manual engineering validation only; no substantive research training.
+name: AETHER bounded CPU verification
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model generation present on the selected branch"
+        type: choice
+        required: true
+        default: m004
+        options: [m003, m004, m005]
+      mode:
+        description: "M003 fixture smoke or offline regression suite"
+        type: choice
+        required: true
+        default: tests
+        options: [tests, fixture-smoke]
+permissions:
+  contents: read
+concurrency:
+  group: aether-cpu-validation
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'itsnotalwin/Aether'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      MODEL: ${{ inputs.model }}
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Resolve supported model directory
+        shell: bash
+        run: |
+          case "$MODEL" in
+            m003) dir=models/aether-micro-003 ;;
+            m004) dir=models/aether-micro-004 ;;
+            m005) dir=models/aether-micro-005 ;;
+            *) exit 1 ;;
+          esac
+          test -d "$dir/tests" || { echo "::error::Model test directory absent on selected ref: $dir"; exit 1; }
+          if [ "$MODE" = fixture-smoke ] && [ "$MODEL" != m003 ]; then
+            echo "::error::Fixture smoke adapter not validated for this generation"; exit 1
+          fi
+          echo "MODEL_DIR=$dir" >> "$GITHUB_ENV"
+          git rev-parse HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU-only dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu "torch==2.7.1"
+          python -m pip install --disable-pip-version-check "numpy>=1.26,<3"
+          python -c "import torch, platform; print(platform.platform(), torch.__version__, torch.get_num_threads())"
+      - name: Offline regression tests
+        run: |
+          cd "$MODEL_DIR"
+          python -m unittest discover -s tests -v
+      - name: Optional M003 two-step synthetic training smoke
+        if: inputs.mode == 'fixture-smoke' && inputs.model == 'm003'
+        run: |
+          cd "$MODEL_DIR"
+          python src/train.py --arch hybrid --condition mixed --seed 0 --fixture --train-bytes 8192 --milestones 8192 --out results/runs/ci_fixture_smoke --threads 2
+          python -c "import json, pathlib; d=json.loads(pathlib.Path('results/runs/ci_fixture_smoke/summary.json').read_text()); assert d['train_bytes_processed_total'] == 8192; assert d['completed_steps_this_invocation'] == 2"
