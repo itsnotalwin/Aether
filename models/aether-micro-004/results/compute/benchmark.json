@@ -1,0 +1,22 @@
+{
+  "recorded_on": "2026-12-09",
+  "torch_version": "2.15.0+cpu",
+  "threads": 4,
+  "cuda_available": false,
+  "os_cpu_count": 6,
+  "params": 333312,
+  "batch_size": 32,
+  "bytes_per_step": 4096,
+  "steps_per_trajectory": 4882,
+  "timed_steps_per_path": 30,
+  "a_path_bytes_per_s": 37585.49070369417,
+  "b_path_bytes_per_s": 38663.33354834849,
+  "c_path_bytes_per_s": 40338.95357248715,
+  "conservative_bytes_per_s": 37585.49070369417,
+  "est_seconds_per_trajectory_at_conservative_rate": 532.0316863133194,
+  "est_seconds_total_6_trajectories": 3192.190117879916,
+  "frozen_wall_clock_cap_seconds": 4788.285176819874,
+  "frozen_wall_clock_cap_hours": 1.3300792157832984,
+  "cap_rule": "1.5x headroom over conservative (min-path) estimate; no automatic budget increase after unfavorable results",
+  "note": "Benchmark times the real loop (natural/procedural fetch + weighted cross-entropy + backward + AdamW step). Eval and checkpoint overhead are inside the 1.5x cap margin."
+}

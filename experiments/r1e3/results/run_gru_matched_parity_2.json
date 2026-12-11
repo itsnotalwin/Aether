@@ -1,0 +1,79 @@
+{
+  "status": "exploratory",
+  "row": {
+    "kind": "gru_matched",
+    "task": "parity",
+    "seed": 2,
+    "config": {
+      "kind": "gru_matched",
+      "task": "parity",
+      "seed": 2,
+      "steps": 800,
+      "batch": 32,
+      "width": 24,
+      "modules": 4,
+      "hops": 2,
+      "lr": 0.003,
+      "dropout": 0.0,
+      "overfit": 1,
+      "output": "C:\\Users\\Operations 3\\Music\\aether-clone\\experiments\\r1e3\\results\\run_gru_matched_parity_2.json",
+      "smoke": false
+    },
+    "parameters": 14898,
+    "active_parameters": 14898,
+    "train_seconds": 2.3434963000036078,
+    "train_examples": 25600,
+    "last_loss": 0.00012044207687722519,
+    "overfit_acc": 1.0,
+    "peak_rss_kb": 0,
+    "torch": "2.15.0+cpu",
+    "python": "3.12.10",
+    "tests": {
+      "L8": {
+        "accuracy": 1.0,
+        "majority": 0.537109375,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      },
+      "L16": {
+        "accuracy": 1.0,
+        "majority": 0.5390625,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      },
+      "L32": {
+        "accuracy": 1.0,
+        "majority": 0.517578125,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      },
+      "L64": {
+        "accuracy": 1.0,
+        "majority": 0.509765625,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      },
+      "L128": {
+        "accuracy": 1.0,
+        "majority": 0.51171875,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      }
+    }
+  }
+}

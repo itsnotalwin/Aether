@@ -1,0 +1,79 @@
+{
+  "experiment": "aether-micro-002",
+  "frozen_on": "2026-12-08",
+  "base_commit": "a8c62f29e3ffeee2a13e6c8671c4f80e715001b5",
+  "basis": "Branch research/aether-micro-002 from verified AETHER-M001 commit. M001 code/results/checkpoints preserved under models/aether-micro/.",
+  "vocab": {"name": "utf8-bytes-256", "size": 256, "special_tokens": [], "note": "Byte values 0-255 map to ids 0-255. No special tokens; windows from streamed documents never cross document boundaries."},
+  "context_len": 128,
+  "batch_size": 32,
+  "milestones_train_bytes": [1000000, 5000000, 10000000],
+  "eval_every_train_bytes": 500000,
+  "seeds": {"smoke": [0], "main": [0, 1, 2]},
+  "optimizer": {"name": "AdamW", "lr": 0.003, "weight_decay": 0.01, "betas": [0.9, 0.999], "eps": 1e-08},
+  "schedule": {"name": "cosine", "warmup_fraction": 0.05, "min_lr_fraction": 0.1},
+  "grad_clip": 1.0,
+  "threads": 4,
+  "validation_windows": 256,
+  "eval_windows": 1024,
+  "eval_seed": 999,
+  "context_eval_targets": 2048,
+  "repeat_probe_targets": 1024,
+  "copy_probe_items": 64,
+  "architectures": {
+    "micro2": {"role": "candidate", "model_config": {"d_model": 128, "dilations": [1, 2, 4, 8, 16, 32], "conv_kernel": 3}},
+    "conv_pm": {"role": "control_serial_conv", "model_config": {"d_model": 128, "dilations": [1, 2, 4, 8, 16, 32], "conv_kernel": 3}},
+    "gru_pm": {"role": "control_gru", "model_config": {"d_model": 197, "n_layers": 1}},
+    "transformer_pm": {"role": "control_transformer", "model_config": {"d_model": 144, "n_layers": 2, "n_heads": 4, "ff_hidden": 192, "context_len": 128}},
+    "micro1": {"role": "historical_m001_to_1m", "model_config": {"d_model": 128, "conv_kernel": 9}},
+    "gru1": {"role": "historical_m001_to_1m", "model_config": {"d_model": 128, "n_layers": 2}}
+  },
+  "parameter_matching": {
+    "target_arch": "micro2",
+    "target_parameters": 334848,
+    "conv_pm_parameters": 336384,
+    "gru_pm_parameters": 335156,
+    "transformer_pm_parameters": 335040,
+    "tolerance_fraction": 0.05,
+    "note": "Widths selected by exhaustive parameter-count search before training; all primary controls are within +/-0.5% of micro2. Historical micro1 (150400) and gru1 (263936) are not parameter-matched by design."
+  },
+  "compute_accounting": {
+    "micro2_dense_macs_per_byte": 327680,
+    "conv_pm_dense_macs_per_byte": 327680,
+    "note": "Parameter-use MAC accounting excludes depthwise taps and embedding gathers; GRU/Transformer costs are reported via measured wall-clock throughput, not parameter counts."
+  },
+  "data": {
+    "shuffle_capacity": 512,
+    "source": "Project Gutenberg public-domain texts, streamed incrementally with bounded memory; local cache used only as an incremental-read source when --prefer-cache is set.",
+    "license_note": "Project Gutenberg texts: public domain in the United States; see https://www.gutenberg.org/license",
+    "split_rule": "Document-level and disjoint. Train: 9 texts. Validation: Dracula + Great Expectations (also M001 validation; used for selection only). Test: Moby-Dick + Odyssey are FRESH final-test sources never used in M001. M001 test book Frankenstein is historical development evidence only.",
+    "documents": [
+      {"id": "alice-wonderland-11", "url": "https://www.gutenberg.org/files/11/11-0.txt", "split": "train"},
+      {"id": "pride-and-prejudice-1342", "url": "https://www.gutenberg.org/files/1342/1342-0.txt", "split": "train"},
+      {"id": "sherlock-holmes-1661", "url": "https://www.gutenberg.org/files/1661/1661-0.txt", "split": "train"},
+      {"id": "treasure-island-120", "url": "https://www.gutenberg.org/files/120/120-0.txt", "split": "train"},
+      {"id": "picture-of-dorian-gray-174", "url": "https://www.gutenberg.org/files/174/174-0.txt", "split": "train"},
+      {"id": "a-tale-of-two-cities-98", "url": "https://www.gutenberg.org/files/98/98-0.txt", "split": "train"},
+      {"id": "the-time-machine-35", "url": "https://www.gutenberg.org/files/35/35-0.txt", "split": "train"},
+      {"id": "heart-of-darkness-219", "url": "https://www.gutenberg.org/files/219/219-0.txt", "split": "train"},
+      {"id": "scarlet-letter-25344", "url": "https://www.gutenberg.org/files/25344/25344-0.txt", "split": "train"},
+      {"id": "dracula-345", "url": "https://www.gutenberg.org/files/345/345-0.txt", "split": "validation"},
+      {"id": "great-expectations-1400", "url": "https://www.gutenberg.org/files/1400/1400-0.txt", "split": "validation"},
+      {"id": "moby-dick-2701", "url": "https://www.gutenberg.org/files/2701/2701-0.txt", "split": "test"},
+      {"id": "the-odyssey-1727", "url": "https://www.gutenberg.org/files/1727/1727-0.txt", "split": "test"}
+    ],
+    "integrity": "Exact-duplicate (body SHA-256) and cross-split near-duplicate (2KB-block fingerprint Jaccard >= 0.5) checks recorded in data/manifest.json by src/fetch_manifest.py."
+  },
+  "baselines": {"unigram_alpha": 1.0, "bigram_alpha": 0.1, "trigram_alpha": 0.05, "interpolation_weights_trigram_bigram_unigram": [0.55, 0.35, 0.1]},
+  "run_matrix": {
+    "primary_to_10m": {"architectures": ["micro2", "conv_pm", "gru_pm", "transformer_pm"], "seeds": [0, 1, 2], "milestones_train_bytes": [1000000, 5000000, 10000000], "note": "12 continuous trajectories; each run evaluates at 1M/5M/10M within one uninterrupted trajectory."},
+    "historical_to_1m": {"architectures": ["micro1", "gru1"], "seeds": [0, 1, 2], "milestones_train_bytes": [1000000], "note": "Fresh streamed runs under the M002 protocol at M001's budget, answering 'improves over M001' at equal processed bytes. M001 committed checkpoints remain historical evidence under their original protocol."},
+    "budget_basis": "Throughput benchmark (B=16,T=128,4 threads): micro2 ~29.7k B/s, conv_pm ~30k, gru_pm(1L) ~30.7k, transformer_pm ~41.8k processed bytes/s (probe-rate units corrected). 10M bytes/trajectory ~= 4-6 min; 12 primary runs ~= 60-80 min total, within the frozen wall-clock budget. No escalation beyond 10M without a new frozen config."
+  },
+  "prompts": ["Alice was beginning to get very tired", "The man said to the woman,", "Once upon a time there was a", "It was a bright cold day in April, and the clocks were striking", "Call me Ishmael. Some years ago", "Sing to me of the man of many turns"],
+  "generation": {"greedy": true, "temperature": 0.8, "top_k": 0, "max_new_bytes": 300, "seed": 0},
+  "checkpointing": {
+    "training_format": "aether-m002-training-v1 (trusted-local pickle; atomic write via temp file + os.replace)",
+    "inference_format": "aether-m002-inference-v1 (weights_only=True loadable; tensors + scalar/string/list metadata only)",
+    "contents": ["model state_dict", "optimizer state", "RNG states", "stream cursor", "scheduler state", "configuration identity SHA-256", "data provenance", "historical best validation BPB", "metrics incl. milestone records"]
+  }
+}

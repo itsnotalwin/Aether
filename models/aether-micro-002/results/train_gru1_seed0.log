@@ -1,0 +1,26 @@
+﻿{
+  "out": "results\\runs\\gru1_seed0",
+  "arch": "gru1",
+  "seed": 0,
+  "parameters": 263936,
+  "steps": 244,
+  "final": {
+    "val_bits_per_byte": 4.432266537132102,
+    "val_loss_nats_per_byte": 3.072213053703308,
+    "val_next_byte_accuracy": 0.246673583984375,
+    "step": 244,
+    "train_bytes": 999424,
+    "train_loss": 2.773362398147583,
+    "best_val_bits_per_byte": 4.432266537132102,
+    "milestones": {
+      "999424": {
+        "step": 244,
+        "train_bytes": 999424,
+        "val_bits_per_byte": 4.432266537132102,
+        "val_loss_nats_per_byte": 3.072213053703308,
+        "val_next_byte_accuracy": 0.246673583984375
+      }
+    }
+  },
+  "wall_time_s": 37.22610521316528
+}

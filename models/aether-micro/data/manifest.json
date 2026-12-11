@@ -1,0 +1,92 @@
+{
+  "sources": [
+    {
+      "id": "alice-wonderland-11",
+      "url": "https://www.gutenberg.org/files/11/11-0.txt",
+      "split": "train",
+      "status": "downloaded",
+      "raw_bytes": 151191,
+      "raw_sha256": "a3a27f8edbf7fcd9b8ba8435494440e24952deaa3e2f2d65192d4cb7ca403754",
+      "body_bytes": 151024,
+      "body_sha256": "b93e125a004c191f463c4b70fdbfa9417abe8a163b4b0e46048ecfd1f4c48bbb",
+      "license": "Project Gutenberg License (public-domain-derived text)"
+    },
+    {
+      "id": "dracula-345",
+      "url": "https://www.gutenberg.org/files/345/345-0.txt",
+      "split": "validation",
+      "status": "downloaded",
+      "raw_bytes": 870683,
+      "raw_sha256": "8cf05c0f0ac5b282d84f2fb36dbccd744bdb5bce7b5612438a63b43cbe27b472",
+      "body_bytes": 870539,
+      "body_sha256": "184efaf5bfa4d3e92ba69e746dacc307315e8b29fce2ddaa88f72fb0fe6c1fe8",
+      "license": "Project Gutenberg License (public-domain-derived text)"
+    },
+    {
+      "id": "frankenstein-84",
+      "url": "https://www.gutenberg.org/files/84/84-0.txt",
+      "split": "test",
+      "status": "downloaded",
+      "raw_bytes": 421633,
+      "raw_sha256": "06c37d2c52d208d3d81eb12c3b10b5edbd7728b73554325ddceadbe2fb427e77",
+      "body_bytes": 421393,
+      "body_sha256": "cff56b5e85dc851be0cc09fe16b2aeebb3f67a226a0605c8c8582bca4613d920",
+      "license": "Project Gutenberg License (public-domain-derived text)"
+    },
+    {
+      "id": "great-expectations-1400",
+      "url": "https://www.gutenberg.org/files/1400/1400-0.txt",
+      "split": "validation",
+      "status": "downloaded",
+      "raw_bytes": 1038512,
+      "raw_sha256": "48dd8f292e68ff2856675a60b48bcd80b1ebe6ed58ac3e6f91a2bb2400f1e345",
+      "body_bytes": 1038404,
+      "body_sha256": "421683845fa9797f8d33b7f5d7fbc6fff588311803914d26264a7250ae14ad6f",
+      "license": "Project Gutenberg License (public-domain-derived text)"
+    },
+    {
+      "id": "picture-of-dorian-gray-174",
+      "url": "https://www.gutenberg.org/files/174/174-0.txt",
+      "split": "train",
+      "status": "downloaded",
+      "raw_bytes": 446090,
+      "raw_sha256": "7782dd93e6a457979ef451735c9fe4bd666968c314859d545f0d27a8c9b86aa2",
+      "body_bytes": 445978,
+      "body_sha256": "cff1585005b24cf871b1aadec2b4413ecc742c8f926c6a39ab76322c2fcf19c0",
+      "license": "Project Gutenberg License (public-domain-derived text)"
+    },
+    {
+      "id": "pride-and-prejudice-1342",
+      "url": "https://www.gutenberg.org/files/1342/1342-0.txt",
+      "split": "train",
+      "status": "downloaded",
+      "raw_bytes": 738046,
+      "raw_sha256": "81300b79e8a8d65ac530a97578417d06137e3bbc90622a10a65e5036183d2500",
+      "body_bytes": 737464,
+      "body_sha256": "76c0c74446b2a0aea3a934e1c7359bc1cabd715ff5a7d0f63b3a676d1ac4f716",
+      "license": "Project Gutenberg License (public-domain-derived text)"
+    },
+    {
+      "id": "sherlock-holmes-1661",
+      "url": "https://www.gutenberg.org/files/1661/1661-0.txt",
+      "split": "train",
+      "status": "downloaded",
+      "raw_bytes": 607504,
+      "raw_sha256": "b9c105a5c0cf9fcb37c7d0211658851ed56074519c9455d15e20f04c0c5a3174",
+      "body_bytes": 587714,
+      "body_sha256": "2b7238758a350af441475489c7db10b8d8e9686a3897b1acebd7e81723960f80",
+      "license": "Project Gutenberg License (public-domain-derived text)"
+    },
+    {
+      "id": "treasure-island-120",
+      "url": "https://www.gutenberg.org/files/120/120-0.txt",
+      "split": "train",
+      "status": "downloaded",
+      "raw_bytes": 372720,
+      "raw_sha256": "f65a6168abcaaa8d31d1aa31992edb8bb21e54210b7b755c44cfb5e5ee90a5c6",
+      "body_bytes": 372456,
+      "body_sha256": "a73299456144866c6e4e97d1cd254705fb2e128c440e7babf93cb01dd47a36b5",
+      "license": "Project Gutenberg License (public-domain-derived text)"
+    }
+  ]
+}

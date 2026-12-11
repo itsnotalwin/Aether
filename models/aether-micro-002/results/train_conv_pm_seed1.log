@@ -1,0 +1,40 @@
+﻿{
+  "out": "results\\runs\\conv_pm_seed1",
+  "arch": "conv_pm",
+  "seed": 1,
+  "parameters": 336384,
+  "steps": 2441,
+  "final": {
+    "val_bits_per_byte": 2.2514291390156367,
+    "val_loss_nats_per_byte": 1.5605717599391937,
+    "val_next_byte_accuracy": 0.548492431640625,
+    "step": 2441,
+    "train_bytes": 9998336,
+    "train_loss": 1.3346343040466309,
+    "best_val_bits_per_byte": 2.129474435470985,
+    "milestones": {
+      "999424": {
+        "step": 244,
+        "train_bytes": 999424,
+        "val_bits_per_byte": 2.6783378251405736,
+        "val_loss_nats_per_byte": 1.8564823120832443,
+        "val_next_byte_accuracy": 0.470672607421875
+      },
+      "4997120": {
+        "step": 1220,
+        "train_bytes": 4997120,
+        "val_bits_per_byte": 2.464552383228447,
+        "val_loss_nats_per_byte": 1.708297535777092,
+        "val_next_byte_accuracy": 0.52777099609375
+      },
+      "9998336": {
+        "step": 2441,
+        "train_bytes": 9998336,
+        "val_bits_per_byte": 2.2514291390156367,
+        "val_loss_nats_per_byte": 1.5605717599391937,
+        "val_next_byte_accuracy": 0.548492431640625
+      }
+    }
+  },
+  "wall_time_s": 362.88697481155396
+}

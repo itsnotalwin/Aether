@@ -1,0 +1,228 @@
+{
+  "experiment": "aether-micro-004",
+  "mode": "selection",
+  "weights": "aether-micro-004/results/runs/cont_A_seed1/milestone_4997120.weights.pt",
+  "weights_sha256": "1a4702a36fdff1965b6bdb3f3fa1eb9782307a4b1b3900cc52c926f32bce6778",
+  "arch": "hybrid",
+  "params": 333312,
+  "run_identity": {
+    "experiment": "aether-micro-004",
+    "run": "cont_A_seed1",
+    "arch": "hybrid",
+    "model_config": {
+      "d_model": 128,
+      "conv_dilations": [
+        1,
+        2,
+        4
+      ],
+      "conv_kernel": 3,
+      "attn_layers": 2,
+      "n_heads": 4,
+      "ff_hidden": 192,
+      "context_len": 128,
+      "use_position_embedding": true
+    },
+    "parent_seed": 1,
+    "parent_weights_sha256": "5b250a96a033dbc7576726ba8ac8253dcc266600a090d93870f544430272e34b",
+    "parent_prior_processed_bytes": 9998336,
+    "condition": "A",
+    "procedural_ratio": 0.0,
+    "answer_loss_weight": 20.0,
+    "natural_seed": 911000,
+    "mixture_seed": 911100,
+    "procedural_seed": null,
+    "optimizer": "AdamW (fresh state)",
+    "lr": 0.0015,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "schedule": {
+      "name": "cosine",
+      "warmup_fraction": 0.05,
+      "min_lr_fraction": 0.1
+    },
+    "grad_clip": 1.0,
+    "threads": 4,
+    "batch_size": 32,
+    "context_len": 128,
+    "total_steps": 4882,
+    "bytes_per_step": 4096,
+    "additional_bytes_budget": 20000000,
+    "prior_processed_bytes": 9998336,
+    "eoa_byte": 0,
+    "base_commit": "d02f972372d00769fed1338c558b1ec770bdc6fd",
+    "branch": "research/aether-micro-004",
+    "frozen_config_eoa_note": "EOA=0x00 present only in condition C answers"
+  },
+  "config_identity_sha256": "1030065a44dd67750da6f5fcfa28dc8ac1f1f2b7b9197ff5495f9d4e90d1c642",
+  "checkpoint_metadata": {
+    "step": 1220,
+    "continued_bytes": 4997120,
+    "prior_processed_bytes": 9998336,
+    "total_processed_bytes": 14995456,
+    "condition": "A",
+    "parent_seed": 1,
+    "val_bits_per_byte": 2.586883623851051,
+    "val_next_byte_accuracy": 0.4832878201616217
+  },
+  "n_items_per_split": 128,
+  "seed_floor": 9000000,
+  "validation_bpb": {
+    "bits_per_byte": 2.5868836287507073,
+    "loss_nats_per_byte": 1.7930910937052331,
+    "next_byte_accuracy": 0.4832883551910697,
+    "n_target_bytes": 1869056,
+    "n_windows": 14602
+  },
+  "test_bpb": {
+    "bits_per_byte": 2.5840687667974,
+    "loss_nats_per_byte": 1.7911399800786327,
+    "next_byte_accuracy": 0.48242974724074283,
+    "n_target_bytes": 3398016,
+    "n_windows": 26547
+  },
+  "context_sweep": {
+    "split": "validation",
+    "9": 2.8724060739500272,
+    "16": 2.725167635437417,
+    "32": 2.624106007709003,
+    "64": 2.5728983919521236,
+    "128": 2.5868836287507073
+  },
+  "language_samples": {
+    "samples": [
+      {
+        "prompt": "The old house at the end of the street ",
+        "generated": "of\r\nthe starts of the staring of the stoner, and the starters of the\r\nshe was a stone of the stone of the stone of the stone of ",
+        "generated_repr": "b'of\\r\\nthe starts of the staring of the stoner, and the starters of the\\r\\nshe was a stone of the stone of the stone of the stone of '"
+      },
+      {
+        "prompt": "Water is made of two gases: hydrogen and ",
+        "generated": "the\r\nshe said the staring of the stone of the stone of the stone of the\r\nshe was a stone of the stone of the stone of the stone ",
+        "generated_repr": "b'the\\r\\nshe said the staring of the stone of the stone of the stone of the\\r\\nshe was a stone of the stone of the stone of the stone '"
+      },
+      {
+        "prompt": "Dear Mary, I am writing to tell you that ",
+        "generated": "the\r\nshe was a little which I have been the stone of the stone of the stone\r\nof the stone. And the stone of the stone of the sto",
+        "generated_repr": "b'the\\r\\nshe was a little which I have been the stone of the stone of the stone\\r\\nof the stone. And the stone of the stone of the sto'"
+      },
+      {
+        "prompt": "To make bread, first take the flour and ",
+        "generated": "the\r\nshe was a stoner of the stone of the stone of the stone of the\r\nshe was a stone of the stone of the stone of the stone.\r\n\r\n",
+        "generated_repr": "b'the\\r\\nshe was a stoner of the stone of the stone of the stone of the\\r\\nshe was a stone of the stone of the stone of the stone.\\r\\n\\r\\n'"
+      }
+    ],
+    "mean_repetition_rate": 0.6408730158730158,
+    "utf8_valid_fraction": 1.0,
+    "inference_seconds_512_bytes": 5.0639963999997235,
+    "inference_bytes_per_second": 101.10591705792444
+  },
+  "procedural": {
+    "in_distribution": {
+      "n": 128,
+      "seed": 9000001,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.010221354166666667,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.010221354166666667,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "unseen_values": {
+      "n": 128,
+      "seed": 9000002,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.005772569444444445,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.005772569444444445,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "unseen_keys": {
+      "n": 128,
+      "seed": 9000003,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.0057942708333333336,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.0057942708333333336,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "unseen_formatting": {
+      "n": 128,
+      "seed": 9000004,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.02435515873015873,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.02435515873015873,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "distance": {
+      "n": 128,
+      "seed": 9000005,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.012583705357142856,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.012583705357142856,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "longer_answers": {
+      "n": 128,
+      "seed": 9000006,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.010795454545454547,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.010795454545454547,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "competing": {
+      "n": 128,
+      "seed": 9000007,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.03238777281746032,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.03238777281746032,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "combinations": {
+      "n": 128,
+      "seed": 9000008,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.016838304924242428,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.016838304924242428,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "combined_ood": {
+      "n": 128,
+      "seed": 9000009,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.03131031295093795,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.03131031295093795,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "counterfactual": {
+      "n": 128,
+      "seed": 9000010,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.005183531746031745,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.005183531746031745,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0,
+      "both_answer_fixed_exact_rate": 0.0,
+      "both_answer_free_exact_rate": 0.0
+    }
+  }
+}
