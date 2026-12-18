@@ -1,0 +1,335 @@
+{
+  "experiment": "aether-micro-005",
+  "mode": "test",
+  "weights": "results\\runs\\cont_C_seed0\\milestone_4997120.weights.pt",
+  "weights_sha256": "f1e89a766561a9ccbaad970b576a0c98c6daf1dbed1ed76433d25e6ed65c308e",
+  "arch": "hybrid",
+  "model_config": {
+    "d_model": 128,
+    "conv_dilations": [
+      1,
+      2,
+      4
+    ],
+    "conv_kernel": 3,
+    "attn_layers": 2,
+    "n_heads": 4,
+    "ff_hidden": 192,
+    "context_len": 128,
+    "use_position_embedding": true
+  },
+  "params": 333312,
+  "config_identity_sha256": "c2d55423d6ec5b8fdaee495e59ff8e2e3607fe159585a38c5e3ef3bcaa1a556a",
+  "run_identity": {
+    "experiment": "aether-micro-005",
+    "run": "cont_C_seed0",
+    "arch": "hybrid",
+    "model_config": {
+      "d_model": 128,
+      "conv_dilations": [
+        1,
+        2,
+        4
+      ],
+      "conv_kernel": 3,
+      "attn_layers": 2,
+      "n_heads": 4,
+      "ff_hidden": 192,
+      "context_len": 128,
+      "use_position_embedding": true
+    },
+    "parent_seed": 0,
+    "parent_weights_sha256": "998e9d5d91e0a1825642166aa6cc26ca973c1e227b2fe877b2c76c2d062e0295",
+    "parent_prior_processed_bytes": 29980008,
+    "condition": "C",
+    "diversity": "original",
+    "eoa": true,
+    "procedural_ratio": 0.15,
+    "answer_loss_weight": 20.0,
+    "natural_seed": 950000,
+    "mixture_seed": 950100,
+    "procedural_seed": 970000,
+    "procedural_kind": "original_m005",
+    "optimizer": "AdamW (fresh state)",
+    "lr": 0.00075,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "schedule": {
+      "name": "cosine",
+      "warmup_fraction": 0.05,
+      "min_lr_fraction": 0.1
+    },
+    "grad_clip": 1.0,
+    "threads": 4,
+    "batch_size": 32,
+    "context_len": 128,
+    "total_steps": 1220,
+    "bytes_per_step": 4096,
+    "additional_bytes_budget": 5000000,
+    "prior_processed_bytes": 29980008,
+    "eoa_byte": 0,
+    "base_commit": "14ac5965e8864b739f5cdd60d3d14006f9d63b7c",
+    "branch": "research/aether-micro-005",
+    "wall_clock_cap_seconds": 6246.649237866301,
+    "frozen_config_eoa_note": "EOA=0x00 supervised only in conditions C/D"
+  },
+  "checkpoint_metadata": {
+    "step": 1220,
+    "continued_bytes": 4997120,
+    "prior_processed_bytes": 29980008,
+    "total_processed_bytes": 34977128,
+    "condition": "C",
+    "parent_seed": 0,
+    "val_bits_per_byte": 2.418746057873664,
+    "val_next_byte_accuracy": 0.5092988118066019
+  },
+  "n_items_per_split": 256,
+  "seed_floor": 6000000,
+  "fixed_length_note": "fixed_* rates use the ground-truth answer length (oracle); historical comparability only \u2014 QA capability is free_*",
+  "validation_bpb": {
+    "bits_per_byte": 2.418746057873664,
+    "loss_nats_per_byte": 1.6765470105056126,
+    "next_byte_accuracy": 0.5092988118066019,
+    "n_target_bytes": 1869056,
+    "n_windows": 14602
+  },
+  "test_bpb": {
+    "bits_per_byte": 2.318714791643481,
+    "loss_nats_per_byte": 1.6072106203503198,
+    "next_byte_accuracy": 0.5258391955776547,
+    "n_target_bytes": 3398016,
+    "n_windows": 26547
+  },
+  "context_sweep": {
+    "split": "test",
+    "9": {
+      "bits_per_byte": 2.869744057836164,
+      "next_byte_accuracy": 0.41656494140625,
+      "method": "truncated_context_approx",
+      "n_target": 16384
+    },
+    "16": {
+      "bits_per_byte": 2.758272054863073,
+      "next_byte_accuracy": 0.4189453125,
+      "method": "truncated_context_approx",
+      "n_target": 16384
+    },
+    "32": {
+      "bits_per_byte": 2.6894666878267133,
+      "next_byte_accuracy": 0.43414306640625,
+      "method": "truncated_context_approx",
+      "n_target": 16384
+    },
+    "64": {
+      "bits_per_byte": 2.4912698097768855,
+      "next_byte_accuracy": 0.492431640625,
+      "method": "truncated_context_approx",
+      "n_target": 16384
+    },
+    "128": {
+      "bits_per_byte": 2.318714791643481,
+      "next_byte_accuracy": 0.5258391955776547,
+      "method": "strided_ctx128"
+    }
+  },
+  "language_samples": {
+    "samples": [
+      {
+        "prompt": "The old house at the end of the street ",
+        "continuation": "of\nthe prisoner, and the prisoner of the prisoner, and the prisoner of the prisoner\nthat he was all the prisoner of the prisoner",
+        "trigram_repeat_rate": 0.6666666666666666,
+        "utf8_strict_ok": true
+      },
+      {
+        "prompt": "Water is made of two gases: hydrogen and ",
+        "continuation": "the\nprisoner that the prisoner of the prisoner of the prisoner of the prisoner\nthat he was all the prisoner of the prisoner that",
+        "trigram_repeat_rate": 0.6984126984126984,
+        "utf8_strict_ok": true
+      },
+      {
+        "prompt": "Dear Mary, I am writing to tell you that ",
+        "continuation": "I\nwanted to the prisoner that the prisoner that the prisoner of the prisoner\nthat he was all the prisoner of the prisoner that h",
+        "trigram_repeat_rate": 0.6349206349206349,
+        "utf8_strict_ok": true
+      },
+      {
+        "prompt": "To make bread, first take the flour and ",
+        "continuation": "so\nsuch a sure that the prisoner of the prisoner, and the prisoner of the prisoner\nthat he was all the prisoner of the prisoner ",
+        "trigram_repeat_rate": 0.5634920634920635,
+        "utf8_strict_ok": true
+      }
+    ],
+    "mean_trigram_repeat_rate": 0.6408730158730158,
+    "utf8_strict_ok_rate": 1.0,
+    "inference_bytes_per_second": 89.7890978602743
+  },
+  "procedural": {
+    "in_distribution": {
+      "n": 256,
+      "seed": 6000000,
+      "fixed_exact_rate": 0.76953125,
+      "fixed_per_byte_accuracy": 0.858072916666667,
+      "free_exact_rate": 0.76171875,
+      "free_per_byte_accuracy": 0.858072916666667,
+      "free_termination_rate": 0.94140625,
+      "free_terminated_and_exact_rate": 0.76171875
+    },
+    "unseen_values": {
+      "n": 256,
+      "seed": 6000001,
+      "fixed_exact_rate": 0.703125,
+      "fixed_per_byte_accuracy": 0.8346183655753969,
+      "free_exact_rate": 0.6875,
+      "free_per_byte_accuracy": 0.8346183655753969,
+      "free_termination_rate": 0.91796875,
+      "free_terminated_and_exact_rate": 0.6875
+    },
+    "unseen_keys": {
+      "n": 256,
+      "seed": 6000002,
+      "fixed_exact_rate": 0.78515625,
+      "fixed_per_byte_accuracy": 0.8330450148809524,
+      "free_exact_rate": 0.77734375,
+      "free_per_byte_accuracy": 0.8330450148809524,
+      "free_termination_rate": 0.98046875,
+      "free_terminated_and_exact_rate": 0.77734375
+    },
+    "unseen_formatting": {
+      "n": 256,
+      "seed": 6000003,
+      "fixed_exact_rate": 0.00390625,
+      "fixed_per_byte_accuracy": 0.049251302083333316,
+      "free_exact_rate": 0.00390625,
+      "free_per_byte_accuracy": 0.049251302083333316,
+      "free_termination_rate": 0.0234375,
+      "free_terminated_and_exact_rate": 0.00390625
+    },
+    "distance": {
+      "n": 256,
+      "seed": 6000004,
+      "fixed_exact_rate": 0.625,
+      "fixed_per_byte_accuracy": 0.7610413566468255,
+      "free_exact_rate": 0.6171875,
+      "free_per_byte_accuracy": 0.7610413566468255,
+      "free_termination_rate": 0.9453125,
+      "free_terminated_and_exact_rate": 0.6171875
+    },
+    "longer_answers": {
+      "n": 256,
+      "seed": 6000005,
+      "fixed_exact_rate": 0.3984375,
+      "fixed_per_byte_accuracy": 0.7751242897727267,
+      "free_exact_rate": 0.3828125,
+      "free_per_byte_accuracy": 0.7747987689393935,
+      "free_termination_rate": 0.7578125,
+      "free_terminated_and_exact_rate": 0.3828125
+    },
+    "competing": {
+      "n": 256,
+      "seed": 6000006,
+      "fixed_exact_rate": 0.37890625,
+      "fixed_per_byte_accuracy": 0.4964394221230159,
+      "free_exact_rate": 0.36328125,
+      "free_per_byte_accuracy": 0.4964394221230159,
+      "free_termination_rate": 0.953125,
+      "free_terminated_and_exact_rate": 0.36328125
+    },
+    "combinations": {
+      "n": 256,
+      "seed": 6000007,
+      "fixed_exact_rate": 0.00390625,
+      "fixed_per_byte_accuracy": 0.05120935921717171,
+      "free_exact_rate": 0.00390625,
+      "free_per_byte_accuracy": 0.05055831755050504,
+      "free_termination_rate": 0.05078125,
+      "free_terminated_and_exact_rate": 0.00390625
+    },
+    "combined_ood": {
+      "n": 256,
+      "seed": 6000008,
+      "fixed_exact_rate": 0.0078125,
+      "fixed_per_byte_accuracy": 0.0610299422799423,
+      "free_exact_rate": 0.00390625,
+      "free_per_byte_accuracy": 0.0610299422799423,
+      "free_termination_rate": 0.02734375,
+      "free_terminated_and_exact_rate": 0.00390625
+    },
+    "counterfactual": {
+      "n": 256,
+      "seed": 6000009,
+      "fixed_exact_rate": 0.76171875,
+      "fixed_per_byte_accuracy": 0.8563740079365081,
+      "free_exact_rate": 0.75390625,
+      "free_per_byte_accuracy": 0.8563740079365081,
+      "free_termination_rate": 0.94921875,
+      "free_terminated_and_exact_rate": 0.75390625,
+      "both_fixed_exact_rate": 0.4765625,
+      "both_free_terminated_exact_rate": 0.44140625
+    },
+    "compositional": {
+      "n": 256,
+      "seed": 6000010,
+      "fixed_exact_rate": 0.53515625,
+      "fixed_per_byte_accuracy": 0.5799711681547619,
+      "free_exact_rate": 0.53515625,
+      "free_per_byte_accuracy": 0.5799711681547619,
+      "free_termination_rate": 1.0,
+      "free_terminated_and_exact_rate": 0.53515625
+    },
+    "missing_information": {
+      "n": 256,
+      "seed": 6000011,
+      "fixed_exact_rate": 1.0,
+      "fixed_per_byte_accuracy": 1.0,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.0,
+      "free_termination_rate": 0.9921875,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "passage_qa": {
+      "n": 256,
+      "seed": 6000012,
+      "fixed_exact_rate": 0.0234375,
+      "fixed_per_byte_accuracy": 0.09292689732142854,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.09292689732142854,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "dialogue_qa": {
+      "n": 256,
+      "seed": 6000013,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.11386718749999983,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.11386718749999983,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "json_qa": {
+      "n": 256,
+      "seed": 6000014,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.035007440476190484,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.035007440476190484,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "table_qa": {
+      "n": 256,
+      "seed": 6000015,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.03102678571428573,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.03102678571428573,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    }
+  },
+  "eval_wall_seconds": 729.4468007000032
+}

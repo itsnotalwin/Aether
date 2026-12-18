@@ -1,0 +1,184 @@
+{
+  "experiment": "aether-micro-005",
+  "title": "Generalization & Contextual Intelligence",
+  "frozen_on": "2026-12-11",
+  "status": "FROZEN BEFORE TRAINING (pre-training freeze, this file + PROTOCOL.md + HYPOTHESES.md)",
+  "branch": "research/aether-micro-005",
+  "base_commit": "14ac5965e8864b739f5cdd60d3d14006f9d63b7c",
+  "base_milestone": "AETHER-M004 close-out (verified commit)",
+  "parents": {
+    "seed0": {
+      "role": "M004 condition B final-budget (+20M) checkpoint, rescued by continued training",
+      "weights": "models/aether-micro-004/results/runs/cont_B_seed0/milestone_19996672.weights.pt",
+      "weights_sha256": "998e9d5d91e0a1825642166aa6cc26ca973c1e227b2fe877b2c76c2d062e0295",
+      "training_checkpoint": "models/aether-micro-004/results/runs/cont_B_seed0/milestone_19996672.pt",
+      "prior_processed_bytes": 29980008,
+      "verified_at": "2026-12-11"
+    },
+    "seed1": {
+      "role": "M004 condition B final-budget (+20M) checkpoint, M004-selected winner",
+      "weights": "models/aether-micro-004/results/runs/cont_B_seed1/milestone_19996672.weights.pt",
+      "weights_sha256": "52aaabb81ea13367aabf772ed122b033d2d16cbc90c63471474d553c64d7ddc0",
+      "training_checkpoint": "models/aether-micro-004/results/runs/cont_B_seed1/milestone_19996672.pt",
+      "prior_processed_bytes": 29980008,
+      "verified_at": "2026-12-11"
+    },
+    "prior_processed_bytes_note": "9998336 (M003) + 19996672 (M004) = 29980008."
+  },
+  "architecture": {
+    "name": "hybrid (unchanged, 333312 params)",
+    "model_config": {
+      "d_model": 128,
+      "conv_dilations": [
+        1,
+        2,
+        4
+      ],
+      "conv_kernel": 3,
+      "attn_layers": 2,
+      "n_heads": 4,
+      "ff_hidden": 192,
+      "context_len": 128,
+      "use_position_embedding": true
+    },
+    "parameters": 333312,
+    "vocab_size": 256,
+    "eoa_byte": 0,
+    "eoa_note": "Byte 0x00 inside the existing 256-byte vocabulary; absent from all natural bodies (asserted at corpus load). EOA conditions supervise answer+EOA; non-EOA conditions never emit/training-supervise byte 0 in natural or procedural windows (natural windows contain no 0x00; procedural windows are built without it)."
+  },
+  "factorial": {
+    "design": "2 (format diversity: original vs diversified) x 2 (termination supervision: no EOA vs EOA) x 2 parent seeds = 8 trajectories",
+    "conditions": {
+      "A": {
+        "diversity": "original",
+        "eoa": false,
+        "procedural_family": "m003_frozen_train",
+        "note": "M004 condition B recipe continued verbatim (procedural_m003_frozen.py train split, weight 20, no EOA)"
+      },
+      "B": {
+        "diversity": "diversified",
+        "eoa": false,
+        "procedural_family": "diversified_no_eoa",
+        "note": "src/procedural_m005.py diversified family mix, answers WITHOUT EOA"
+      },
+      "C": {
+        "diversity": "original",
+        "eoa": true,
+        "procedural_family": "m003_frozen_train+eoa",
+        "note": "M003 frozen windows with EOA inserted after every answer (same insertion semantics as M004 _append_eoa_to_m003_window, flat by-byte schedule)"
+      },
+      "D": {
+        "diversity": "diversified",
+        "eoa": true,
+        "procedural_family": "diversified+eoa",
+        "note": "Diversified family mix, every answer ends with EOA (inside weighted span)"
+      }
+    },
+    "ratio_procedural_windows": 0.15,
+    "answer_loss_weight": 20.0,
+    "paired_seeds_rule": "Natural stream seed and mixture seed are PAIRED across all four conditions within a parent seed (same seed formulas independent of condition): natural = 950000 + parent*1000; mixture = natural + 100. Procedural seeds are paired across the EOA factor within a diversity level: original-proc = 970000 + parent*1000 (A uses it flat for 1220 steps; C uses it with trajectory-wide step index), diversified-proc = 980000 + parent*1000 (B flat; D with step index). The EOA insertion is a deterministic function of the window, so C/D procedural RNG streams stay aligned with A/B up to insertion (verified by test). Epoch-rollover seeds derive from the paired natural seed (7919 * (epochs_completed+1))."
+  },
+  "budget": {
+    "strict_r0": true,
+    "trajectories": 8,
+    "additional_processed_bytes_per_trajectory": 5000000,
+    "total_additional_processed_bytes": 40000000,
+    "batch_size": 32,
+    "context_len": 128,
+    "bytes_per_step": 4096,
+    "steps_per_trajectory": 1220,
+    "milestone_steps": {
+      "0": 0,
+      "244": 999424,
+      "610": 2498560,
+      "1220": 4997120
+    },
+    "milestone_note": "999424/2498560/4997120 are the exact step-multiple byte counts (WLOG brief ~1M/2.5M/5M). Step 0 = parent, evaluated before training.",
+    "wall_clock_cap_seconds": 6246.649237866301,
+    "wall_clock_cap_scope": "cumulative across all 8 trajectories including eval/checkpoint overhead (enforced per-step by train_m005.py; frozen by benchmark_m005.py before substantive training)",
+    "wall_clock_cap_rule": "Frozen by scripts/benchmark_m005.py BEFORE substantive training (end-to-end: bundle training + periodic validation + checkpointing + milestone saves + a short end-to-end training probe, conservative path, 1.5x margin). The trainer enforces it: on breach it stops, preserves partial evidence, and writes summary status=wall_clock_cap_exceeded. Resume does not reset the cap (cumulative wall_seconds carried in run_identity-adjacent progress record)."
+  },
+  "optimizer_continuation": {
+    "name": "AdamW (fresh state)",
+    "lr": 0.00075,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "schedule": {
+      "name": "cosine",
+      "warmup_fraction": 0.05,
+      "min_lr_fraction": 0.1
+    },
+    "grad_clip": 1.0,
+    "threads": 4,
+    "note": "Half of M004's continuation LR (0.0015) and one quarter of M003's 0.003: a conservative continuation rate for a third successive stage. Identical across all 8 trajectories. LR is a pure function of (step, total_steps) so resume is exact."
+  },
+  "data": {
+    "natural": "Same frozen M004 manifest splits (byte-identical data/manifest.json): 305 train docs (17 Gutenberg + 288 Simple Wikipedia), 40 validation, 40 test. Bounded-memory streaming over local caches (M005 data/raw -> M004 data/raw -> M003 -> M002 fallback resolution). Validation/test documents never enter training streams. No network in training paths.",
+    "manifest_sha256_note": "manifest.json copied from M004 at freeze time; its per-document SHA-256 records are the provenance (data/manifest.json). Verified identical size/content at freeze (see PROTOCOL.md).",
+    "procedural_original": "procedural_m003_frozen.py default_config train split, verbatim (TRAIN_TEMPLATE_IDS, train distractors, key 4-10, value 4-8 lowercase, pairs 1-2, episodes 1-2, distance 16-100).",
+    "procedural_diversified": "src/procedural_m005.py: richer family mix (kv templates incl. arrow/verbose, copy, passage QA, dialogue QA, json-like, table-like, hard combos). Entire template families and structural combinations are held out of diversified TRAINING (they appear only in evaluation splits) so generalization is genuinely tested. All windows fit 129 bytes; windows whose episode does not fit are rejected (counted in provenance).",
+    "eoa_accounting": "EOA conditions: +1 supervised position per answer span (inside the 20x weighted span). Delimiter bytes are NOT extra processed bytes (windows stay 129 bytes; EOA replaces a padding byte). Supervised answer positions and EOA positions are counted per trajectory in provenance (eoa_supervised_positions) and reported in RESOURCE_ACCOUNTING.md."
+  },
+  "evaluation": {
+    "selection_items_per_split": 256,
+    "test_items_per_split": 256,
+    "selection_seed_floor": 7000000,
+    "test_seed_floor": 6000000,
+    "seed_rule": "Per-split seed = floor + split_index where split_index follows EVAL_SPLITS order (0-based) in procedural_m005.py. Selection and test floors are disjoint from each other and from all training seeds (910k-980k) and from M004 floors (8M/9M) and M003 (7M train-side base is unrelated; M005 selection 7M+ has never been used by any prior eval).",
+    "splits": [
+      "in_distribution",
+      "unseen_values",
+      "unseen_keys",
+      "unseen_formatting",
+      "distance",
+      "longer_answers",
+      "competing",
+      "combinations",
+      "combined_ood",
+      "counterfactual",
+      "compositional",
+      "missing_information",
+      "passage_qa",
+      "dialogue_qa",
+      "json_qa",
+      "table_qa"
+    ],
+    "modes": {
+      "fixed_length": "Generate exactly len(answer) bytes (oracle length; historical comparability only, never interpreted as independent QA).",
+      "free_length": "Generate until EOA or 32-byte safety cap WITHOUT supplying true answer length. Termination, correctness, and terminated-and-exact reported separately and jointly. Missing-information items: correct behavior = emitting EOA immediately (empty answer) \u2014 scored as empty-answer-and-terminated."
+    },
+    "natural": "Validation and test BPB/accuracy via common_m005.eval_bpb (also validation during training, selection evidence only).",
+    "context_sweep": "Fixed-target BPB at 9/16/32/64/128-byte contexts on validation (selection) / test (final), inherited M004 method (documented approximation).",
+    "generation_quality": "4 fixed natural prompts, 128 greedy bytes each: verbatim samples, trigram repetition rate, strict UTF-8 validity fraction, inference bytes/sec.",
+    "checkpoint_evaluated": "Parents (step 0) + every trajectory milestone (+1M/+2.5M/+5M) on the SELECTION protocol. Final test protocol runs on both parents, all 8 final checkpoints, and the M004-selected winner reference (parent seed1), after selection is frozen."
+  },
+  "targets": {
+    "status": "FROZEN TARGETS (research targets, not guaranteed outcomes; brief S7)",
+    "parameters": 333312,
+    "test_bpb_max": 2.4,
+    "test_familiar_fixed_exact_min": 0.8,
+    "test_unseen_formatting_min": 0.5,
+    "test_unseen_combinations_min": 0.4,
+    "test_combined_ood_min": 0.2,
+    "test_free_termination_min": 0.95,
+    "test_free_terminated_and_exact_min": 0.7,
+    "reporting": "Per-seed, mean, and mean +/- normal-approx 95% CI (p +/- 1.96*sqrt(p(1-p)/n)); failed targets reported with intervention attribution (diversity effect, EOA effect, interaction)."
+  },
+  "model_selection": {
+    "rule": "Validation evidence only: selection-mode in_distribution free_terminated_and_exact_rate is meaningless for non-EOA conditions, so the primary ranking key is selection in_distribution fixed_exact_rate averaged across the two seeds of a condition... (see PROTOCOL.md for the exact frozen composite). Test seeds never influence selection. The selected checkpoint is the exact (condition, seed, milestone) maximizing the frozen composite; ties broken by the frozen tiebreak ladder."
+  },
+  "checkpointing": {
+    "training_format": "aether-m005-training-v1 (trusted-local pickle; atomic write; config-identity + arch + step validated on resume)",
+    "inference_format": "aether-m005-inference-v1 (weights_only=True; tensors + primitives + run identity + config identity SHA-256)",
+    "resume": "Exact: model + optimizer + RNG + MixedByteSource cursor (natural/procedural/mixture RNG + counters) + LR step. Identity-validated (config_identity hash must match recomputed frozen identity). A completed trajectory (step == total) refuses to restart; a partial one resumes. Summary/progress state is reconciled on resume (no duplicated steps: train_metrics.jsonl gains a resume marker line and continues at checkpoint step)."
+  },
+  "compute_accounting": {
+    "benchmark_file": "results/compute/benchmark.json",
+    "resource_file": "RESOURCE_ACCOUNTING.md",
+    "note": "R0: local CPU only, zero paid compute. GitHub Actions (PR #6) inspected at freeze; not used for training (bounded engineering smoke tests only, if at all)."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "experiment": "aether-micro-005-benchmark",
+  "parent_seed": 0,
+  "parent_weights_sha256": "998e9d5d91e0a1825642166aa6cc26ca973c1e227b2fe877b2c76c2d062e0295",
+  "condition": "D",
+  "steps_timed": 45,
+  "bytes_per_step": 4096,
+  "wall_seconds": 19.200766099998873,
+  "bytes_per_second_end_to_end": 9599.616965284047,
+  "seconds_per_step_end_to_end": 0.42668369111108606,
+  "validation_evals_timed": 1,
+  "milestone_saves_timed": 1,
+  "projected_seconds_per_trajectory": 520.554103155525,
+  "projected_seconds_8_trajectories": 4164.4328252442,
+  "frozen_cap_multiplier": 1.5,
+  "frozen_wall_clock_cap_seconds": 6246.649237866301,
+  "note": "end-to-end: train steps + validation evals + milestone saves + JSONL; cap = 1.5 x projected 8-trajectory total (PROTOCOL S7)",
+  "machine_threads": 4
+}

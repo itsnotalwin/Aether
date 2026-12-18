@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AETHER-M005 — offline inference</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0e1116;color:#e6edf3;margin:0;padding:24px} .wrap{max-width:860px;margin:0 auto}h1{font-size:20px;margin:0 0 6px} .sub{color:#8b949e;font-size:13px;margin:0 0 18px} .card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:18px;margin:0 0 16px} .row{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap} label{font-size:12px;color:#8b949e} select,input[type=text]{background:#0e1116;border:1px solid #30363d;color:#e6edf3;padding:8px 10px;border-radius:6px} textarea{background:#0e1116;border:1px solid #30363d;color:#e6edf3;width:100%;border-radius:6px;padding:10px;font:14px ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical} button{background:#238636;border:none;color:#fff;padding:9px 16px;border-radius:6px;font-weight:600;cursor:pointer} button:disabled{opacity:.5;cursor:not-allowed} button.secondary{background:#21262d;border-color:#30363d} #out{margin-top:14px;white-space:pre-wrap;font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:12px;min-height:90px} .err{color:#f85149} .ok{color:#3fb950} .dim{color:#8b949e;font-size:11px} .eoa{color:#d2a8ff} b{color:#c9d1d9}
+</style>
+<h1>AETHER-M005 — offline inference</h1>
+<p class="sub">127.0.0.1 only. All generation is greedy decoding over the trained weights; nothing is looked up or substituted.</p>
+<div class="card">
+  <div class="row">
+    <label style="min-width:70px">mode</label>
+    <select id="mode">
+      <option value="continue">continue (text continuation)</option>
+      <option value="qa">qa (structured question, stops at EOA byte 0x00)</option>
+    </select>
+    <label style="min-width:52px">bytes</label>
+    <input type="text" id="bytes" value="128" style="width:70px">
+  </div>
+  <div class="row">
+    <label>prompt</label>
+  </div>
+  <textarea id="prompt" rows="5" placeholder="Continue: The old house at ...&#10;&#10;QA format example: K:falcon7x V:harbor; Q:falcon7x A:"></textarea>
+  <div class="row" style="margin-top:8px">
+    <button id="go">generate</button>
+    <button id="clear" type="button" class="secondary">clear</button>
+    <span id="status" class="dim" style="margin-left:auto"></span>
+  </div>
+</div>
+<div id="out" class="err">ready</div>
+<script>
+const modeEl=document.getElementById('mode'),bytesEl=document.getElementById('bytes'),promptEl=document.getElementById('prompt'),goEl=document.getElementById('go'),clearEl=document.getElementById('clear'),outEl=document.getElementById('out'),statusEl=document.getElementById('status');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function render(d){let s='';if(d.error){s='<span class="err">error: '+esc(d.error)+'</span>'}else{s+='<span class="ok">model:</span> '+esc(d.model)+'  <span class="ok">seconds:</span> '+(d.seconds||0).toFixed(3)+'\n';if(d.terminated!==undefined){s+='<span class="dim">terminated:</span> '+d.terminated+'\n'}s+='<span class="b">output:</span>\n'+esc(d.output||'').replace(/\x00/g,'<span class="eoa">&lt;EOA&gt;</span>')+'\n'}outEl.innerHTML=s;outEl.className='err'+(d.error?'':' ok');statusEl.textContent='done';goEl.disabled=false}
+goEl.onclick=async()=>{goEl.disabled=true;statusEl.textContent='generating…';outEl.textContent='';const body=JSON.stringify({mode:modeEl.value,prompt:promptEl.value,max_bytes:parseInt(bytesEl.value||'32',10)||32});try{const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body});const d=await r.json();render(d)}catch(e){render({error:e.message})}}
+clearEl.onclick=()=>{promptEl.value='';outEl.textContent='ready';statusEl.textContent='';goEl.disabled=false}
+</script>
+</body>
+</html>
