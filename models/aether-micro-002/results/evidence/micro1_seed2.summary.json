@@ -1,0 +1,127 @@
+{
+  "experiment": "aether-micro-002",
+  "arch": "micro1",
+  "model_config": {
+    "d_model": 128,
+    "conv_kernel": 9
+  },
+  "context_len": 128,
+  "batch_size": 32,
+  "seed": 2,
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08
+  },
+  "schedule": {
+    "name": "cosine",
+    "warmup_fraction": 0.05,
+    "min_lr_fraction": 0.1
+  },
+  "grad_clip": 1.0,
+  "milestones_train_bytes": [
+    1000000
+  ],
+  "source_mode": "stream",
+  "train_documents": [
+    "a-tale-of-two-cities-98",
+    "alice-wonderland-11",
+    "heart-of-darkness-219",
+    "picture-of-dorian-gray-174",
+    "pride-and-prejudice-1342",
+    "scarlet-letter-25344",
+    "sherlock-holmes-1661",
+    "the-time-machine-35",
+    "treasure-island-120"
+  ],
+  "validation_documents": [
+    "dracula-345",
+    "great-expectations-1400"
+  ],
+  "test_documents": [
+    "moby-dick-2701",
+    "the-odyssey-1727"
+  ],
+  "shuffle_capacity": 512,
+  "parameters": 150400,
+  "bytes_per_step": 4096,
+  "total_steps": 244,
+  "milestone_steps": [
+    244
+  ],
+  "config_path": "C:\\Users\\Operations 3\\Music\\aether\\aether-repo\\models\\aether-micro-002\\config.json",
+  "fixture": false,
+  "cached_control": false,
+  "resume_from_step": 0,
+  "val_sha256": "a7a5865c8c81ae3737c6acc0e99f3b940f5dcb964b65af76c8f31aff8ec97867",
+  "val_bytes": 1908945,
+  "started_at_unix": 1796692160.2915745,
+  "final_metrics": {
+    "val_bits_per_byte": 3.142460977172459,
+    "val_loss_nats_per_byte": 2.1781879663467407,
+    "val_next_byte_accuracy": 0.375579833984375,
+    "step": 244,
+    "train_bytes": 999424,
+    "train_loss": 2.1436147689819336,
+    "best_val_bits_per_byte": 3.142460977172459,
+    "milestones": {
+      "999424": {
+        "step": 244,
+        "train_bytes": 999424,
+        "val_bits_per_byte": 3.142460977172459,
+        "val_loss_nats_per_byte": 2.1781879663467407,
+        "val_next_byte_accuracy": 0.375579833984375
+      }
+    }
+  },
+  "milestones": {
+    "999424": {
+      "step": 244,
+      "train_bytes": 999424,
+      "val_bits_per_byte": 3.142460977172459,
+      "val_loss_nats_per_byte": 2.1781879663467407,
+      "val_next_byte_accuracy": 0.375579833984375
+    }
+  },
+  "best_val_bits_per_byte": 3.142460977172459,
+  "completed_steps_this_invocation": 244,
+  "train_bytes_processed_total": 999424,
+  "wall_time_s": 13.647468090057373,
+  "bytes_per_second": 73231.4590079982,
+  "last_train_loss": 2.1436147689819336,
+  "early_stop": false,
+  "data_provenance": {
+    "documents": [
+      {
+        "doc_id": "alice-wonderland-11",
+        "bytes": 151024,
+        "sha256": "b93e125a004c191f463c4b70fdbfa9417abe8a163b4b0e46048ecfd1f4c48bbb"
+      },
+      {
+        "doc_id": "picture-of-dorian-gray-174",
+        "bytes": 445978,
+        "sha256": "cff1585005b24cf871b1aadec2b4413ecc742c8f926c6a39ab76322c2fcf19c0"
+      }
+    ],
+    "seed": 2,
+    "shuffle_capacity": 512,
+    "doc_order": [
+      0,
+      8,
+      6,
+      3,
+      7,
+      1,
+      2,
+      5,
+      4
+    ],
+    "windows_emitted": 7808,
+    "bytes_consumed": 597002
+  }
+}

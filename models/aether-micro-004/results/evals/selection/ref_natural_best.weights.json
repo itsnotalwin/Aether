@@ -1,0 +1,269 @@
+{
+  "experiment": "aether-micro-004",
+  "mode": "selection",
+  "weights": "aether-micro-003/results/runs/main_hybrid_natural_seed0/best.weights.pt",
+  "weights_sha256": "dbccd79ac4d013d37e4827ce546015e3ac8bb9e4c8b8dd1807d5fe6f942e958f",
+  "arch": "hybrid",
+  "params": 333312,
+  "run_identity": {
+    "experiment": "aether-micro-003",
+    "arch": "hybrid",
+    "model_config": {
+      "d_model": 128,
+      "conv_dilations": [
+        1,
+        2,
+        4
+      ],
+      "conv_kernel": 3,
+      "attn_layers": 2,
+      "n_heads": 4,
+      "ff_hidden": 192,
+      "context_len": 128,
+      "use_position_embedding": true
+    },
+    "context_len": 128,
+    "batch_size": 32,
+    "seed": 0,
+    "condition": "natural",
+    "procedural_ratio": 0.0,
+    "procedural_config_sha256": "83bf6674f4afed2d7a550597c5ea1148d21bf3f7d2680958c29c785947d154ea",
+    "answer_loss_weight": 20.0,
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.003,
+      "weight_decay": 0.01,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "schedule": {
+      "name": "cosine",
+      "warmup_fraction": 0.05,
+      "min_lr_fraction": 0.1
+    },
+    "grad_clip": 1.0,
+    "milestones_train_bytes": [
+      1000000,
+      5000000,
+      10000000
+    ],
+    "source_mode": "stream",
+    "train_documents": [
+      "a-tale-of-two-cities-98",
+      "alice-wonderland-11",
+      "brothers-karamazov-28054",
+      "emma-158",
+      "heart-of-darkness-219",
+      "jane-eyre-1260",
+      "picture-of-dorian-gray-174",
+      "pride-and-prejudice-1342",
+      "scarlet-letter-25344",
+      "sherlock-holmes-1661",
+      "the-time-machine-35",
+      "treasure-island-120"
+    ],
+    "validation_documents": [
+      "dracula-345",
+      "great-expectations-1400"
+    ],
+    "test_documents": [
+      "huckleberry-finn-76",
+      "middlemarch-145"
+    ],
+    "shuffle_capacity": 512,
+    "config_file_sha256": "1ec7f5b6e746577e1a7c09c473764e9b620ce1e2e8d1a8457bde66a86cd16c88"
+  },
+  "config_identity_sha256": "4cf51c7431b626d6569c6e3e10f5aae4d1ecfdda23c4d28767066b912fdeb6f6",
+  "checkpoint_metadata": {
+    "step": 2196,
+    "train_bytes": 8994816,
+    "parameters": 333312,
+    "seed": 0,
+    "condition": "natural",
+    "procedural_ratio": 0.0,
+    "metrics": {
+      "val_bits_per_byte": 2.103948705936433,
+      "val_loss_nats_per_byte": 1.458346113562584,
+      "val_next_byte_accuracy": 0.561614990234375,
+      "step": 2196,
+      "train_bytes": 8994816,
+      "train_loss": 1.316318392753601,
+      "best_val_bits_per_byte": 2.103948705936433,
+      "milestones": {
+        "999424": {
+          "step": 244,
+          "train_bytes": 999424,
+          "val_bits_per_byte": 3.127973201659439,
+          "val_loss_nats_per_byte": 2.1681458055973053,
+          "val_next_byte_accuracy": 0.441741943359375
+        },
+        "4997120": {
+          "step": 1220,
+          "train_bytes": 4997120,
+          "val_bits_per_byte": 2.7827285854875474,
+          "val_loss_nats_per_byte": 1.9288404732942581,
+          "val_next_byte_accuracy": 0.506744384765625
+        }
+      }
+    }
+  },
+  "n_items_per_split": 128,
+  "seed_floor": 9000000,
+  "validation_bpb": {
+    "bits_per_byte": 2.605948127355414,
+    "loss_nats_per_byte": 1.8063055971618744,
+    "next_byte_accuracy": 0.4925620206136146,
+    "n_target_bytes": 1869056,
+    "n_windows": 14602
+  },
+  "test_bpb": {
+    "bits_per_byte": 2.668566531892543,
+    "loss_nats_per_byte": 1.8497093677179475,
+    "next_byte_accuracy": 0.486971515142954,
+    "n_target_bytes": 3398016,
+    "n_windows": 26547
+  },
+  "context_sweep": {
+    "split": "validation",
+    "9": 2.88341446367038,
+    "16": 2.7424580945306856,
+    "32": 2.647143126255547,
+    "64": 2.597397914760081,
+    "128": 2.605948127355414
+  },
+  "language_samples": {
+    "samples": [
+      {
+        "prompt": "The old house at the end of the street ",
+        "generated": "of\r\nthe stares of the stares of the starts of the starts of the starts of the strange of\r\nthe strange of the strange of the stra",
+        "generated_repr": "b'of\\r\\nthe stares of the stares of the starts of the starts of the starts of the strange of\\r\\nthe strange of the strange of the stra'"
+      },
+      {
+        "prompt": "Water is made of two gases: hydrogen and ",
+        "generated": "a\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\u201cThe stared to the stared to the start of the starts of the startment of the\r\nstrange which was a strange o",
+        "generated_repr": "b'a\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n\\xe2\\x80\\x9cThe stared to the stared to the start of the starts of the startment of the\\r\\nstrange which was a strange o'"
+      },
+      {
+        "prompt": "Dear Mary, I am writing to tell you that ",
+        "generated": "the\r\n\r\n\r\n\u201cThe window, and the stared the stares of the starts of the starts of the standing\r\nthe strange of the strange of the",
+        "generated_repr": "b'the\\r\\n\\r\\n\\r\\n\\xe2\\x80\\x9cThe window, and the stared the stares of the starts of the starts of the standing\\r\\nthe strange of the strange of the'"
+      },
+      {
+        "prompt": "To make bread, first take the flour and ",
+        "generated": "the\r\n\r\n\r\n\u201cThe started to the start of the starts of the starts of the starts of the strange of\r\nthe strange of the strange of ",
+        "generated_repr": "b'the\\r\\n\\r\\n\\r\\n\\xe2\\x80\\x9cThe started to the start of the starts of the starts of the starts of the strange of\\r\\nthe strange of the strange of '"
+      }
+    ],
+    "mean_repetition_rate": 0.623015873015873,
+    "utf8_valid_fraction": 1.0,
+    "inference_seconds_512_bytes": 2.5143778000001475,
+    "inference_bytes_per_second": 203.6289057276794
+  },
+  "procedural": {
+    "in_distribution": {
+      "n": 128,
+      "seed": 9000001,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.0026258680555555558,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.0026258680555555558,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "unseen_values": {
+      "n": 128,
+      "seed": 9000002,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.00078125,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.00078125,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "unseen_keys": {
+      "n": 128,
+      "seed": 9000003,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.0011160714285714285,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.0011160714285714285,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "unseen_formatting": {
+      "n": 128,
+      "seed": 9000004,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.0077008928571428575,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.0077008928571428575,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "distance": {
+      "n": 128,
+      "seed": 9000005,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.0015625,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.0015625,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "longer_answers": {
+      "n": 128,
+      "seed": 9000006,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.0014204545454545455,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.0014204545454545455,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "competing": {
+      "n": 128,
+      "seed": 9000007,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.010726686507936508,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.010726686507936508,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "combinations": {
+      "n": 128,
+      "seed": 9000008,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.0016493055555555556,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.0016493055555555556,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "combined_ood": {
+      "n": 128,
+      "seed": 9000009,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.002960689484126984,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.002960689484126984,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "counterfactual": {
+      "n": 128,
+      "seed": 9000010,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.002734375,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.002734375,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0,
+      "both_answer_fixed_exact_rate": 0.0,
+      "both_answer_free_exact_rate": 0.0
+    }
+  }
+}

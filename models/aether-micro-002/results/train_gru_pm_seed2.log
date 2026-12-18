@@ -1,0 +1,40 @@
+﻿{
+  "out": "results\\runs\\gru_pm_seed2",
+  "arch": "gru_pm",
+  "seed": 2,
+  "parameters": 335156,
+  "steps": 2441,
+  "final": {
+    "val_bits_per_byte": 2.323759259051899,
+    "val_loss_nats_per_byte": 1.6107071787118912,
+    "val_next_byte_accuracy": 0.51898193359375,
+    "step": 2441,
+    "train_bytes": 9998336,
+    "train_loss": 1.5698243379592896,
+    "best_val_bits_per_byte": 2.3234867740394383,
+    "milestones": {
+      "999424": {
+        "step": 244,
+        "train_bytes": 999424,
+        "val_bits_per_byte": 3.1406539554598436,
+        "val_loss_nats_per_byte": 2.1769354343414307,
+        "val_next_byte_accuracy": 0.39093017578125
+      },
+      "4997120": {
+        "step": 1220,
+        "train_bytes": 4997120,
+        "val_bits_per_byte": 2.7658877433454223,
+        "val_loss_nats_per_byte": 1.917167291045189,
+        "val_next_byte_accuracy": 0.472900390625
+      },
+      "9998336": {
+        "step": 2441,
+        "train_bytes": 9998336,
+        "val_bits_per_byte": 2.323759259051899,
+        "val_loss_nats_per_byte": 1.6107071787118912,
+        "val_next_byte_accuracy": 0.51898193359375
+      }
+    }
+  },
+  "wall_time_s": 323.2054190635681
+}

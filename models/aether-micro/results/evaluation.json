@@ -1,0 +1,465 @@
+{
+  "experiment": "aether-micro-001",
+  "split_hashes": {
+    "train": {
+      "bytes": 2294644,
+      "sha256": "f8998c8bac82a0c9c8b8742e9a6e5a21ddb8d442bf42b27c3cbed94773a7cd95",
+      "documents": [
+        "alice-wonderland-11",
+        "picture-of-dorian-gray-174",
+        "pride-and-prejudice-1342",
+        "sherlock-holmes-1661",
+        "treasure-island-120"
+      ]
+    },
+    "validation": {
+      "bytes": 1908945,
+      "sha256": "a7a5865c8c81ae3737c6acc0e99f3b940f5dcb964b65af76c8f31aff8ec97867",
+      "documents": [
+        "dracula-345",
+        "great-expectations-1400"
+      ]
+    },
+    "test": {
+      "bytes": 421393,
+      "sha256": "cff56b5e85dc851be0cc09fe16b2aeebb3f67a226a0605c8c8582bca4613d920",
+      "documents": [
+        "frankenstein-84"
+      ]
+    }
+  },
+  "prompts": [
+    "Alice was beginning to get very tired",
+    "The man said to the woman,",
+    "Once upon a time there was a",
+    "It was a bright cold day in April, and the clocks were striking"
+  ],
+  "baselines": {
+    "validation": {
+      "unigram": {
+        "loss_nats_per_byte": 3.195300413212546,
+        "bits_per_byte": 4.609844060292196,
+        "next_byte_accuracy": 0.16854126232028685,
+        "n_bytes": 1908945
+      },
+      "bigram": {
+        "loss_nats_per_byte": 2.3990064644506908,
+        "bits_per_byte": 3.461034729323577,
+        "next_byte_accuracy": 0.295209812336035,
+        "n_bytes": 1908944
+      }
+    },
+    "test": {
+      "unigram": {
+        "loss_nats_per_byte": 3.0997003178590368,
+        "bits_per_byte": 4.4719222768171765,
+        "next_byte_accuracy": 0.1631161409895276,
+        "n_bytes": 421393
+      },
+      "bigram": {
+        "loss_nats_per_byte": 2.451079974834641,
+        "bits_per_byte": 3.536160924516182,
+        "next_byte_accuracy": 0.27529473744162203,
+        "n_bytes": 421392
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_dir": "results\\runs\\m0_seed0",
+      "arch": "gru",
+      "seed": 0,
+      "parameters": 263936,
+      "checkpoint_path": "results\\runs\\m0_seed0\\best.pt",
+      "checkpoint_bytes": 3189053,
+      "checkpoint_step": 244,
+      "checkpoint_train_bytes": 999424,
+      "training": {
+        "wall_time_s": 37.190144300460815,
+        "bytes_per_second": 26873.3563367114,
+        "train_bytes_processed": 999424,
+        "final_metrics": {
+          "val_bits_per_byte": 4.020686256219771,
+          "val_loss_nats_per_byte": 2.786927342414856,
+          "val_next_byte_accuracy": 0.2547607421875,
+          "step": 244,
+          "train_bytes": 999424,
+          "train_loss": 2.842717170715332
+        }
+      },
+      "peak_memory_note": "tracemalloc peak for one forward: 1643 bytes (Python allocations only)",
+      "splits": {
+        "validation": {
+          "loss_nats_per_byte": 2.80067178606987,
+          "bits_per_byte": 4.0405152969206375,
+          "next_byte_accuracy": 0.246337890625,
+          "n_bytes": 32768
+        },
+        "test": {
+          "loss_nats_per_byte": 2.746652513742447,
+          "bits_per_byte": 3.9625819606214336,
+          "next_byte_accuracy": 0.2449951171875,
+          "n_bytes": 32768
+        }
+      },
+      "inference": {
+        "generated_bytes": 512,
+        "wall_time_s_inference_bench": 5.949332999996841,
+        "bytes_per_second_inference": 86.06006757400735,
+        "note": "single-sequence greedy generation, CPU, this machine; wall-clock includes Python loop overhead"
+      },
+      "generations": [
+        {
+          "prompt": "Alice was beginning to get very tired",
+          "greedy_continuation": " te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te t",
+          "sampled_continuation_t0.8_seed0": " nse s GomehI whh Tet nhod  min nonr ls tisast\nwy cl, hles  wh vh ns aghnete\r thosd \ufffdere aneub wet\ufffdheaol an  inet hhenea cwhwa atr rooteyas nhe wugheeaag bhe.ot. dilon, toy\nolcae gn whisan t lireuy\ufffd m"
+        },
+        {
+          "prompt": "The man said to the woman,",
+          "greedy_continuation": " te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te t",
+          "sampled_continuation_t0.8_seed0": " nse s GomehI whh Tet nhod  min nonr ls tisast\nwy cl, hles  wh vh ns aghnete\r thosd \ufffdere aneub wet\ufffdheaol an  inet hhenea cwhwa atr rooteyas nhe wugheeaag bhe.ot. dilon, toy\nolcae gn whisan t lireuy\ufffd m"
+        },
+        {
+          "prompt": "Once upon a time there was a",
+          "greedy_continuation": "te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te",
+          "sampled_continuation_t0.8_seed0": "s sd s GomehI whh Tet nhod  min nonr ls tisast\nwy cl, hles  wh vh ns aghnete\r thosd \ufffdere aneub wet\ufffdheaol an  inet hhenea cwhwa atr rooteyas nhe wugheeaag bhe.ot. dilon, toy\nolcae gn whisan t lireuy\ufffd m"
+        },
+        {
+          "prompt": "It was a bright cold day in April, and the clocks were striking",
+          "greedy_continuation": " te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te t",
+          "sampled_continuation_t0.8_seed0": " nse s GomehI whh Tet nhod  min nonr ls tisast\nwy cl, hles  wh vh ns aghnete\r thosd \ufffdere aneub wet\ufffdheaol an  inet hhenea cwhwa atr rooteyas nhe wugheeaag bhe.ot. dilon, toy\nolcae gn whisan t lireuy\ufffd m"
+        }
+      ]
+    },
+    {
+      "run_dir": "results\\runs\\m0_seed1",
+      "arch": "gru",
+      "seed": 1,
+      "parameters": 263936,
+      "checkpoint_path": "results\\runs\\m0_seed1\\best.pt",
+      "checkpoint_bytes": 3189053,
+      "checkpoint_step": 244,
+      "checkpoint_train_bytes": 999424,
+      "training": {
+        "wall_time_s": 37.20684766769409,
+        "bytes_per_second": 26861.29201071174,
+        "train_bytes_processed": 999424,
+        "final_metrics": {
+          "val_bits_per_byte": 3.901556453706866,
+          "val_loss_nats_per_byte": 2.704352855682373,
+          "val_next_byte_accuracy": 0.266357421875,
+          "step": 244,
+          "train_bytes": 999424,
+          "train_loss": 2.736321210861206
+        }
+      },
+      "peak_memory_note": "tracemalloc peak for one forward: 1435 bytes (Python allocations only)",
+      "splits": {
+        "validation": {
+          "loss_nats_per_byte": 2.7206841111183167,
+          "bits_per_byte": 3.925117474935793,
+          "next_byte_accuracy": 0.265228271484375,
+          "n_bytes": 32768
+        },
+        "test": {
+          "loss_nats_per_byte": 2.68055260181427,
+          "bits_per_byte": 3.8672199454794556,
+          "next_byte_accuracy": 0.2703857421875,
+          "n_bytes": 32768
+        }
+      },
+      "inference": {
+        "generated_bytes": 512,
+        "wall_time_s_inference_bench": 5.674553699995158,
+        "bytes_per_second_inference": 90.22736008303822,
+        "note": "single-sequence greedy generation, CPU, this machine; wall-clock includes Python loop overhead"
+      },
+      "generations": [
+        {
+          "prompt": "Alice was beginning to get very tired",
+          "greedy_continuation": " te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te t",
+          "sampled_continuation_t0.8_seed0": " \ufffdpos GomesI whh Tet atod hate honr los sad tozyrel, he s\ufffdawd aur sey honge\rs hos a\ufffdd shaneub wet\ufffdhe\rf  an yine\nro\npne a whwa asr \ufffdootey a\nnhe wugh ecag bhe.ot thiln we dy ol at ghme, arne  pirtuv\ufffda "
+        },
+        {
+          "prompt": "The man said to the woman,",
+          "greedy_continuation": " te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te t",
+          "sampled_continuation_t0.8_seed0": " \ufffdpos GomesI whh Tet atod hate honr los sad tozyrel, he s\ufffdawd aur sey honge\rs hos a\ufffdd shaneub wet\ufffdhe\rf  an yine\nro\npne a whwa asr \ufffdootey a\nnhe wugh ecag bhe.ot thiln we dy ol at ghme, arne  pirtuv\ufffda "
+        },
+        {
+          "prompt": "Once upon a time there was a",
+          "greedy_continuation": "n te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te ",
+          "sampled_continuation_t0.8_seed0": "s se alG misI whh Tet atod hate honr los sad tozyrel, he s\ufffdawd aur sey honge\rs hos a\ufffdd shaneub wet\ufffdhe\rf  an yine\nro\npne a whwa asr \ufffdootey a\nnhe wugh ecag bhe.ot thiln we dy ol at ghme, arne  pirtuv\ufffda "
+        },
+        {
+          "prompt": "It was a bright cold day in April, and the clocks were striking",
+          "greedy_continuation": " te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te te t",
+          "sampled_continuation_t0.8_seed0": " \ufffdpos GomesI whh Tet atod hate honr los sad tozyrel, he s\ufffdawd aur sey honge\rs hos a\ufffdd shaneub wet\ufffdhe\rf  an yine\nro\npne a whwa asr \ufffdootey a\nnhe wugh ecag bhe.ot thiln we dy ol at ghme, arne  pirtuv\ufffda "
+        }
+      ]
+    },
+    {
+      "run_dir": "results\\runs\\m0_seed2",
+      "arch": "gru",
+      "seed": 2,
+      "parameters": 263936,
+      "checkpoint_path": "results\\runs\\m0_seed2\\best.pt",
+      "checkpoint_bytes": 3189053,
+      "checkpoint_step": 244,
+      "checkpoint_train_bytes": 999424,
+      "training": {
+        "wall_time_s": 44.68810319900513,
+        "bytes_per_second": 22364.430988475022,
+        "train_bytes_processed": 999424,
+        "final_metrics": {
+          "val_bits_per_byte": 4.147190846784324,
+          "val_loss_nats_per_byte": 2.874613642692566,
+          "val_next_byte_accuracy": 0.2274169921875,
+          "step": 244,
+          "train_bytes": 999424,
+          "train_loss": 2.8825583457946777
+        }
+      },
+      "peak_memory_note": "tracemalloc peak for one forward: 1435 bytes (Python allocations only)",
+      "splits": {
+        "validation": {
+          "loss_nats_per_byte": 2.8843063712120056,
+          "bits_per_byte": 4.161174498152002,
+          "next_byte_accuracy": 0.2200927734375,
+          "n_bytes": 32768
+        },
+        "test": {
+          "loss_nats_per_byte": 2.837080091238022,
+          "bits_per_byte": 4.093041378233902,
+          "next_byte_accuracy": 0.217437744140625,
+          "n_bytes": 32768
+        }
+      },
+      "inference": {
+        "generated_bytes": 512,
+        "wall_time_s_inference_bench": 5.6250648999994155,
+        "bytes_per_second_inference": 91.02117204017561,
+        "note": "single-sequence greedy generation, CPU, this machine; wall-clock includes Python loop overhead"
+      },
+      "generations": [
+        {
+          "prompt": "Alice was beginning to get very tired",
+          "greedy_continuation": " th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th t",
+          "sampled_continuation_t0.8_seed0": " nsd s GtefhI whh T t nhod  min nohr lsats ast\nwy cl, hles  wh v. ns aarnete\r th sd \ufffddes aneub wet\ufffd saol  n  heet had oa  wlw\niasr rooteyas nhe wsgiTeaag rhy ot. d lone tdy\nol aeagnme, sane  lireuyed "
+        },
+        {
+          "prompt": "The man said to the woman,",
+          "greedy_continuation": " th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th t",
+          "sampled_continuation_t0.8_seed0": " nsd s GtefhI whh T t nhod  min nohr lsats ast\nwy cl, hles  wh v. ns aarnete\r th sd \ufffddes aneub wet\ufffd saol  n  heet had oa  wlw\niasr rooteyas nhe wsgiTeaag rhy ot. d lone tdy\nol aeagnme, sane  lireuyed "
+        },
+        {
+          "prompt": "Once upon a time there was a",
+          "greedy_continuation": "t th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th ",
+          "sampled_continuation_t0.8_seed0": "sosd s GtefhI whh T t nhod  min nohr lsats ast\nwy cl, hles  wh v. ns aarnete\r th sd \ufffddes aneub wet\ufffd saol  n  heet had oa  wlw\niasr rooteyas nhe wsgiTeaag rhy ot. d lone tdy\nol aeagnme, sane  lireuyed "
+        },
+        {
+          "prompt": "It was a bright cold day in April, and the clocks were striking",
+          "greedy_continuation": " th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th t",
+          "sampled_continuation_t0.8_seed0": " nsd s GtefhI whh T t nhod  min nohr lsats ast\nwy cl, hleec wh v. ns aarnete\r th sd \ufffddes aneub wet\ufffd saol  n  heet had oa  wlw\niasr rooteyas nhe wsgiTeaag rhy ot. d lone tdy\nol aeagnme, sane  lireuyed "
+        }
+      ]
+    },
+    {
+      "run_dir": "results\\runs\\m1_seed0",
+      "arch": "micro",
+      "seed": 0,
+      "parameters": 150400,
+      "checkpoint_path": "results\\runs\\m1_seed0\\best.pt",
+      "checkpoint_bytes": 1838685,
+      "checkpoint_step": 244,
+      "checkpoint_train_bytes": 999424,
+      "training": {
+        "wall_time_s": 30.153183221817017,
+        "bytes_per_second": 33144.89195544958,
+        "train_bytes_processed": 999424,
+        "final_metrics": {
+          "val_bits_per_byte": 3.0742251406161314,
+          "val_loss_nats_per_byte": 2.1308904886245728,
+          "val_next_byte_accuracy": 0.3841552734375,
+          "step": 244,
+          "train_bytes": 999424,
+          "train_loss": 2.176415205001831
+        }
+      },
+      "peak_memory_note": "tracemalloc peak for one forward: 3885 bytes (Python allocations only)",
+      "splits": {
+        "validation": {
+          "loss_nats_per_byte": 2.143851727247238,
+          "bits_per_byte": 3.0929242553008294,
+          "next_byte_accuracy": 0.38543701171875,
+          "n_bytes": 32768
+        },
+        "test": {
+          "loss_nats_per_byte": 2.231251209974289,
+          "bits_per_byte": 3.219015055607406,
+          "next_byte_accuracy": 0.35614013671875,
+          "n_bytes": 32768
+        }
+      },
+      "inference": {
+        "generated_bytes": 512,
+        "wall_time_s_inference_bench": 0.6701600999949733,
+        "bytes_per_second_inference": 763.9965435182435,
+        "note": "single-sequence greedy generation, CPU, this machine; wall-clock includes Python loop overhead"
+      },
+      "generations": [
+        {
+          "prompt": "Alice was beginning to get very tired",
+          "greedy_continuation": " the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+          "sampled_continuation_t0.8_seed0": " sor anot ffrithe wat an hing.\u201d I alstes astextrel, he so whe hand agrnetry thes at te and beden\u2019\r\n\r\n\u201cI bet had of and aik brenotey at hicw aine ag bey. Dathilong to to cat ghew, ard therrebyon "
+        },
+        {
+          "prompt": "The man said to the woman,",
+          "greedy_continuation": " and the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+          "sampled_continuation_t0.8_seed0": " I douly tish which the of hat  how alstes astextrel, he so whe hand agrnetry thes at te and beden\u2019\r\n\r\n\u201cI bet had of and aik brenotey at hicw aine ag bey. Dathilong to to cat ghew, ard therrebyon "
+        },
+        {
+          "prompt": "Once upon a time there was a",
+          "greedy_continuation": "nd the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the t",
+          "sampled_continuation_t0.8_seed0": "s spouly tish which the of hat  how alstes astextrel, he so whe hand agrnetry thes at te and beden\u2019\r\n\r\n\u201cI bet had of and aik brenotey at hicw aine ag bey. Dathilong to to cat ghew, ard therrebyon "
+        },
+        {
+          "prompt": "It was a bright cold day in April, and the clocks were striking",
+          "greedy_continuation": " the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+          "sampled_continuation_t0.8_seed0": " sor ano ther which the of hat  how alstes astextrel, he so whe hand agrnetry thes at te and beden\u2019\r\n\r\n\u201cI bet had of and aik brenotey at hicw aine ag bey. Dathilong to to cat ghew, ard therrebyon "
+        }
+      ]
+    },
+    {
+      "run_dir": "results\\runs\\m1_seed1",
+      "arch": "micro",
+      "seed": 1,
+      "parameters": 150400,
+      "checkpoint_path": "results\\runs\\m1_seed1\\best.pt",
+      "checkpoint_bytes": 1838685,
+      "checkpoint_step": 244,
+      "checkpoint_train_bytes": 999424,
+      "training": {
+        "wall_time_s": 12.67738389968872,
+        "bytes_per_second": 78835.19248987481,
+        "train_bytes_processed": 999424,
+        "final_metrics": {
+          "val_bits_per_byte": 3.0486432372482413,
+          "val_loss_nats_per_byte": 2.1131584644317627,
+          "val_next_byte_accuracy": 0.3958740234375,
+          "step": 244,
+          "train_bytes": 999424,
+          "train_loss": 2.1553077697753906
+        }
+      },
+      "peak_memory_note": "tracemalloc peak for one forward: 3832 bytes (Python allocations only)",
+      "splits": {
+        "validation": {
+          "loss_nats_per_byte": 2.1241559088230133,
+          "bits_per_byte": 3.0645091957339505,
+          "next_byte_accuracy": 0.395538330078125,
+          "n_bytes": 32768
+        },
+        "test": {
+          "loss_nats_per_byte": 2.2127315402030945,
+          "bits_per_byte": 3.1922968198696027,
+          "next_byte_accuracy": 0.361572265625,
+          "n_bytes": 32768
+        }
+      },
+      "inference": {
+        "generated_bytes": 512,
+        "wall_time_s_inference_bench": 0.5392036999983247,
+        "bytes_per_second_inference": 949.5483803274917,
+        "note": "single-sequence greedy generation, CPU, this machine; wall-clock includes Python loop overhead"
+      },
+      "generations": [
+        {
+          "prompt": "Alice was beginning to get very tired",
+          "greedy_continuation": " and the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+          "sampled_continuation_t0.8_seed0": " of halGones awhich the of hat  hour lout\r\nastewy clant ave whever.\nEy\u201d the thes at te and beden\u2019s, and you the\nploun whe\r\nas aroonty ag hicw ainecag bey.\n\nSherlong to to cat ghew, ard he wath on "
+        },
+        {
+          "prompt": "The man said to the woman,",
+          "greedy_continuation": " and and the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+          "sampled_continuation_t0.8_seed0": " Is halGones awhich the of hat  hour lout\r\nastewy clant ave whever.\nEy\u201d the thes at te and beden\u2019s, and you the\nploun whe\r\nas aroonty ag hicw ainecag bey.\n\nSherlong to to cat ghew, ard he wath on "
+        },
+        {
+          "prompt": "Once upon a time there was a",
+          "greedy_continuation": "nd the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the t",
+          "sampled_continuation_t0.8_seed0": "sssers Gomest whe wat and that of has satist the selpitly;  whowh he warnetry thes atter and beden\u2019s, and you the\nploun whe\r\nas aroonty ag hicw ainecag bey.\n\nSherlong to to cat ghew, ard he wath on "
+        },
+        {
+          "prompt": "It was a bright cold day in April, and the clocks were striking",
+          "greedy_continuation": " the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+          "sampled_continuation_t0.8_seed0": " sor ano mish whe wat and that of has satist the selpitly;  whowh he warnetry thes atter and beden\u2019s, and you the\nploun whe\r\nas aroonty ag hicw ainecag bey.\n\nSherlong to to cat ghew, ard he wath on "
+        }
+      ]
+    },
+    {
+      "run_dir": "results\\runs\\m1_seed2",
+      "arch": "micro",
+      "seed": 2,
+      "parameters": 150400,
+      "checkpoint_path": "results\\runs\\m1_seed2\\best.pt",
+      "checkpoint_bytes": 1838685,
+      "checkpoint_step": 244,
+      "checkpoint_train_bytes": 999424,
+      "training": {
+        "wall_time_s": 11.379409074783325,
+        "bytes_per_second": 87827.40768276932,
+        "train_bytes_processed": 999424,
+        "final_metrics": {
+          "val_bits_per_byte": 3.059814370335035,
+          "val_loss_nats_per_byte": 2.1209017038345337,
+          "val_next_byte_accuracy": 0.3861083984375,
+          "step": 244,
+          "train_bytes": 999424,
+          "train_loss": 2.1112289428710938
+        }
+      },
+      "peak_memory_note": "tracemalloc peak for one forward: 3832 bytes (Python allocations only)",
+      "splits": {
+        "validation": {
+          "loss_nats_per_byte": 2.1390333771705627,
+          "bits_per_byte": 3.0859728455399424,
+          "next_byte_accuracy": 0.384307861328125,
+          "n_bytes": 32768
+        },
+        "test": {
+          "loss_nats_per_byte": 2.226536810398102,
+          "bits_per_byte": 3.2122136147180718,
+          "next_byte_accuracy": 0.353546142578125,
+          "n_bytes": 32768
+        }
+      },
+      "inference": {
+        "generated_bytes": 512,
+        "wall_time_s_inference_bench": 0.6548365999988164,
+        "bytes_per_second_inference": 781.8744401289199,
+        "note": "single-sequence greedy generation, CPU, this machine; wall-clock includes Python loop overhead"
+      },
+      "generations": [
+        {
+          "prompt": "Alice was beginning to get very tired",
+          "greedy_continuation": " and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and",
+          "sampled_continuation_t0.8_seed0": " of hilG tish whe wat and the hou has so sad they cland ave whe hand andnetry thes at te ane beden\u2019s, and youe\nshad of aw wa kir sooney at hicw aine ag bey. Dathilong to to cat ghew, ard therredyon "
+        },
+        {
+          "prompt": "The man said to the woman,",
+          "greedy_continuation": " and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and",
+          "sampled_continuation_t0.8_seed0": " Is halG tish whe wat and the hou has so sad they cland ave whe hand andnetry thes at te ane beden\u2019s, and youe\nshad of aw wa kir sooney at hicw aine ag bey. Dathilong to to cat ghew, ard therredyon "
+        },
+        {
+          "prompt": "Once upon a time there was a",
+          "greedy_continuation": "nd and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and a",
+          "sampled_continuation_t0.8_seed0": "sssers Gomest whe wat and the hou has so sad they cland ave whe hand andnetry thes at te ane beden\u2019s, and youe\nshad of aw wa kir sooney at hicw aine ag bey. Dathilong to to cat ghew, ard therredyon "
+        },
+        {
+          "prompt": "It was a bright cold day in April, and the clocks were striking",
+          "greedy_continuation": " the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+          "sampled_continuation_t0.8_seed0": " of hil the I whe wat and the hou has so sad they cland ave whe hand andnetry thes at te ane beden\u2019s, and youe\nshad of aw wa kir sooney at hicw aine ag bey. Dathilong to to cat ghew, ard therredyon "
+        }
+      ]
+    }
+  ]
+}

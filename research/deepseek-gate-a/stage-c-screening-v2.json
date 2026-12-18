@@ -1,0 +1,109 @@
+{
+ "architecture_notes": {
+  "fixed": "cyclic fixed routing",
+  "gru": "same-width recurrent baseline (NOT parameter-matched)",
+  "learned_hard_hard": "hard STE train / hard inference",
+  "learned_soft_hard": "soft train / hard inference (deliberate mismatch control)",
+  "learned_soft_soft": "soft train / soft inference",
+  "random": "random routing control",
+  "tied1": "shared-weight recurrence, 1 hop",
+  "tied2": "shared-weight recurrence, 2 hops"
+ },
+ "architectures": [
+  "gru",
+  "tied1",
+  "tied2",
+  "fixed",
+  "random",
+  "learned_soft_soft",
+  "learned_hard_hard",
+  "learned_soft_hard"
+ ],
+ "base_commit": "5953306120a180b45e4f49ca015eb87b4b52fa55",
+ "batch_size": 32,
+ "curriculum": {
+  "base": 4,
+  "cycle": 5,
+  "note": "length(step) = 4 + (step % 5), R1.E3 convention",
+  "type": "cyclic_length"
+ },
+ "data_seed": "seed + 10000 (training generator); seed + 90000 (evaluation generator, disjoint)",
+ "date": "2026-12-07",
+ "evaluation": {
+  "baselines_per_condition": "majority-class and order-independent shortcut baselines (bag_naive_bayes, first_token, last_token, length_only) recorded per (task, length) at n=2000, seed 91000 protocol plus eval-split majority at n=1024",
+  "examples_per_length": 1024,
+  "independent_eval_seeds": "one dedicated Generator per (seed, length); evaluation uses model.eval() with a private routing generator, restored afterwards; evaluation never draws from training generators",
+  "lengths": [
+   8,
+   16,
+   32,
+   64,
+   128
+  ],
+  "paired": "same evaluation examples across architectures within (task, seed): eval generator seed = seed + 90000 + length index offset per length; identical batches per length across architectures for a given seed",
+  "protocol": "r1e4-eval-v1"
+ },
+ "excluded_tasks": {
+  "carry_chain": "accepted by frozen rule but flagged (last-token shortcut 0.7545); excluded from primary screening",
+  "program": "held-out-pair structure suited to length-generalization follow-up, not first screening",
+  "remaining": "context, add_width, modarith, multistep_arith, graph_walk reserved for later stages"
+ },
+ "execution": {
+  "executed": true,
+  "note": "Executed under Stage C mission authorization after freezing v2. Materialized via train.make_config (screening config) and recorded through runner.ResultStore."
+ },
+ "frozen_by": "Stage C mission authorization (owner instruction 2026-12-07); amendments below frozen before any Stage C training",
+ "hops": 2,
+ "learning_rate": 0.003,
+ "modules": 4,
+ "optimizer": "adamw",
+ "protocol": "stage-c-screening-v2",
+ "reproducibility": {
+  "checkpoint_contents": [
+   "model state_dict",
+   "optimizer state_dict",
+   "global torch RNG",
+   "data_generator_state",
+   "routing_generator_state",
+   "python_rng_state"
+  ],
+  "evaluation_rng": "dedicated per-length generators; routing generator state saved before evaluation and restored after every evaluation block, so evaluation cannot perturb subsequent training",
+  "model_init": "torch.manual_seed(seed) under saved/restored global RNG (train._build_seeded)",
+  "python_rng": "random.Random(seed), persisted in checkpoints",
+  "resume_test": "bitwise resume equivalence extended to random routing (in addition to GRU)",
+  "routing_rng": "dedicated torch.Generator(seed + 20000) attached to PRRT via set_routing_generator; used for random routing draws in both train and inference modes; state persisted in checkpoints (routing_generator_state)",
+  "training_data_rng": "torch.Generator(seed + 10000)"
+ },
+ "resource_accounting": {
+  "gru_label": "width-16 GRU is a same-width baseline, not parameter-matched (1779 params vs 7492 for PRRT variants at width 16); parameter-matched and computation-matched comparisons deferred to later stages",
+  "invocations": "actual measured expert_evaluations summed over training steps (training mode) reported separately from summed inference-mode eval invocations; dense soft training is NOT estimated from sparse inference counts",
+  "macs": "analytical_accounting run separately for a training-mode forward and an inference-mode forward (r1e4-analytical-v1); training MACs carry the documented 3x forward+backward heuristic; both recorded per run",
+  "parameters": "total parameter count recorded per run"
+ },
+ "run_integrity": {
+  "nonfinite_loss": "any non-finite training loss aborts the run as failed (never completed)",
+  "partial_runs": "interrupted runs are never classified completed; ResultStore records only completed or failed; per-run checkpoints saved atomically every 50 steps and at bounded exit",
+  "persistence": "each run writes its result JSON atomically via runner.ResultStore (canonical config-hash identity) as soon as it finishes; screening driver is resumable: existing completed/failed records are skipped, missing ones executed"
+ },
+ "runs_formula": "8 architectures x 3 tasks x 3 seeds",
+ "runs_total": 72,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "status": "frozen_for_execution",
+ "steps": 400,
+ "supersedes": "stage-c-screening-v1.json (preserved unchanged)",
+ "task_notes": {
+  "perm_s3": "accepted per reconciliation in stage-b-audit-v1.json; noncommutative composition",
+  "registers2": "primary order-sensitive probe (shuffled agreement 0.1395)",
+  "routing": "operation-family routing probe; oracle_routes available"
+ },
+ "tasks": [
+  "registers2",
+  "routing",
+  "perm_s3"
+ ],
+ "width": 16
+}

@@ -4,3 +4,7 @@ runs/
 *.pt
 .ipynb_checkpoints/
 .pytest_cache/
+models/aether-micro-003/tests/_tmp/
+models/aether-micro-003/results/runs/**/*.log
+models/aether-micro-003/results/compute/matrix_*_driver.log
+models/aether-micro-003/results/compute/evaluate_*_driver.log

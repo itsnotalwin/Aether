@@ -1,0 +1,79 @@
+{
+  "status": "exploratory",
+  "row": {
+    "kind": "tied",
+    "task": "graph",
+    "seed": 2,
+    "config": {
+      "kind": "tied",
+      "task": "graph",
+      "seed": 2,
+      "steps": 800,
+      "batch": 32,
+      "width": 24,
+      "modules": 4,
+      "hops": 2,
+      "lr": 0.003,
+      "dropout": 0.0,
+      "overfit": 1,
+      "output": "C:\\Users\\Operations 3\\Music\\aether-clone\\experiments\\r1e3\\results\\run_tied_graph_2.json",
+      "smoke": false
+    },
+    "parameters": 3770,
+    "active_parameters": 3770,
+    "train_seconds": 2.9662100999994436,
+    "train_examples": 25600,
+    "last_loss": 6.548335659317672e-05,
+    "overfit_acc": 1.0,
+    "peak_rss_kb": 0,
+    "torch": "2.15.0+cpu",
+    "python": "3.12.10",
+    "tests": {
+      "L8": {
+        "accuracy": 1.0,
+        "majority": 0.97265625,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      },
+      "L16": {
+        "accuracy": 0.998046875,
+        "majority": 1.0,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      },
+      "L32": {
+        "accuracy": 1.0,
+        "majority": 1.0,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      },
+      "L64": {
+        "accuracy": 1.0,
+        "majority": 1.0,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      },
+      "L128": {
+        "accuracy": 1.0,
+        "majority": 1.0,
+        "n": 512,
+        "route_counts": [],
+        "route_entropy": 0.0,
+        "invocations": 0,
+        "steps": null
+      }
+    }
+  }
+}

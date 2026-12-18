@@ -1,0 +1,12 @@
+{
+  "source_checkpoint": "C:\\Users\\Operations 3\\Music\\aether\\aether-repo\\models\\aether-micro-003\\results\\runs\\main_hybrid_mixed_seed1\\best.weights.pt",
+  "selected_by": "results/model-selection.json (validation evidence only)",
+  "selection_rule": "Rank by selection in-distribution autoregressive exact-copy rate, then per-byte accuracy, then validation BPB. Selection seeds 6,000,001-3 are disjoint from final evaluation seeds 7,000,001-3 and from training seeds. Final test metrics are not used.",
+  "arch": "hybrid",
+  "seed": 1,
+  "condition": "mixed",
+  "procedural_ratio": 0.15,
+  "config_identity_sha256": "e11acba80b8ec856c404cbf36bd9cb42dcc8da84619ff02fd9d78cc51e9abbb5",
+  "inference_command": "py -3 src/infer.py --checkpoint model_package/aether_micro003.weights.pt --prompt \"Alice was beginning\" --max-new 200",
+  "interactive_command": "py -3 src/infer.py --checkpoint model_package/aether_micro003.weights.pt --interactive"
+}

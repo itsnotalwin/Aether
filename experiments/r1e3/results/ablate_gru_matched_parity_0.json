@@ -1,0 +1,17 @@
+{
+  "status": "exploratory",
+  "row": {
+    "kind": "gru_matched",
+    "task": "parity",
+    "seed": 0,
+    "parameters": 14898,
+    "active_parameters": 14898,
+    "cond": {
+      "clean": 0.505859375,
+      "per_example_d25": 0.505859375,
+      "per_example_d50": 0.505859375,
+      "per_example_d75": 0.505859375,
+      "complete_unavail": 0.505859375
+    }
+  }
+}

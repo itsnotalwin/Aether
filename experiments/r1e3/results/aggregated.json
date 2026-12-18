@@ -1,0 +1,6802 @@
+{
+  "fixed::compose": {
+    "kind": "fixed",
+    "task": "compose",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14914,
+    "active_parameters": 4114,
+    "train_seconds": 16.513703959999837,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.87109375,
+        "acc_std": 0.04103886990127089,
+        "acc_each": [
+          0.849609375,
+          0.80859375,
+          0.8984375,
+          0.896484375,
+          0.90234375
+        ],
+        "majority_mean": 0.38046875,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.63125,
+        "d25_acc_std": 0.03104793067216296
+      },
+      "L16": {
+        "acc_mean": 0.534375,
+        "acc_std": 0.028857380565220008,
+        "acc_each": [
+          0.49609375,
+          0.515625,
+          0.552734375,
+          0.5390625,
+          0.568359375
+        ],
+        "majority_mean": 0.273046875,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.380859375,
+        "d25_acc_std": 0.02962060720332637
+      },
+      "L32": {
+        "acc_mean": 0.30078125,
+        "acc_std": 0.15614620575999338,
+        "acc_each": [
+          0.41796875,
+          0.34375,
+          0.11328125,
+          0.162109375,
+          0.466796875
+        ],
+        "majority_mean": 0.21015625,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.227734375,
+        "d25_acc_std": 0.09488851329879021
+      },
+      "L64": {
+        "acc_mean": 0.306640625,
+        "acc_std": 0.14243759127149885,
+        "acc_each": [
+          0.44140625,
+          0.28125,
+          0.158203125,
+          0.185546875,
+          0.466796875
+        ],
+        "majority_mean": 0.19140625,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.236328125,
+        "d25_acc_std": 0.09226319389790377
+      },
+      "L128": {
+        "acc_mean": 0.28984375,
+        "acc_std": 0.16467519522343066,
+        "acc_each": [
+          0.447265625,
+          0.189453125,
+          0.173828125,
+          0.1484375,
+          0.490234375
+        ],
+        "majority_mean": 0.181640625,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.23203125,
+        "d25_acc_std": 0.08418172670093886
+      }
+    }
+  },
+  "fixed::graph": {
+    "kind": "fixed",
+    "task": "graph",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14766,
+    "active_parameters": 3966,
+    "train_seconds": 17.47307597999752,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.970703125,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.8171875,
+        "d25_acc_std": 0.041537784886079177
+      },
+      "L16": {
+        "acc_mean": 0.999609375,
+        "acc_std": 0.0008734640537108553,
+        "acc_each": [
+          1.0,
+          1.0,
+          0.998046875,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.81171875,
+        "d25_acc_std": 0.04959553202532462
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.830078125,
+        "d25_acc_std": 0.058070581044212914
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.81796875,
+        "d25_acc_std": 0.047146835489560564
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.824609375,
+        "d25_acc_std": 0.07018217087961158
+      }
+    }
+  },
+  "fixed::modadd": {
+    "kind": "fixed",
+    "task": "modadd",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15159,
+    "active_parameters": 4359,
+    "train_seconds": 16.58947759999719,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.095703125,
+        "acc_std": 0.021439939843847802,
+        "acc_each": [
+          0.10546875,
+          0.076171875,
+          0.09375,
+          0.076171875,
+          0.126953125
+        ],
+        "majority_mean": 0.110546875,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.094921875,
+        "d25_acc_std": 0.015903283582673657
+      },
+      "L16": {
+        "acc_mean": 0.09140625,
+        "acc_std": 0.010821793107183647,
+        "acc_each": [
+          0.095703125,
+          0.07421875,
+          0.103515625,
+          0.08984375,
+          0.09375
+        ],
+        "majority_mean": 0.112890625,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.09609375,
+        "d25_acc_std": 0.010186253758129139
+      },
+      "L32": {
+        "acc_mean": 0.088671875,
+        "acc_std": 0.009326044051807283,
+        "acc_each": [
+          0.08984375,
+          0.0859375,
+          0.103515625,
+          0.0859375,
+          0.078125
+        ],
+        "majority_mean": 0.116015625,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.0921875,
+        "d25_acc_std": 0.007981569039727559
+      },
+      "L64": {
+        "acc_mean": 0.090625,
+        "acc_std": 0.021643586214367294,
+        "acc_each": [
+          0.06640625,
+          0.091796875,
+          0.095703125,
+          0.076171875,
+          0.123046875
+        ],
+        "majority_mean": 0.108203125,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.09140625,
+        "d25_acc_std": 0.0141786651663137
+      },
+      "L128": {
+        "acc_mean": 0.091015625,
+        "acc_std": 0.018713343073442943,
+        "acc_each": [
+          0.095703125,
+          0.09375,
+          0.06640625,
+          0.08203125,
+          0.1171875
+        ],
+        "majority_mean": 0.114453125,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.0921875,
+        "d25_acc_std": 0.016993309948559535
+      }
+    }
+  },
+  "fixed::multop": {
+    "kind": "fixed",
+    "task": "multop",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14865,
+    "active_parameters": 4065,
+    "train_seconds": 16.483426679999685,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.19296875,
+        "acc_std": 0.02185406364171776,
+        "acc_each": [
+          0.1875,
+          0.1796875,
+          0.20703125,
+          0.16796875,
+          0.22265625
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.19375,
+        "d25_acc_std": 0.019648088031186395
+      },
+      "L16": {
+        "acc_mean": 0.190625,
+        "acc_std": 0.0222947315236344,
+        "acc_each": [
+          0.1796875,
+          0.193359375,
+          0.19140625,
+          0.224609375,
+          0.1640625
+        ],
+        "majority_mean": 0.22421875,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.198828125,
+        "d25_acc_std": 0.023936740156021142
+      },
+      "L32": {
+        "acc_mean": 0.19609375,
+        "acc_std": 0.010390184436148739,
+        "acc_each": [
+          0.19140625,
+          0.20703125,
+          0.181640625,
+          0.205078125,
+          0.1953125
+        ],
+        "majority_mean": 0.219140625,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.206640625,
+        "d25_acc_std": 0.017975117757568028
+      },
+      "L64": {
+        "acc_mean": 0.1859375,
+        "acc_std": 0.01073330598752663,
+        "acc_each": [
+          0.193359375,
+          0.189453125,
+          0.177734375,
+          0.171875,
+          0.197265625
+        ],
+        "majority_mean": 0.22578125,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.180859375,
+        "d25_acc_std": 0.01110021268623658
+      },
+      "L128": {
+        "acc_mean": 0.211328125,
+        "acc_std": 0.0241351252837216,
+        "acc_each": [
+          0.232421875,
+          0.234375,
+          0.216796875,
+          0.1796875,
+          0.193359375
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.211328125,
+        "d25_acc_std": 0.020456595269962755
+      }
+    }
+  },
+  "fixed::parity": {
+    "kind": "fixed",
+    "task": "parity",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14718,
+    "active_parameters": 3918,
+    "train_seconds": 16.0897284199993,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.511328125,
+        "acc_std": 0.01910671422093062,
+        "acc_each": [
+          0.50390625,
+          0.4921875,
+          0.537109375,
+          0.525390625,
+          0.498046875
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.51796875,
+        "d25_acc_std": 0.025815259291835275
+      },
+      "L16": {
+        "acc_mean": 0.508203125,
+        "acc_std": 0.014312555437938485,
+        "acc_each": [
+          0.498046875,
+          0.517578125,
+          0.4921875,
+          0.505859375,
+          0.52734375
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.495703125,
+        "d25_acc_std": 0.02790987605921289
+      },
+      "L32": {
+        "acc_mean": 0.5015625,
+        "acc_std": 0.01540370636963309,
+        "acc_each": [
+          0.478515625,
+          0.494140625,
+          0.515625,
+          0.505859375,
+          0.513671875
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.512109375,
+        "d25_acc_std": 0.014836038292838237
+      },
+      "L64": {
+        "acc_mean": 0.513671875,
+        "acc_std": 0.02080788647720949,
+        "acc_each": [
+          0.515625,
+          0.521484375,
+          0.541015625,
+          0.484375,
+          0.505859375
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.51875,
+        "d25_acc_std": 0.02832367975671483
+      },
+      "L128": {
+        "acc_mean": 0.50078125,
+        "acc_std": 0.02879120900240753,
+        "acc_each": [
+          0.541015625,
+          0.515625,
+          0.4921875,
+          0.46484375,
+          0.490234375
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.492578125,
+        "d25_acc_std": 0.012306237501580754
+      }
+    }
+  },
+  "fixed::recall": {
+    "kind": "fixed",
+    "task": "recall",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14718,
+    "active_parameters": 3918,
+    "train_seconds": 16.467862859999876,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51171875,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.9578125,
+        "d25_acc_std": 0.05058556044743648
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.516015625,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.971484375,
+        "d25_acc_std": 0.03907714569194745
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.520703125,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.968359375,
+        "d25_acc_std": 0.03168640592292695
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.526953125,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.97109375,
+        "d25_acc_std": 0.04121047467157167
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51484375,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.96484375,
+        "d25_acc_std": 0.04245520531110187
+      }
+    }
+  },
+  "fixed::resetfree": {
+    "kind": "fixed",
+    "task": "resetfree",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14718,
+    "active_parameters": 3918,
+    "train_seconds": 16.540969640000547,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.511328125,
+        "acc_std": 0.01910671422093062,
+        "acc_each": [
+          0.50390625,
+          0.4921875,
+          0.537109375,
+          0.525390625,
+          0.498046875
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.51796875,
+        "d25_acc_std": 0.025815259291835275
+      },
+      "L16": {
+        "acc_mean": 0.508203125,
+        "acc_std": 0.014312555437938485,
+        "acc_each": [
+          0.498046875,
+          0.517578125,
+          0.4921875,
+          0.505859375,
+          0.52734375
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.495703125,
+        "d25_acc_std": 0.02790987605921289
+      },
+      "L32": {
+        "acc_mean": 0.5015625,
+        "acc_std": 0.01540370636963309,
+        "acc_each": [
+          0.478515625,
+          0.494140625,
+          0.515625,
+          0.505859375,
+          0.513671875
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.512109375,
+        "d25_acc_std": 0.014836038292838237
+      },
+      "L64": {
+        "acc_mean": 0.513671875,
+        "acc_std": 0.02080788647720949,
+        "acc_each": [
+          0.515625,
+          0.521484375,
+          0.541015625,
+          0.484375,
+          0.505859375
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.51875,
+        "d25_acc_std": 0.02832367975671483
+      },
+      "L128": {
+        "acc_mean": 0.50078125,
+        "acc_std": 0.02879120900240753,
+        "acc_each": [
+          0.541015625,
+          0.515625,
+          0.4921875,
+          0.46484375,
+          0.490234375
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.492578125,
+        "d25_acc_std": 0.012306237501580754
+      }
+    }
+  },
+  "fixed::state": {
+    "kind": "fixed",
+    "task": "state",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14766,
+    "active_parameters": 3966,
+    "train_seconds": 16.71706644000078,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.509765625,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.88359375,
+        "d25_acc_std": 0.040184093277552776
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.513671875,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.882421875,
+        "d25_acc_std": 0.01860088820438926
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.88515625,
+        "d25_acc_std": 0.043856246548560504
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515625,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.8953125,
+        "d25_acc_std": 0.034598439299383506
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.50859375,
+        "route_entropy_mean": 0.5,
+        "d25_acc_mean": 0.88046875,
+        "d25_acc_std": 0.02725291833211973
+      }
+    }
+  },
+  "gru::compose": {
+    "kind": "gru",
+    "task": "compose",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3894,
+    "active_parameters": 3894,
+    "train_seconds": 2.249118999998609,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.794921875,
+        "acc_std": 0.11722004756346607,
+        "acc_each": [
+          0.6953125,
+          0.80859375,
+          0.66015625,
+          0.939453125,
+          0.87109375
+        ],
+        "majority_mean": 0.38046875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.197265625,
+        "acc_std": 0.08401843422749,
+        "acc_each": [
+          0.2578125,
+          0.130859375,
+          0.287109375,
+          0.220703125,
+          0.08984375
+        ],
+        "majority_mean": 0.273046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.1375,
+        "acc_std": 0.031329245226230915,
+        "acc_each": [
+          0.111328125,
+          0.17578125,
+          0.130859375,
+          0.10546875,
+          0.1640625
+        ],
+        "majority_mean": 0.21015625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.155078125,
+        "acc_std": 0.015291858696143268,
+        "acc_each": [
+          0.1484375,
+          0.134765625,
+          0.166015625,
+          0.173828125,
+          0.15234375
+        ],
+        "majority_mean": 0.19140625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.150390625,
+        "acc_std": 0.014615849167085708,
+        "acc_each": [
+          0.162109375,
+          0.130859375,
+          0.162109375,
+          0.158203125,
+          0.138671875
+        ],
+        "majority_mean": 0.181640625,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru::graph": {
+    "kind": "gru",
+    "task": "graph",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3746,
+    "active_parameters": 3746,
+    "train_seconds": 2.4474892999991424,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.970703125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru::modadd": {
+    "kind": "gru",
+    "task": "modadd",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 4139,
+    "active_parameters": 4139,
+    "train_seconds": 2.1032865400004086,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.083203125,
+        "acc_std": 0.007885402046166543,
+        "acc_each": [
+          0.072265625,
+          0.080078125,
+          0.08984375,
+          0.091796875,
+          0.08203125
+        ],
+        "majority_mean": 0.110546875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.101953125,
+        "acc_std": 0.014836038292838237,
+        "acc_each": [
+          0.087890625,
+          0.091796875,
+          0.09765625,
+          0.125,
+          0.107421875
+        ],
+        "majority_mean": 0.112890625,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.083203125,
+        "acc_std": 0.01733776642279074,
+        "acc_each": [
+          0.099609375,
+          0.0625,
+          0.1015625,
+          0.0703125,
+          0.08203125
+        ],
+        "majority_mean": 0.116015625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.095703125,
+        "acc_std": 0.01790068630842125,
+        "acc_each": [
+          0.083984375,
+          0.12109375,
+          0.1015625,
+          0.07421875,
+          0.09765625
+        ],
+        "majority_mean": 0.108203125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.092578125,
+        "acc_std": 0.012777677526403224,
+        "acc_each": [
+          0.087890625,
+          0.111328125,
+          0.083984375,
+          0.099609375,
+          0.080078125
+        ],
+        "majority_mean": 0.114453125,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru::multop": {
+    "kind": "gru",
+    "task": "multop",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3845,
+    "active_parameters": 3845,
+    "train_seconds": 2.2714566399998146,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.205078125,
+        "acc_std": 0.012881744099875898,
+        "acc_each": [
+          0.193359375,
+          0.197265625,
+          0.203125,
+          0.2265625,
+          0.205078125
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.190234375,
+        "acc_std": 0.02750371734463248,
+        "acc_each": [
+          0.189453125,
+          0.166015625,
+          0.220703125,
+          0.21484375,
+          0.16015625
+        ],
+        "majority_mean": 0.22421875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.19453125,
+        "acc_std": 0.029251266582486432,
+        "acc_each": [
+          0.1640625,
+          0.216796875,
+          0.1875,
+          0.232421875,
+          0.171875
+        ],
+        "majority_mean": 0.219140625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.188671875,
+        "acc_std": 0.01152178219043174,
+        "acc_each": [
+          0.203125,
+          0.1796875,
+          0.1796875,
+          0.181640625,
+          0.19921875
+        ],
+        "majority_mean": 0.22578125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.196875,
+        "acc_std": 0.023976548499099855,
+        "acc_each": [
+          0.21875,
+          0.171875,
+          0.208984375,
+          0.169921875,
+          0.21484375
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru::parity": {
+    "kind": "gru",
+    "task": "parity",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3698,
+    "active_parameters": 3698,
+    "train_seconds": 2.124512860002869,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.8046875,
+        "acc_std": 0.2674426550318194,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          0.51171875,
+          0.51171875
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.798046875,
+        "acc_std": 0.27564538305087866,
+        "acc_each": [
+          0.998046875,
+          1.0,
+          1.0,
+          0.49609375,
+          0.49609375
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.80703125,
+        "acc_std": 0.26436324289570956,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          0.505859375,
+          0.529296875
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.783203125,
+        "acc_std": 0.29608692171381185,
+        "acc_each": [
+          0.998046875,
+          1.0,
+          1.0,
+          0.447265625,
+          0.470703125
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.80625,
+        "acc_std": 0.26358288428812754,
+        "acc_each": [
+          0.99609375,
+          1.0,
+          1.0,
+          0.509765625,
+          0.525390625
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru::recall": {
+    "kind": "gru",
+    "task": "recall",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3698,
+    "active_parameters": 3698,
+    "train_seconds": 2.081199759998708,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51171875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.516015625,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.520703125,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.526953125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51484375,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru::resetfree": {
+    "kind": "gru",
+    "task": "resetfree",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3698,
+    "active_parameters": 3698,
+    "train_seconds": 2.223168280000391,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.8046875,
+        "acc_std": 0.2674426550318194,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          0.51171875,
+          0.51171875
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.798046875,
+        "acc_std": 0.27564538305087866,
+        "acc_each": [
+          0.998046875,
+          1.0,
+          1.0,
+          0.49609375,
+          0.49609375
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.80703125,
+        "acc_std": 0.26436324289570956,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          0.505859375,
+          0.529296875
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.783203125,
+        "acc_std": 0.29608692171381185,
+        "acc_each": [
+          0.998046875,
+          1.0,
+          1.0,
+          0.447265625,
+          0.470703125
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.80625,
+        "acc_std": 0.26358288428812754,
+        "acc_each": [
+          0.99609375,
+          1.0,
+          1.0,
+          0.509765625,
+          0.525390625
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru::state": {
+    "kind": "gru",
+    "task": "state",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3746,
+    "active_parameters": 3746,
+    "train_seconds": 2.3612006199982716,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.509765625,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.513671875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.50859375,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru_matched::compose": {
+    "kind": "gru_matched",
+    "task": "compose",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14694,
+    "active_parameters": 14694,
+    "train_seconds": 2.364100240000698,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.919921875,
+        "acc_std": 0.0241982650261013,
+        "acc_each": [
+          0.912109375,
+          0.931640625,
+          0.880859375,
+          0.9375,
+          0.9375
+        ],
+        "majority_mean": 0.38046875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.164453125,
+        "acc_std": 0.1409325521408368,
+        "acc_each": [
+          0.0390625,
+          0.388671875,
+          0.205078125,
+          0.126953125,
+          0.0625
+        ],
+        "majority_mean": 0.273046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.135546875,
+        "acc_std": 0.019166516289604835,
+        "acc_each": [
+          0.12109375,
+          0.142578125,
+          0.162109375,
+          0.11328125,
+          0.138671875
+        ],
+        "majority_mean": 0.21015625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.1609375,
+        "acc_std": 0.02254992562089313,
+        "acc_each": [
+          0.142578125,
+          0.19921875,
+          0.1484375,
+          0.162109375,
+          0.15234375
+        ],
+        "majority_mean": 0.19140625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.17890625,
+        "acc_std": 0.009427748739177476,
+        "acc_each": [
+          0.17578125,
+          0.1875,
+          0.1640625,
+          0.181640625,
+          0.185546875
+        ],
+        "majority_mean": 0.181640625,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru_matched::graph": {
+    "kind": "gru_matched",
+    "task": "graph",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14996,
+    "active_parameters": 14996,
+    "train_seconds": 2.689803260001645,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.970703125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru_matched::modadd": {
+    "kind": "gru_matched",
+    "task": "modadd",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15179,
+    "active_parameters": 15179,
+    "train_seconds": 2.242073780001374,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.092578125,
+        "acc_std": 0.01706052172025192,
+        "acc_each": [
+          0.091796875,
+          0.119140625,
+          0.09375,
+          0.0859375,
+          0.072265625
+        ],
+        "majority_mean": 0.110546875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.100390625,
+        "acc_std": 0.010839403848055944,
+        "acc_each": [
+          0.091796875,
+          0.08984375,
+          0.1015625,
+          0.1171875,
+          0.1015625
+        ],
+        "majority_mean": 0.112890625,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.090234375,
+        "acc_std": 0.0037569109495451847,
+        "acc_each": [
+          0.091796875,
+          0.08984375,
+          0.083984375,
+          0.09375,
+          0.091796875
+        ],
+        "majority_mean": 0.116015625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.09140625,
+        "acc_std": 0.005592898852842325,
+        "acc_each": [
+          0.08984375,
+          0.083984375,
+          0.091796875,
+          0.091796875,
+          0.099609375
+        ],
+        "majority_mean": 0.108203125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.086328125,
+        "acc_std": 0.01073330598752663,
+        "acc_each": [
+          0.09375,
+          0.078125,
+          0.09765625,
+          0.072265625,
+          0.08984375
+        ],
+        "majority_mean": 0.114453125,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru_matched::multop": {
+    "kind": "gru_matched",
+    "task": "multop",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14597,
+    "active_parameters": 14597,
+    "train_seconds": 2.3766768999994383,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.205078125,
+        "acc_std": 0.014285877771804486,
+        "acc_each": [
+          0.18359375,
+          0.19921875,
+          0.208984375,
+          0.212890625,
+          0.220703125
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.191796875,
+        "acc_std": 0.025962607858917745,
+        "acc_each": [
+          0.203125,
+          0.185546875,
+          0.201171875,
+          0.21875,
+          0.150390625
+        ],
+        "majority_mean": 0.22421875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.199609375,
+        "acc_std": 0.021678807696111888,
+        "acc_each": [
+          0.189453125,
+          0.220703125,
+          0.197265625,
+          0.220703125,
+          0.169921875
+        ],
+        "majority_mean": 0.219140625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.193359375,
+        "acc_std": 0.002392079826936697,
+        "acc_each": [
+          0.19140625,
+          0.19140625,
+          0.193359375,
+          0.197265625,
+          0.193359375
+        ],
+        "majority_mean": 0.22578125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.202734375,
+        "acc_std": 0.006388838763201612,
+        "acc_each": [
+          0.2109375,
+          0.205078125,
+          0.1953125,
+          0.197265625,
+          0.205078125
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru_matched::parity": {
+    "kind": "gru_matched",
+    "task": "parity",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14898,
+    "active_parameters": 14898,
+    "train_seconds": 2.399176460002491,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.9015625,
+        "acc_std": 0.22011294153513555,
+        "acc_each": [
+          0.5078125,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.905078125,
+        "acc_std": 0.21225176505173785,
+        "acc_each": [
+          0.525390625,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.893359375,
+        "acc_std": 0.23845568666306352,
+        "acc_each": [
+          0.466796875,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.89765625,
+        "acc_std": 0.2288475820722441,
+        "acc_each": [
+          0.48828125,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.903515625,
+        "acc_std": 0.21574562126658128,
+        "acc_each": [
+          0.517578125,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru_matched::recall": {
+    "kind": "gru_matched",
+    "task": "recall",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14898,
+    "active_parameters": 14898,
+    "train_seconds": 2.3494140799986782,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51171875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.516015625,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.520703125,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.526953125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51484375,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru_matched::resetfree": {
+    "kind": "gru_matched",
+    "task": "resetfree",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14898,
+    "active_parameters": 14898,
+    "train_seconds": 2.4332330200006256,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.9015625,
+        "acc_std": 0.22011294153513555,
+        "acc_each": [
+          0.5078125,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.905078125,
+        "acc_std": 0.21225176505173785,
+        "acc_each": [
+          0.525390625,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.893359375,
+        "acc_std": 0.23845568666306352,
+        "acc_each": [
+          0.466796875,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.89765625,
+        "acc_std": 0.2288475820722441,
+        "acc_each": [
+          0.48828125,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.903515625,
+        "acc_std": 0.21574562126658128,
+        "acc_each": [
+          0.517578125,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "gru_matched::state": {
+    "kind": "gru_matched",
+    "task": "state",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14996,
+    "active_parameters": 14996,
+    "train_seconds": 2.5722633799989127,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.509765625,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.513671875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.50859375,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "learned::compose": {
+    "kind": "learned",
+    "task": "compose",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14914,
+    "active_parameters": 4114,
+    "train_seconds": 19.98431891999935,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.8671875,
+        "acc_std": 0.039160034483912934,
+        "acc_each": [
+          0.87890625,
+          0.8046875,
+          0.8984375,
+          0.8984375,
+          0.85546875
+        ],
+        "majority_mean": 0.38046875,
+        "route_entropy_mean": 0.7797496557235718,
+        "d25_acc_mean": 0.58671875,
+        "d25_acc_std": 0.03838772660253453
+      },
+      "L16": {
+        "acc_mean": 0.537109375,
+        "acc_std": 0.036408890395131344,
+        "acc_each": [
+          0.48046875,
+          0.52734375,
+          0.572265625,
+          0.564453125,
+          0.541015625
+        ],
+        "majority_mean": 0.273046875,
+        "route_entropy_mean": 0.760764479637146,
+        "d25_acc_mean": 0.35390625,
+        "d25_acc_std": 0.028316944842874114
+      },
+      "L32": {
+        "acc_mean": 0.34375,
+        "acc_std": 0.11188355141462232,
+        "acc_each": [
+          0.3046875,
+          0.423828125,
+          0.40234375,
+          0.1640625,
+          0.423828125
+        ],
+        "majority_mean": 0.21015625,
+        "route_entropy_mean": 0.7340350091457367,
+        "d25_acc_mean": 0.246484375,
+        "d25_acc_std": 0.06516533584731801
+      },
+      "L64": {
+        "acc_mean": 0.358984375,
+        "acc_std": 0.12718878368132913,
+        "acc_each": [
+          0.31640625,
+          0.458984375,
+          0.470703125,
+          0.16015625,
+          0.388671875
+        ],
+        "majority_mean": 0.19140625,
+        "route_entropy_mean": 0.7132530212402344,
+        "d25_acc_mean": 0.238671875,
+        "d25_acc_std": 0.06980065434977133
+      },
+      "L128": {
+        "acc_mean": 0.344921875,
+        "acc_std": 0.16288172562620015,
+        "acc_each": [
+          0.23828125,
+          0.4765625,
+          0.51953125,
+          0.12890625,
+          0.361328125
+        ],
+        "majority_mean": 0.181640625,
+        "route_entropy_mean": 0.7045196533203125,
+        "d25_acc_mean": 0.2390625,
+        "d25_acc_std": 0.08192189511610472
+      }
+    }
+  },
+  "learned::graph": {
+    "kind": "learned",
+    "task": "graph",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14766,
+    "active_parameters": 3966,
+    "train_seconds": 20.99394837999862,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.970703125,
+        "route_entropy_mean": 0.6131809234619141,
+        "d25_acc_mean": 0.851953125,
+        "d25_acc_std": 0.03117055330844622
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.5140589118003845,
+        "d25_acc_mean": 0.8625,
+        "d25_acc_std": 0.023257774447819055
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.4417013913393021,
+        "d25_acc_mean": 0.8484375,
+        "d25_acc_std": 0.02190636702001555
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.3962361246347427,
+        "d25_acc_mean": 0.846484375,
+        "d25_acc_std": 0.021332917845176793
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.3716381132602692,
+        "d25_acc_mean": 0.842578125,
+        "d25_acc_std": 0.03139006695932549
+      }
+    }
+  },
+  "learned::modadd": {
+    "kind": "learned",
+    "task": "modadd",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15159,
+    "active_parameters": 4359,
+    "train_seconds": 16.224370380000618,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.108203125,
+        "acc_std": 0.012008145428858905,
+        "acc_each": [
+          0.12109375,
+          0.09765625,
+          0.103515625,
+          0.09765625,
+          0.12109375
+        ],
+        "majority_mean": 0.110546875,
+        "route_entropy_mean": 0.906806480884552,
+        "d25_acc_mean": 0.107421875,
+        "d25_acc_std": 0.008513474499102879
+      },
+      "L16": {
+        "acc_mean": 0.09453125,
+        "acc_std": 0.017932623329903172,
+        "acc_each": [
+          0.11328125,
+          0.072265625,
+          0.109375,
+          0.09765625,
+          0.080078125
+        ],
+        "majority_mean": 0.112890625,
+        "route_entropy_mean": 0.9084363460540772,
+        "d25_acc_mean": 0.098828125,
+        "d25_acc_std": 0.015166616139310295
+      },
+      "L32": {
+        "acc_mean": 0.088671875,
+        "acc_std": 0.012999657259604482,
+        "acc_each": [
+          0.091796875,
+          0.076171875,
+          0.109375,
+          0.080078125,
+          0.0859375
+        ],
+        "majority_mean": 0.116015625,
+        "route_entropy_mean": 0.9100727081298828,
+        "d25_acc_mean": 0.08515625,
+        "d25_acc_std": 0.018353140563802356
+      },
+      "L64": {
+        "acc_mean": 0.087890625,
+        "acc_std": 0.025390625,
+        "acc_each": [
+          0.05078125,
+          0.1015625,
+          0.0859375,
+          0.08203125,
+          0.119140625
+        ],
+        "majority_mean": 0.108203125,
+        "route_entropy_mean": 0.9116047859191895,
+        "d25_acc_mean": 0.087890625,
+        "d25_acc_std": 0.02568934851165216
+      },
+      "L128": {
+        "acc_mean": 0.084765625,
+        "acc_std": 0.01118579770568465,
+        "acc_each": [
+          0.078125,
+          0.083984375,
+          0.0703125,
+          0.09765625,
+          0.09375
+        ],
+        "majority_mean": 0.114453125,
+        "route_entropy_mean": 0.91281818151474,
+        "d25_acc_mean": 0.08515625,
+        "d25_acc_std": 0.013432616300038593
+      }
+    }
+  },
+  "learned::multop": {
+    "kind": "learned",
+    "task": "multop",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14865,
+    "active_parameters": 4065,
+    "train_seconds": 20.169782699999633,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.19453125,
+        "acc_std": 0.01118579770568465,
+        "acc_each": [
+          0.181640625,
+          0.203125,
+          0.189453125,
+          0.189453125,
+          0.208984375
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": 0.8459360241889954,
+        "d25_acc_mean": 0.1921875,
+        "d25_acc_std": 0.010297989317550053
+      },
+      "L16": {
+        "acc_mean": 0.21484375,
+        "acc_std": 0.00647778279366289,
+        "acc_each": [
+          0.208984375,
+          0.20703125,
+          0.216796875,
+          0.220703125,
+          0.220703125
+        ],
+        "majority_mean": 0.22421875,
+        "route_entropy_mean": 0.8421300292015076,
+        "d25_acc_mean": 0.202734375,
+        "d25_acc_std": 0.013275504271848771
+      },
+      "L32": {
+        "acc_mean": 0.2078125,
+        "acc_std": 0.020042146144320785,
+        "acc_each": [
+          0.1953125,
+          0.185546875,
+          0.203125,
+          0.21875,
+          0.236328125
+        ],
+        "majority_mean": 0.219140625,
+        "route_entropy_mean": 0.8392296552658081,
+        "d25_acc_mean": 0.20234375,
+        "d25_acc_std": 0.01750200532595301
+      },
+      "L64": {
+        "acc_mean": 0.196875,
+        "acc_std": 0.013907018061654609,
+        "acc_each": [
+          0.197265625,
+          0.1875,
+          0.19140625,
+          0.1875,
+          0.220703125
+        ],
+        "majority_mean": 0.22578125,
+        "route_entropy_mean": 0.8387607336044312,
+        "d25_acc_mean": 0.198828125,
+        "d25_acc_std": 0.006388838763201612
+      },
+      "L128": {
+        "acc_mean": 0.208984375,
+        "acc_std": 0.026421385270446646,
+        "acc_each": [
+          0.21484375,
+          0.21484375,
+          0.234375,
+          0.1640625,
+          0.216796875
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": 0.8380908250808716,
+        "d25_acc_mean": 0.20234375,
+        "d25_acc_std": 0.029446233858960003
+      }
+    }
+  },
+  "learned::parity": {
+    "kind": "learned",
+    "task": "parity",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14718,
+    "active_parameters": 3918,
+    "train_seconds": 16.24196124000009,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.712890625,
+        "acc_std": 0.26230112444061787,
+        "acc_each": [
+          1.0,
+          0.5078125,
+          0.51953125,
+          1.0,
+          0.537109375
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": 0.6957919538021088,
+        "d25_acc_mean": 0.621484375,
+        "d25_acc_std": 0.14896595897584705
+      },
+      "L16": {
+        "acc_mean": 0.703515625,
+        "acc_std": 0.2721944401203336,
+        "acc_each": [
+          1.0,
+          0.49609375,
+          0.470703125,
+          1.0,
+          0.55078125
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": 0.697721391916275,
+        "d25_acc_mean": 0.60625,
+        "d25_acc_std": 0.1531342172767947
+      },
+      "L32": {
+        "acc_mean": 0.70234375,
+        "acc_std": 0.2717884145079444,
+        "acc_each": [
+          1.0,
+          0.509765625,
+          0.5078125,
+          1.0,
+          0.494140625
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": 0.6997558832168579,
+        "d25_acc_mean": 0.608203125,
+        "d25_acc_std": 0.14958693532759845
+      },
+      "L64": {
+        "acc_mean": 0.71015625,
+        "acc_std": 0.26459113482490243,
+        "acc_each": [
+          1.0,
+          0.517578125,
+          0.515625,
+          1.0,
+          0.517578125
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": 0.6991707980632782,
+        "d25_acc_mean": 0.618359375,
+        "d25_acc_std": 0.13908115219011974
+      },
+      "L128": {
+        "acc_mean": 0.7125,
+        "acc_std": 0.2630178520612806,
+        "acc_each": [
+          1.0,
+          0.544921875,
+          0.49609375,
+          1.0,
+          0.521484375
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": 0.6994697511196136,
+        "d25_acc_mean": 0.61171875,
+        "d25_acc_std": 0.13434320117938608
+      }
+    }
+  },
+  "learned::recall": {
+    "kind": "learned",
+    "task": "recall",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14718,
+    "active_parameters": 3918,
+    "train_seconds": 18.14609758000006,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51171875,
+        "route_entropy_mean": 0.4999135285615921,
+        "d25_acc_mean": 0.958984375,
+        "d25_acc_std": 0.06361913076133723
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.516015625,
+        "route_entropy_mean": 0.4999360963702202,
+        "d25_acc_mean": 0.95859375,
+        "d25_acc_std": 0.06215419471683659
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.520703125,
+        "route_entropy_mean": 0.49998459219932556,
+        "d25_acc_mean": 0.9609375,
+        "d25_acc_std": 0.05433760837204514
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.526953125,
+        "route_entropy_mean": 0.4999947100877762,
+        "d25_acc_mean": 0.955078125,
+        "d25_acc_std": 0.06796762750509888
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51484375,
+        "route_entropy_mean": 0.4999963939189911,
+        "d25_acc_mean": 0.95859375,
+        "d25_acc_std": 0.05952066322367332
+      }
+    }
+  },
+  "learned::resetfree": {
+    "kind": "learned",
+    "task": "resetfree",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14718,
+    "active_parameters": 3918,
+    "train_seconds": 18.08995160000195,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.712890625,
+        "acc_std": 0.26230112444061787,
+        "acc_each": [
+          1.0,
+          0.5078125,
+          0.51953125,
+          1.0,
+          0.537109375
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": 0.6957919538021088,
+        "d25_acc_mean": 0.621484375,
+        "d25_acc_std": 0.14896595897584705
+      },
+      "L16": {
+        "acc_mean": 0.703515625,
+        "acc_std": 0.2721944401203336,
+        "acc_each": [
+          1.0,
+          0.49609375,
+          0.470703125,
+          1.0,
+          0.55078125
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": 0.697721391916275,
+        "d25_acc_mean": 0.60625,
+        "d25_acc_std": 0.1531342172767947
+      },
+      "L32": {
+        "acc_mean": 0.70234375,
+        "acc_std": 0.2717884145079444,
+        "acc_each": [
+          1.0,
+          0.509765625,
+          0.5078125,
+          1.0,
+          0.494140625
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": 0.6997558832168579,
+        "d25_acc_mean": 0.608203125,
+        "d25_acc_std": 0.14958693532759845
+      },
+      "L64": {
+        "acc_mean": 0.71015625,
+        "acc_std": 0.26459113482490243,
+        "acc_each": [
+          1.0,
+          0.517578125,
+          0.515625,
+          1.0,
+          0.517578125
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": 0.6991707980632782,
+        "d25_acc_mean": 0.618359375,
+        "d25_acc_std": 0.13908115219011974
+      },
+      "L128": {
+        "acc_mean": 0.7125,
+        "acc_std": 0.2630178520612806,
+        "acc_each": [
+          1.0,
+          0.544921875,
+          0.49609375,
+          1.0,
+          0.521484375
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": 0.6994697511196136,
+        "d25_acc_mean": 0.61171875,
+        "d25_acc_std": 0.13434320117938608
+      }
+    }
+  },
+  "learned::state": {
+    "kind": "learned",
+    "task": "state",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14766,
+    "active_parameters": 3966,
+    "train_seconds": 16.653501019999386,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.509765625,
+        "route_entropy_mean": 0.6947052121162415,
+        "d25_acc_mean": 0.87265625,
+        "d25_acc_std": 0.06169216694130676
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.513671875,
+        "route_entropy_mean": 0.6929754734039306,
+        "d25_acc_mean": 0.871484375,
+        "d25_acc_std": 0.04400820152832666
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": 0.692980295419693,
+        "d25_acc_mean": 0.8765625,
+        "d25_acc_std": 0.04053381443072793
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515625,
+        "route_entropy_mean": 0.692812579870224,
+        "d25_acc_mean": 0.88984375,
+        "d25_acc_std": 0.029959944369133306
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.50859375,
+        "route_entropy_mean": 0.6931245863437653,
+        "d25_acc_mean": 0.868359375,
+        "d25_acc_std": 0.028053022045733993
+      }
+    }
+  },
+  "learned_soft::compose": {
+    "kind": "learned_soft",
+    "task": "compose",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14914,
+    "active_parameters": 4114,
+    "train_seconds": 17.497078940001664,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.86015625,
+        "acc_std": 0.040843201567186335,
+        "acc_each": [
+          0.87890625,
+          0.8046875,
+          0.9140625,
+          0.861328125,
+          0.841796875
+        ],
+        "majority_mean": 0.38046875,
+        "route_entropy_mean": 0.7045658349990844
+      },
+      "L16": {
+        "acc_mean": 0.53046875,
+        "acc_std": 0.03378962698227908,
+        "acc_each": [
+          0.533203125,
+          0.52734375,
+          0.583984375,
+          0.515625,
+          0.4921875
+        ],
+        "majority_mean": 0.273046875,
+        "route_entropy_mean": 0.765173363685608
+      },
+      "L32": {
+        "acc_mean": 0.26484375,
+        "acc_std": 0.14535764587679503,
+        "acc_each": [
+          0.423828125,
+          0.423828125,
+          0.150390625,
+          0.171875,
+          0.154296875
+        ],
+        "majority_mean": 0.21015625,
+        "route_entropy_mean": 0.7296302199363709
+      },
+      "L64": {
+        "acc_mean": 0.27265625,
+        "acc_std": 0.1648372703110366,
+        "acc_each": [
+          0.447265625,
+          0.458984375,
+          0.154296875,
+          0.146484375,
+          0.15625
+        ],
+        "majority_mean": 0.19140625,
+        "route_entropy_mean": 0.6790992200374604
+      },
+      "L128": {
+        "acc_mean": 0.2875,
+        "acc_std": 0.1706018632006669,
+        "acc_each": [
+          0.470703125,
+          0.4765625,
+          0.1875,
+          0.15625,
+          0.146484375
+        ],
+        "majority_mean": 0.181640625,
+        "route_entropy_mean": 0.6399474292993546
+      }
+    }
+  },
+  "learned_soft::graph": {
+    "kind": "learned_soft",
+    "task": "graph",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14766,
+    "active_parameters": 3966,
+    "train_seconds": 17.55382196000137,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.9875,
+        "acc_std": 0.013713663813704655,
+        "acc_each": [
+          1.0,
+          0.984375,
+          1.0,
+          0.966796875,
+          0.986328125
+        ],
+        "majority_mean": 0.970703125,
+        "route_entropy_mean": 0.7538007020950317
+      },
+      "L16": {
+        "acc_mean": 0.9984375,
+        "acc_std": 0.002139541240254555,
+        "acc_each": [
+          1.0,
+          0.99609375,
+          1.0,
+          0.99609375,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.608259630203247
+      },
+      "L32": {
+        "acc_mean": 0.999609375,
+        "acc_std": 0.0008734640537108553,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.998046875
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.48851829767227173
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.4114048987627029
+      },
+      "L128": {
+        "acc_mean": 0.999609375,
+        "acc_std": 0.0008734640537108553,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.998046875
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.36446602642536163
+      }
+    }
+  },
+  "learned_soft::modadd": {
+    "kind": "learned_soft",
+    "task": "modadd",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15159,
+    "active_parameters": 4359,
+    "train_seconds": 17.23915794000204,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.091015625,
+        "acc_std": 0.014654946470550054,
+        "acc_each": [
+          0.103515625,
+          0.078125,
+          0.1015625,
+          0.072265625,
+          0.099609375
+        ],
+        "majority_mean": 0.110546875,
+        "route_entropy_mean": 0.8517736673355103
+      },
+      "L16": {
+        "acc_mean": 0.09609375,
+        "acc_std": 0.00810017240364364,
+        "acc_each": [
+          0.095703125,
+          0.091796875,
+          0.099609375,
+          0.107421875,
+          0.0859375
+        ],
+        "majority_mean": 0.112890625,
+        "route_entropy_mean": 0.8547457575798034
+      },
+      "L32": {
+        "acc_mean": 0.0890625,
+        "acc_std": 0.007513821899090369,
+        "acc_each": [
+          0.083984375,
+          0.08984375,
+          0.099609375,
+          0.080078125,
+          0.091796875
+        ],
+        "majority_mean": 0.116015625,
+        "route_entropy_mean": 0.8592832565307618
+      },
+      "L64": {
+        "acc_mean": 0.093359375,
+        "acc_std": 0.025667064845311734,
+        "acc_each": [
+          0.05859375,
+          0.087890625,
+          0.103515625,
+          0.087890625,
+          0.12890625
+        ],
+        "majority_mean": 0.108203125,
+        "route_entropy_mean": 0.8563633918762207
+      },
+      "L128": {
+        "acc_mean": 0.089453125,
+        "acc_std": 0.014111243647022221,
+        "acc_each": [
+          0.080078125,
+          0.09375,
+          0.0703125,
+          0.09765625,
+          0.10546875
+        ],
+        "majority_mean": 0.114453125,
+        "route_entropy_mean": 0.858359956741333
+      }
+    }
+  },
+  "learned_soft::multop": {
+    "kind": "learned_soft",
+    "task": "multop",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14865,
+    "active_parameters": 4065,
+    "train_seconds": 17.7274523199987,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.195703125,
+        "acc_std": 0.0157102168376486,
+        "acc_each": [
+          0.193359375,
+          0.19921875,
+          0.20703125,
+          0.169921875,
+          0.208984375
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": 0.7341867089271545
+      },
+      "L16": {
+        "acc_mean": 0.20078125,
+        "acc_std": 0.0072292013762975576,
+        "acc_each": [
+          0.205078125,
+          0.1953125,
+          0.203125,
+          0.19140625,
+          0.208984375
+        ],
+        "majority_mean": 0.22421875,
+        "route_entropy_mean": 0.7365867257118225
+      },
+      "L32": {
+        "acc_mean": 0.1953125,
+        "acc_std": 0.022226184915509848,
+        "acc_each": [
+          0.166015625,
+          0.19140625,
+          0.1953125,
+          0.228515625,
+          0.1953125
+        ],
+        "majority_mean": 0.219140625,
+        "route_entropy_mean": 0.7349549651145935
+      },
+      "L64": {
+        "acc_mean": 0.20234375,
+        "acc_std": 0.0038073415409410017,
+        "acc_each": [
+          0.201171875,
+          0.201171875,
+          0.205078125,
+          0.197265625,
+          0.20703125
+        ],
+        "majority_mean": 0.22578125,
+        "route_entropy_mean": 0.7349030137062073
+      },
+      "L128": {
+        "acc_mean": 0.200390625,
+        "acc_std": 0.023380464455695967,
+        "acc_each": [
+          0.208984375,
+          0.203125,
+          0.208984375,
+          0.16015625,
+          0.220703125
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": 0.7342339634895325
+      }
+    }
+  },
+  "learned_soft::parity": {
+    "kind": "learned_soft",
+    "task": "parity",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14718,
+    "active_parameters": 3918,
+    "train_seconds": 19.056507779999812,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.501953125,
+        "acc_std": 0.016457323775735076,
+        "acc_each": [
+          0.509765625,
+          0.4921875,
+          0.4921875,
+          0.48828125,
+          0.52734375
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": 0.4488980770111084
+      },
+      "L16": {
+        "acc_mean": 0.503515625,
+        "acc_std": 0.014771617500928935,
+        "acc_each": [
+          0.505859375,
+          0.517578125,
+          0.486328125,
+          0.490234375,
+          0.517578125
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": 0.4460224285721779
+      },
+      "L32": {
+        "acc_mean": 0.48359375,
+        "acc_std": 0.01110021268623658,
+        "acc_each": [
+          0.47265625,
+          0.494140625,
+          0.4921875,
+          0.48828125,
+          0.470703125
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": 0.4421284347772598
+      },
+      "L64": {
+        "acc_mean": 0.51328125,
+        "acc_std": 0.029504472813721396,
+        "acc_each": [
+          0.53515625,
+          0.521484375,
+          0.513671875,
+          0.462890625,
+          0.533203125
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": 0.4410706162452698
+      },
+      "L128": {
+        "acc_mean": 0.5078125,
+        "acc_std": 0.03458189689380034,
+        "acc_each": [
+          0.548828125,
+          0.515625,
+          0.52734375,
+          0.4609375,
+          0.486328125
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": 0.4391948878765106
+      }
+    }
+  },
+  "learned_soft::recall": {
+    "kind": "learned_soft",
+    "task": "recall",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14718,
+    "active_parameters": 3918,
+    "train_seconds": 18.375038299997687,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51171875,
+        "route_entropy_mean": 0.5760556519031524
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.516015625,
+        "route_entropy_mean": 0.5783743441104889
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.520703125,
+        "route_entropy_mean": 0.5798147916793823
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.526953125,
+        "route_entropy_mean": 0.5805807948112488
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51484375,
+        "route_entropy_mean": 0.5808794677257538
+      }
+    }
+  },
+  "learned_soft::resetfree": {
+    "kind": "learned_soft",
+    "task": "resetfree",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14718,
+    "active_parameters": 3918,
+    "train_seconds": 18.354577599999903,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.501953125,
+        "acc_std": 0.016457323775735076,
+        "acc_each": [
+          0.509765625,
+          0.4921875,
+          0.4921875,
+          0.48828125,
+          0.52734375
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": 0.4488980770111084
+      },
+      "L16": {
+        "acc_mean": 0.503515625,
+        "acc_std": 0.014771617500928935,
+        "acc_each": [
+          0.505859375,
+          0.517578125,
+          0.486328125,
+          0.490234375,
+          0.517578125
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": 0.4460224285721779
+      },
+      "L32": {
+        "acc_mean": 0.48359375,
+        "acc_std": 0.01110021268623658,
+        "acc_each": [
+          0.47265625,
+          0.494140625,
+          0.4921875,
+          0.48828125,
+          0.470703125
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": 0.4421284347772598
+      },
+      "L64": {
+        "acc_mean": 0.51328125,
+        "acc_std": 0.029504472813721396,
+        "acc_each": [
+          0.53515625,
+          0.521484375,
+          0.513671875,
+          0.462890625,
+          0.533203125
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": 0.4410706162452698
+      },
+      "L128": {
+        "acc_mean": 0.5078125,
+        "acc_std": 0.03458189689380034,
+        "acc_each": [
+          0.548828125,
+          0.515625,
+          0.52734375,
+          0.4609375,
+          0.486328125
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": 0.4391948878765106
+      }
+    }
+  },
+  "learned_soft::state": {
+    "kind": "learned_soft",
+    "task": "state",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14766,
+    "active_parameters": 3966,
+    "train_seconds": 17.637335639999947,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.509765625,
+        "route_entropy_mean": 0.8892202377319336
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.513671875,
+        "route_entropy_mean": 0.8905789375305175
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": 0.8921260833740234
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515625,
+        "route_entropy_mean": 0.8916678428649902
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.50859375,
+        "route_entropy_mean": 0.8922506690025329
+      }
+    }
+  },
+  "random::compose": {
+    "kind": "random",
+    "task": "compose",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14914,
+    "active_parameters": 4114,
+    "train_seconds": 16.464334860001692,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.608203125,
+        "acc_std": 0.01896644279110971,
+        "acc_each": [
+          0.630859375,
+          0.611328125,
+          0.619140625,
+          0.58203125,
+          0.59765625
+        ],
+        "majority_mean": 0.38046875,
+        "route_entropy_mean": 0.9999263525009155,
+        "d25_acc_mean": 0.61171875,
+        "d25_acc_std": 0.019550771494128434
+      },
+      "L16": {
+        "acc_mean": 0.2921875,
+        "acc_std": 0.021862789560868314,
+        "acc_each": [
+          0.263671875,
+          0.30078125,
+          0.3046875,
+          0.275390625,
+          0.31640625
+        ],
+        "majority_mean": 0.273046875,
+        "route_entropy_mean": 0.9998866200447083,
+        "d25_acc_mean": 0.29609375,
+        "d25_acc_std": 0.022166032748611106
+      },
+      "L32": {
+        "acc_mean": 0.1390625,
+        "acc_std": 0.017653916466369792,
+        "acc_each": [
+          0.12890625,
+          0.1328125,
+          0.123046875,
+          0.16796875,
+          0.142578125
+        ],
+        "majority_mean": 0.21015625,
+        "route_entropy_mean": 0.9999553561210632,
+        "d25_acc_mean": 0.14296875,
+        "d25_acc_std": 0.02105392652845604
+      },
+      "L64": {
+        "acc_mean": 0.162890625,
+        "acc_std": 0.012165946486247997,
+        "acc_each": [
+          0.150390625,
+          0.154296875,
+          0.166015625,
+          0.162109375,
+          0.181640625
+        ],
+        "majority_mean": 0.19140625,
+        "route_entropy_mean": 0.9999789476394654,
+        "d25_acc_mean": 0.170703125,
+        "d25_acc_std": 0.013289863934534374
+      },
+      "L128": {
+        "acc_mean": 0.1609375,
+        "acc_std": 0.011767476821400053,
+        "acc_each": [
+          0.16796875,
+          0.1484375,
+          0.1484375,
+          0.173828125,
+          0.166015625
+        ],
+        "majority_mean": 0.181640625,
+        "route_entropy_mean": 0.9999878168106079,
+        "d25_acc_mean": 0.16640625,
+        "d25_acc_std": 0.011992251119538087
+      }
+    }
+  },
+  "random::graph": {
+    "kind": "random",
+    "task": "graph",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14766,
+    "active_parameters": 3966,
+    "train_seconds": 16.824144339999474,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.970703125,
+        "route_entropy_mean": 0.9999263525009155,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      },
+      "L16": {
+        "acc_mean": 0.99921875,
+        "acc_std": 0.0010697706201272775,
+        "acc_each": [
+          1.0,
+          0.998046875,
+          1.0,
+          0.998046875,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.9998866200447083,
+        "d25_acc_mean": 0.99921875,
+        "d25_acc_std": 0.0010697706201272775
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.9999553561210632,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.9999789476394654,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": 0.9999878168106079,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      }
+    }
+  },
+  "random::modadd": {
+    "kind": "random",
+    "task": "modadd",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15159,
+    "active_parameters": 4359,
+    "train_seconds": 16.314409679999518,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.0921875,
+        "acc_std": 0.01607031439900329,
+        "acc_each": [
+          0.08203125,
+          0.08203125,
+          0.1171875,
+          0.099609375,
+          0.080078125
+        ],
+        "majority_mean": 0.110546875,
+        "route_entropy_mean": 0.9999263525009155,
+        "d25_acc_mean": 0.087890625,
+        "d25_acc_std": 0.013741452421357703
+      },
+      "L16": {
+        "acc_mean": 0.0984375,
+        "acc_std": 0.012244084389576155,
+        "acc_each": [
+          0.08203125,
+          0.09375,
+          0.115234375,
+          0.09765625,
+          0.103515625
+        ],
+        "majority_mean": 0.112890625,
+        "route_entropy_mean": 0.9998866200447083,
+        "d25_acc_mean": 0.098046875,
+        "d25_acc_std": 0.009901399887216075
+      },
+      "L32": {
+        "acc_mean": 0.086328125,
+        "acc_std": 0.006388838763201612,
+        "acc_each": [
+          0.083984375,
+          0.083984375,
+          0.09765625,
+          0.083984375,
+          0.08203125
+        ],
+        "majority_mean": 0.116015625,
+        "route_entropy_mean": 0.9999553561210632,
+        "d25_acc_mean": 0.092578125,
+        "d25_acc_std": 0.014392291739797296
+      },
+      "L64": {
+        "acc_mean": 0.0921875,
+        "acc_std": 0.015951185147730796,
+        "acc_each": [
+          0.0703125,
+          0.1015625,
+          0.080078125,
+          0.103515625,
+          0.10546875
+        ],
+        "majority_mean": 0.108203125,
+        "route_entropy_mean": 0.9999789476394654,
+        "d25_acc_mean": 0.0921875,
+        "d25_acc_std": 0.012306237501580754
+      },
+      "L128": {
+        "acc_mean": 0.09375,
+        "acc_std": 0.00647778279366289,
+        "acc_each": [
+          0.09375,
+          0.095703125,
+          0.087890625,
+          0.103515625,
+          0.087890625
+        ],
+        "majority_mean": 0.114453125,
+        "route_entropy_mean": 0.9999878168106079,
+        "d25_acc_mean": 0.09375,
+        "d25_acc_std": 0.010242273907911636
+      }
+    }
+  },
+  "random::multop": {
+    "kind": "random",
+    "task": "multop",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14865,
+    "active_parameters": 4065,
+    "train_seconds": 16.59625982000289,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.19296875,
+        "acc_std": 0.018804851409235795,
+        "acc_each": [
+          0.20703125,
+          0.18359375,
+          0.1953125,
+          0.166015625,
+          0.212890625
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": 0.9999263525009155,
+        "d25_acc_mean": 0.190625,
+        "d25_acc_std": 0.0173926850475728
+      },
+      "L16": {
+        "acc_mean": 0.200390625,
+        "acc_std": 0.013289863934534374,
+        "acc_each": [
+          0.220703125,
+          0.1875,
+          0.201171875,
+          0.189453125,
+          0.203125
+        ],
+        "majority_mean": 0.22421875,
+        "route_entropy_mean": 0.9998866200447083,
+        "d25_acc_mean": 0.19609375,
+        "d25_acc_std": 0.01689199086753098
+      },
+      "L32": {
+        "acc_mean": 0.19609375,
+        "acc_std": 0.008799906504741257,
+        "acc_each": [
+          0.1953125,
+          0.185546875,
+          0.19921875,
+          0.208984375,
+          0.19140625
+        ],
+        "majority_mean": 0.219140625,
+        "route_entropy_mean": 0.9999553561210632,
+        "d25_acc_mean": 0.198046875,
+        "d25_acc_std": 0.01845677289832414
+      },
+      "L64": {
+        "acc_mean": 0.2015625,
+        "acc_std": 0.022114343522997126,
+        "acc_each": [
+          0.224609375,
+          0.171875,
+          0.185546875,
+          0.208984375,
+          0.216796875
+        ],
+        "majority_mean": 0.22578125,
+        "route_entropy_mean": 0.9999789476394654,
+        "d25_acc_mean": 0.202734375,
+        "d25_acc_std": 0.02468212213972519
+      },
+      "L128": {
+        "acc_mean": 0.21015625,
+        "acc_std": 0.030276587537727686,
+        "acc_each": [
+          0.212890625,
+          0.21875,
+          0.25390625,
+          0.19140625,
+          0.173828125
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": 0.9999878168106079,
+        "d25_acc_mean": 0.213671875,
+        "d25_acc_std": 0.02658690285310255
+      }
+    }
+  },
+  "random::parity": {
+    "kind": "random",
+    "task": "parity",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14718,
+    "active_parameters": 3918,
+    "train_seconds": 16.974720300002083,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.50859375,
+        "acc_std": 0.017282673285647608,
+        "acc_each": [
+          0.509765625,
+          0.48046875,
+          0.51953125,
+          0.525390625,
+          0.5078125
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": 0.9999263525009155,
+        "d25_acc_mean": 0.50390625,
+        "d25_acc_std": 0.02039122365021592
+      },
+      "L16": {
+        "acc_mean": 0.49765625,
+        "acc_std": 0.022541465697271106,
+        "acc_each": [
+          0.47265625,
+          0.48828125,
+          0.48828125,
+          0.53125,
+          0.5078125
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": 0.9998866200447083,
+        "d25_acc_mean": 0.4890625,
+        "d25_acc_std": 0.044099123188739535
+      },
+      "L32": {
+        "acc_mean": 0.4859375,
+        "acc_std": 0.031109302407624998,
+        "acc_each": [
+          0.529296875,
+          0.49609375,
+          0.48828125,
+          0.470703125,
+          0.4453125
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": 0.9999553561210632,
+        "d25_acc_mean": 0.492578125,
+        "d25_acc_std": 0.024643453586855477
+      },
+      "L64": {
+        "acc_mean": 0.499609375,
+        "acc_std": 0.025330457557614806,
+        "acc_each": [
+          0.5390625,
+          0.47265625,
+          0.490234375,
+          0.48828125,
+          0.5078125
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": 0.9999789476394654,
+        "d25_acc_mean": 0.5,
+        "d25_acc_std": 0.02256683595369403
+      },
+      "L128": {
+        "acc_mean": 0.500390625,
+        "acc_std": 0.009508329253623504,
+        "acc_each": [
+          0.509765625,
+          0.48828125,
+          0.509765625,
+          0.494140625,
+          0.5
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": 0.9999878168106079,
+        "d25_acc_mean": 0.5078125,
+        "d25_acc_std": 0.020484547815823272
+      }
+    }
+  },
+  "random::recall": {
+    "kind": "random",
+    "task": "recall",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14718,
+    "active_parameters": 3918,
+    "train_seconds": 16.032209299999522,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51171875,
+        "route_entropy_mean": 0.9999263525009155,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.516015625,
+        "route_entropy_mean": 0.9998866200447083,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.520703125,
+        "route_entropy_mean": 0.9999553561210632,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.526953125,
+        "route_entropy_mean": 0.9999789476394654,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51484375,
+        "route_entropy_mean": 0.9999878168106079,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      }
+    }
+  },
+  "random::resetfree": {
+    "kind": "random",
+    "task": "resetfree",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14718,
+    "active_parameters": 3918,
+    "train_seconds": 16.19972495999973,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.50859375,
+        "acc_std": 0.017282673285647608,
+        "acc_each": [
+          0.509765625,
+          0.48046875,
+          0.51953125,
+          0.525390625,
+          0.5078125
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": 0.9999263525009155,
+        "d25_acc_mean": 0.50390625,
+        "d25_acc_std": 0.02039122365021592
+      },
+      "L16": {
+        "acc_mean": 0.49765625,
+        "acc_std": 0.022541465697271106,
+        "acc_each": [
+          0.47265625,
+          0.48828125,
+          0.48828125,
+          0.53125,
+          0.5078125
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": 0.9998866200447083,
+        "d25_acc_mean": 0.4890625,
+        "d25_acc_std": 0.044099123188739535
+      },
+      "L32": {
+        "acc_mean": 0.4859375,
+        "acc_std": 0.031109302407624998,
+        "acc_each": [
+          0.529296875,
+          0.49609375,
+          0.48828125,
+          0.470703125,
+          0.4453125
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": 0.9999553561210632,
+        "d25_acc_mean": 0.492578125,
+        "d25_acc_std": 0.024643453586855477
+      },
+      "L64": {
+        "acc_mean": 0.499609375,
+        "acc_std": 0.025330457557614806,
+        "acc_each": [
+          0.5390625,
+          0.47265625,
+          0.490234375,
+          0.48828125,
+          0.5078125
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": 0.9999789476394654,
+        "d25_acc_mean": 0.5,
+        "d25_acc_std": 0.02256683595369403
+      },
+      "L128": {
+        "acc_mean": 0.500390625,
+        "acc_std": 0.009508329253623504,
+        "acc_each": [
+          0.509765625,
+          0.48828125,
+          0.509765625,
+          0.494140625,
+          0.5
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": 0.9999878168106079,
+        "d25_acc_mean": 0.5078125,
+        "d25_acc_std": 0.020484547815823272
+      }
+    }
+  },
+  "random::state": {
+    "kind": "random",
+    "task": "state",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14766,
+    "active_parameters": 3966,
+    "train_seconds": 16.55128929999919,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.509765625,
+        "route_entropy_mean": 0.9999263525009155,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.513671875,
+        "route_entropy_mean": 0.9998866200447083,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": 0.9999553561210632,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515625,
+        "route_entropy_mean": 0.9999789476394654,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.50859375,
+        "route_entropy_mean": 0.9999878168106079,
+        "d25_acc_mean": 1.0,
+        "d25_acc_std": 0.0
+      }
+    }
+  },
+  "rim::compose": {
+    "kind": "rim",
+    "task": "compose",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15318,
+    "active_parameters": 15318,
+    "train_seconds": 11.102463139998145,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.83046875,
+        "acc_std": 0.07970090267191927,
+        "acc_each": [
+          0.71875,
+          0.8125,
+          0.83203125,
+          0.94140625,
+          0.84765625
+        ],
+        "majority_mean": 0.38046875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.11640625,
+        "acc_std": 0.04269264987694749,
+        "acc_each": [
+          0.080078125,
+          0.185546875,
+          0.091796875,
+          0.12890625,
+          0.095703125
+        ],
+        "majority_mean": 0.273046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.1171875,
+        "acc_std": 0.018682740693075187,
+        "acc_each": [
+          0.12109375,
+          0.134765625,
+          0.1171875,
+          0.0859375,
+          0.126953125
+        ],
+        "majority_mean": 0.21015625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.153515625,
+        "acc_std": 0.012551772666452835,
+        "acc_each": [
+          0.142578125,
+          0.16796875,
+          0.15625,
+          0.162109375,
+          0.138671875
+        ],
+        "majority_mean": 0.19140625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.173828125,
+        "acc_std": 0.01628255078177057,
+        "acc_each": [
+          0.177734375,
+          0.18359375,
+          0.193359375,
+          0.154296875,
+          0.16015625
+        ],
+        "majority_mean": 0.181640625,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "rim::graph": {
+    "kind": "rim",
+    "task": "graph",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15170,
+    "active_parameters": 15170,
+    "train_seconds": 11.44634226000053,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.970703125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "rim::modadd": {
+    "kind": "rim",
+    "task": "modadd",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15563,
+    "active_parameters": 15563,
+    "train_seconds": 10.91392961999809,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.080859375,
+        "acc_std": 0.015166616139310295,
+        "acc_each": [
+          0.10546875,
+          0.076171875,
+          0.06640625,
+          0.072265625,
+          0.083984375
+        ],
+        "majority_mean": 0.110546875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.09765625,
+        "acc_std": 0.01790068630842125,
+        "acc_each": [
+          0.068359375,
+          0.099609375,
+          0.099609375,
+          0.103515625,
+          0.1171875
+        ],
+        "majority_mean": 0.112890625,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.091015625,
+        "acc_std": 0.012999657259604482,
+        "acc_each": [
+          0.107421875,
+          0.095703125,
+          0.09375,
+          0.072265625,
+          0.0859375
+        ],
+        "majority_mean": 0.116015625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.087890625,
+        "acc_std": 0.017578125,
+        "acc_each": [
+          0.0703125,
+          0.0859375,
+          0.0859375,
+          0.080078125,
+          0.1171875
+        ],
+        "majority_mean": 0.108203125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.09296875,
+        "acc_std": 0.007639690318596854,
+        "acc_each": [
+          0.08203125,
+          0.09375,
+          0.091796875,
+          0.09375,
+          0.103515625
+        ],
+        "majority_mean": 0.114453125,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "rim::multop": {
+    "kind": "rim",
+    "task": "multop",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15269,
+    "active_parameters": 15269,
+    "train_seconds": 11.054692079998494,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.19453125,
+        "acc_std": 0.02271846253686773,
+        "acc_each": [
+          0.19140625,
+          0.1796875,
+          0.228515625,
+          0.169921875,
+          0.203125
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.19296875,
+        "acc_std": 0.014771617500928935,
+        "acc_each": [
+          0.1953125,
+          0.18359375,
+          0.1953125,
+          0.21484375,
+          0.17578125
+        ],
+        "majority_mean": 0.22421875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.186328125,
+        "acc_std": 0.02280226386358792,
+        "acc_each": [
+          0.16015625,
+          0.205078125,
+          0.173828125,
+          0.21484375,
+          0.177734375
+        ],
+        "majority_mean": 0.219140625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.191015625,
+        "acc_std": 0.016937096397405312,
+        "acc_each": [
+          0.201171875,
+          0.201171875,
+          0.201171875,
+          0.162109375,
+          0.189453125
+        ],
+        "majority_mean": 0.22578125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.189453125,
+        "acc_std": 0.01295556558732578,
+        "acc_each": [
+          0.201171875,
+          0.203125,
+          0.1875,
+          0.18359375,
+          0.171875
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "rim::parity": {
+    "kind": "rim",
+    "task": "parity",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15122,
+    "active_parameters": 15122,
+    "train_seconds": 10.848715760001506,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.510546875,
+        "acc_std": 0.02321673369862377,
+        "acc_each": [
+          0.482421875,
+          0.490234375,
+          0.537109375,
+          0.51953125,
+          0.5234375
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.505859375,
+        "acc_std": 0.03066468450802262,
+        "acc_each": [
+          0.501953125,
+          0.51953125,
+          0.4609375,
+          0.501953125,
+          0.544921875
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.513671875,
+        "acc_std": 0.017304731588544287,
+        "acc_each": [
+          0.501953125,
+          0.4921875,
+          0.517578125,
+          0.51953125,
+          0.537109375
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.4859375,
+        "acc_std": 0.03428833179473194,
+        "acc_each": [
+          0.501953125,
+          0.521484375,
+          0.490234375,
+          0.4296875,
+          0.486328125
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.5171875,
+        "acc_std": 0.00773891123287459,
+        "acc_each": [
+          0.5234375,
+          0.513671875,
+          0.51171875,
+          0.509765625,
+          0.52734375
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "rim::recall": {
+    "kind": "rim",
+    "task": "recall",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15122,
+    "active_parameters": 15122,
+    "train_seconds": 10.897388940000383,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51171875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.516015625,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.520703125,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.526953125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51484375,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "rim::resetfree": {
+    "kind": "rim",
+    "task": "resetfree",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15122,
+    "active_parameters": 15122,
+    "train_seconds": 11.001682440000877,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.510546875,
+        "acc_std": 0.02321673369862377,
+        "acc_each": [
+          0.482421875,
+          0.490234375,
+          0.537109375,
+          0.51953125,
+          0.5234375
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.505859375,
+        "acc_std": 0.03066468450802262,
+        "acc_each": [
+          0.501953125,
+          0.51953125,
+          0.4609375,
+          0.501953125,
+          0.544921875
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.513671875,
+        "acc_std": 0.017304731588544287,
+        "acc_each": [
+          0.501953125,
+          0.4921875,
+          0.517578125,
+          0.51953125,
+          0.537109375
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.4859375,
+        "acc_std": 0.03428833179473194,
+        "acc_each": [
+          0.501953125,
+          0.521484375,
+          0.490234375,
+          0.4296875,
+          0.486328125
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.5171875,
+        "acc_std": 0.00773891123287459,
+        "acc_each": [
+          0.5234375,
+          0.513671875,
+          0.51171875,
+          0.509765625,
+          0.52734375
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "rim::state": {
+    "kind": "rim",
+    "task": "state",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15170,
+    "active_parameters": 15170,
+    "train_seconds": 11.10657315999706,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.509765625,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.513671875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.50859375,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "scrb::compose": {
+    "kind": "scrb",
+    "task": "compose",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 4039,
+    "active_parameters": 4039,
+    "train_seconds": 4.660799259999476,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.898828125,
+        "acc_std": 0.047005027989035386,
+        "acc_each": [
+          0.84375,
+          0.919921875,
+          0.85546875,
+          0.953125,
+          0.921875
+        ],
+        "majority_mean": 0.38046875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.16796875,
+        "acc_std": 0.09410536489567657,
+        "acc_each": [
+          0.1640625,
+          0.16015625,
+          0.080078125,
+          0.32421875,
+          0.111328125
+        ],
+        "majority_mean": 0.273046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.1546875,
+        "acc_std": 0.04439655478917748,
+        "acc_each": [
+          0.126953125,
+          0.20703125,
+          0.09375,
+          0.173828125,
+          0.171875
+        ],
+        "majority_mean": 0.21015625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.150390625,
+        "acc_std": 0.013879560940968648,
+        "acc_each": [
+          0.140625,
+          0.158203125,
+          0.162109375,
+          0.130859375,
+          0.16015625
+        ],
+        "majority_mean": 0.19140625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.169921875,
+        "acc_std": 0.016572815184059706,
+        "acc_each": [
+          0.15625,
+          0.17578125,
+          0.150390625,
+          0.19140625,
+          0.17578125
+        ],
+        "majority_mean": 0.181640625,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "scrb::graph": {
+    "kind": "scrb",
+    "task": "graph",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3891,
+    "active_parameters": 3891,
+    "train_seconds": 4.886440700001549,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.970703125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.999609375,
+        "acc_std": 0.0008734640537108553,
+        "acc_each": [
+          1.0,
+          0.998046875,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "scrb::modadd": {
+    "kind": "scrb",
+    "task": "modadd",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 4284,
+    "active_parameters": 4284,
+    "train_seconds": 4.520440699998289,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.09140625,
+        "acc_std": 0.008217064049985403,
+        "acc_each": [
+          0.0859375,
+          0.09375,
+          0.080078125,
+          0.09765625,
+          0.099609375
+        ],
+        "majority_mean": 0.110546875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.10078125,
+        "acc_std": 0.009119232445256838,
+        "acc_each": [
+          0.091796875,
+          0.11328125,
+          0.107421875,
+          0.095703125,
+          0.095703125
+        ],
+        "majority_mean": 0.112890625,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.10234375,
+        "acc_std": 0.007513821899090369,
+        "acc_each": [
+          0.11328125,
+          0.09375,
+          0.10546875,
+          0.1015625,
+          0.09765625
+        ],
+        "majority_mean": 0.116015625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.097265625,
+        "acc_std": 0.02150212335081701,
+        "acc_each": [
+          0.083984375,
+          0.095703125,
+          0.087890625,
+          0.083984375,
+          0.134765625
+        ],
+        "majority_mean": 0.108203125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.10078125,
+        "acc_std": 0.003548027758707998,
+        "acc_each": [
+          0.10546875,
+          0.099609375,
+          0.095703125,
+          0.1015625,
+          0.1015625
+        ],
+        "majority_mean": 0.114453125,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "scrb::multop": {
+    "kind": "scrb",
+    "task": "multop",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3990,
+    "active_parameters": 3990,
+    "train_seconds": 4.66998212000035,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.20390625,
+        "acc_std": 0.009726484060928697,
+        "acc_each": [
+          0.19140625,
+          0.203125,
+          0.21875,
+          0.203125,
+          0.203125
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.1890625,
+        "acc_std": 0.02333146587346555,
+        "acc_each": [
+          0.185546875,
+          0.1640625,
+          0.19140625,
+          0.2265625,
+          0.177734375
+        ],
+        "majority_mean": 0.22421875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.195703125,
+        "acc_std": 0.01885549747835495,
+        "acc_each": [
+          0.173828125,
+          0.208984375,
+          0.185546875,
+          0.220703125,
+          0.189453125
+        ],
+        "majority_mean": 0.219140625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.19609375,
+        "acc_std": 0.021731532883908007,
+        "acc_each": [
+          0.228515625,
+          0.173828125,
+          0.185546875,
+          0.20703125,
+          0.185546875
+        ],
+        "majority_mean": 0.22578125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.19453125,
+        "acc_std": 0.011767476821400053,
+        "acc_each": [
+          0.212890625,
+          0.189453125,
+          0.19921875,
+          0.1875,
+          0.18359375
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "scrb::parity": {
+    "kind": "scrb",
+    "task": "parity",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3843,
+    "active_parameters": 3843,
+    "train_seconds": 4.521791859999939,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.99921875,
+        "acc_std": 0.0017469281074217107,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.99609375
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.99921875,
+        "acc_std": 0.0017469281074217107,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.99609375
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.996875,
+        "acc_std": 0.006987712429686843,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.984375
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "scrb::recall": {
+    "kind": "scrb",
+    "task": "recall",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3843,
+    "active_parameters": 3843,
+    "train_seconds": 4.525699900000473,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51171875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.516015625,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.520703125,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.526953125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51484375,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "scrb::resetfree": {
+    "kind": "scrb",
+    "task": "resetfree",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3843,
+    "active_parameters": 3843,
+    "train_seconds": 4.605161940000835,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.99921875,
+        "acc_std": 0.0017469281074217107,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.99609375
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.99921875,
+        "acc_std": 0.0017469281074217107,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.99609375
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.996875,
+        "acc_std": 0.006987712429686843,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.984375
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "scrb::state": {
+    "kind": "scrb",
+    "task": "state",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3891,
+    "active_parameters": 3891,
+    "train_seconds": 4.72860336000158,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.509765625,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.513671875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.50859375,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied::compose": {
+    "kind": "tied",
+    "task": "compose",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3918,
+    "active_parameters": 3918,
+    "train_seconds": 2.7627704200000154,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.836328125,
+        "acc_std": 0.13193644895365345,
+        "acc_each": [
+          0.90625,
+          0.6015625,
+          0.873046875,
+          0.89453125,
+          0.90625
+        ],
+        "majority_mean": 0.38046875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.495703125,
+        "acc_std": 0.1389357085256185,
+        "acc_each": [
+          0.59375,
+          0.25390625,
+          0.5078125,
+          0.548828125,
+          0.57421875
+        ],
+        "majority_mean": 0.273046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.30625,
+        "acc_std": 0.14707822335131632,
+        "acc_each": [
+          0.443359375,
+          0.125,
+          0.357421875,
+          0.17578125,
+          0.4296875
+        ],
+        "majority_mean": 0.21015625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.344921875,
+        "acc_std": 0.15344528644639818,
+        "acc_each": [
+          0.498046875,
+          0.166015625,
+          0.4375,
+          0.193359375,
+          0.4296875
+        ],
+        "majority_mean": 0.19140625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.340234375,
+        "acc_std": 0.17134372791468944,
+        "acc_each": [
+          0.49609375,
+          0.17578125,
+          0.4921875,
+          0.140625,
+          0.396484375
+        ],
+        "majority_mean": 0.181640625,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied::graph": {
+    "kind": "tied",
+    "task": "graph",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3770,
+    "active_parameters": 3770,
+    "train_seconds": 2.9568598600002587,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.970703125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.999609375,
+        "acc_std": 0.0008734640537108553,
+        "acc_each": [
+          1.0,
+          1.0,
+          0.998046875,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied::modadd": {
+    "kind": "tied",
+    "task": "modadd",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 4163,
+    "active_parameters": 4163,
+    "train_seconds": 2.6097755200011306,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.096484375,
+        "acc_std": 0.005277053158635272,
+        "acc_each": [
+          0.103515625,
+          0.095703125,
+          0.09375,
+          0.08984375,
+          0.099609375
+        ],
+        "majority_mean": 0.110546875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.1,
+        "acc_std": 0.00888618216099791,
+        "acc_each": [
+          0.107421875,
+          0.09765625,
+          0.1015625,
+          0.107421875,
+          0.0859375
+        ],
+        "majority_mean": 0.112890625,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.091796875,
+        "acc_std": 0.015254393898255184,
+        "acc_each": [
+          0.08984375,
+          0.078125,
+          0.1171875,
+          0.091796875,
+          0.08203125
+        ],
+        "majority_mean": 0.116015625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.09375,
+        "acc_std": 0.023068382443393976,
+        "acc_each": [
+          0.05859375,
+          0.111328125,
+          0.09375,
+          0.087890625,
+          0.1171875
+        ],
+        "majority_mean": 0.108203125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.091015625,
+        "acc_std": 0.014524212845764224,
+        "acc_each": [
+          0.076171875,
+          0.091796875,
+          0.078125,
+          0.09765625,
+          0.111328125
+        ],
+        "majority_mean": 0.114453125,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied::multop": {
+    "kind": "tied",
+    "task": "multop",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3869,
+    "active_parameters": 3869,
+    "train_seconds": 2.7713278800001717,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.203125,
+        "acc_std": 0.008843149548962322,
+        "acc_each": [
+          0.197265625,
+          0.19921875,
+          0.20703125,
+          0.1953125,
+          0.216796875
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.179296875,
+        "acc_std": 0.014576646997691633,
+        "acc_each": [
+          0.181640625,
+          0.181640625,
+          0.1875,
+          0.19140625,
+          0.154296875
+        ],
+        "majority_mean": 0.22421875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.195703125,
+        "acc_std": 0.018754068568996567,
+        "acc_each": [
+          0.189453125,
+          0.21484375,
+          0.1953125,
+          0.2109375,
+          0.16796875
+        ],
+        "majority_mean": 0.219140625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.191796875,
+        "acc_std": 0.012071513390908159,
+        "acc_each": [
+          0.1953125,
+          0.185546875,
+          0.1875,
+          0.1796875,
+          0.2109375
+        ],
+        "majority_mean": 0.22578125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.20625,
+        "acc_std": 0.01649205611920668,
+        "acc_each": [
+          0.2265625,
+          0.205078125,
+          0.216796875,
+          0.18359375,
+          0.19921875
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied::parity": {
+    "kind": "tied",
+    "task": "parity",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3722,
+    "active_parameters": 3722,
+    "train_seconds": 2.6654343200032597,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.80625,
+        "acc_std": 0.26559412159676615,
+        "acc_each": [
+          0.498046875,
+          1.0,
+          1.0,
+          0.533203125,
+          1.0
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.801171875,
+        "acc_std": 0.26962464414527976,
+        "acc_each": [
+          0.5,
+          1.0,
+          1.0,
+          0.51171875,
+          0.994140625
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.790625,
+        "acc_std": 0.26969537575406255,
+        "acc_each": [
+          0.4765625,
+          1.0,
+          1.0,
+          0.515625,
+          0.9609375
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.777734375,
+        "acc_std": 0.26258238453291605,
+        "acc_each": [
+          0.517578125,
+          1.0,
+          1.0,
+          0.470703125,
+          0.900390625
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.76484375,
+        "acc_std": 0.2516296676149763,
+        "acc_each": [
+          0.5390625,
+          1.0,
+          1.0,
+          0.466796875,
+          0.818359375
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied::recall": {
+    "kind": "tied",
+    "task": "recall",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3722,
+    "active_parameters": 3722,
+    "train_seconds": 2.595430640001723,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51171875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.516015625,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.520703125,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.526953125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51484375,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied::resetfree": {
+    "kind": "tied",
+    "task": "resetfree",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3722,
+    "active_parameters": 3722,
+    "train_seconds": 2.6876351800005067,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.80625,
+        "acc_std": 0.26559412159676615,
+        "acc_each": [
+          0.498046875,
+          1.0,
+          1.0,
+          0.533203125,
+          1.0
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.801171875,
+        "acc_std": 0.26962464414527976,
+        "acc_each": [
+          0.5,
+          1.0,
+          1.0,
+          0.51171875,
+          0.994140625
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.790625,
+        "acc_std": 0.26969537575406255,
+        "acc_each": [
+          0.4765625,
+          1.0,
+          1.0,
+          0.515625,
+          0.9609375
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.777734375,
+        "acc_std": 0.26258238453291605,
+        "acc_each": [
+          0.517578125,
+          1.0,
+          1.0,
+          0.470703125,
+          0.900390625
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.76484375,
+        "acc_std": 0.2516296676149763,
+        "acc_each": [
+          0.5390625,
+          1.0,
+          1.0,
+          0.466796875,
+          0.818359375
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied::state": {
+    "kind": "tied",
+    "task": "state",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 3770,
+    "active_parameters": 3770,
+    "train_seconds": 2.811306939998758,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.509765625,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.513671875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.50859375,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied_matched::compose": {
+    "kind": "tied_matched",
+    "task": "compose",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14742,
+    "active_parameters": 14742,
+    "train_seconds": 2.9118448599998374,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.911328125,
+        "acc_std": 0.07351641371787324,
+        "acc_each": [
+          0.8203125,
+          0.849609375,
+          0.94921875,
+          0.99609375,
+          0.94140625
+        ],
+        "majority_mean": 0.38046875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.20390625,
+        "acc_std": 0.19555941423789935,
+        "acc_each": [
+          0.27734375,
+          0.494140625,
+          0.015625,
+          0.037109375,
+          0.1953125
+        ],
+        "majority_mean": 0.273046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.258203125,
+        "acc_std": 0.13898374920811898,
+        "acc_each": [
+          0.140625,
+          0.357421875,
+          0.205078125,
+          0.44921875,
+          0.138671875
+        ],
+        "majority_mean": 0.21015625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.224609375,
+        "acc_std": 0.10835883989593904,
+        "acc_each": [
+          0.162109375,
+          0.396484375,
+          0.154296875,
+          0.267578125,
+          0.142578125
+        ],
+        "majority_mean": 0.19140625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.223828125,
+        "acc_std": 0.10714274815145126,
+        "acc_each": [
+          0.171875,
+          0.400390625,
+          0.130859375,
+          0.24609375,
+          0.169921875
+        ],
+        "majority_mean": 0.181640625,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied_matched::graph": {
+    "kind": "tied_matched",
+    "task": "graph",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15045,
+    "active_parameters": 15045,
+    "train_seconds": 3.357641239996883,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.970703125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.999609375,
+        "acc_std": 0.0008734640537108553,
+        "acc_each": [
+          1.0,
+          1.0,
+          0.998046875,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 1.0,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied_matched::modadd": {
+    "kind": "tied_matched",
+    "task": "modadd",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15227,
+    "active_parameters": 15227,
+    "train_seconds": 2.8807388999994146,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.096484375,
+        "acc_std": 0.012702822298053983,
+        "acc_each": [
+          0.1015625,
+          0.0859375,
+          0.107421875,
+          0.080078125,
+          0.107421875
+        ],
+        "majority_mean": 0.110546875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.1,
+        "acc_std": 0.013203471704027789,
+        "acc_each": [
+          0.095703125,
+          0.09375,
+          0.109375,
+          0.083984375,
+          0.1171875
+        ],
+        "majority_mean": 0.112890625,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.0890625,
+        "acc_std": 0.012551772666452835,
+        "acc_each": [
+          0.076171875,
+          0.09765625,
+          0.10546875,
+          0.087890625,
+          0.078125
+        ],
+        "majority_mean": 0.116015625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.088671875,
+        "acc_std": 0.017171956750260363,
+        "acc_each": [
+          0.064453125,
+          0.107421875,
+          0.08984375,
+          0.080078125,
+          0.1015625
+        ],
+        "majority_mean": 0.108203125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.09453125,
+        "acc_std": 0.019706247274420996,
+        "acc_each": [
+          0.087890625,
+          0.111328125,
+          0.06640625,
+          0.091796875,
+          0.115234375
+        ],
+        "majority_mean": 0.114453125,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied_matched::multop": {
+    "kind": "tied_matched",
+    "task": "multop",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14645,
+    "active_parameters": 14645,
+    "train_seconds": 2.931743480001751,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.196875,
+        "acc_std": 0.005592898852842325,
+        "acc_each": [
+          0.193359375,
+          0.201171875,
+          0.189453125,
+          0.197265625,
+          0.203125
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.190625,
+        "acc_std": 0.02254992562089313,
+        "acc_each": [
+          0.1875,
+          0.193359375,
+          0.21875,
+          0.197265625,
+          0.15625
+        ],
+        "majority_mean": 0.22421875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.196484375,
+        "acc_std": 0.012999657259604482,
+        "acc_each": [
+          0.193359375,
+          0.208984375,
+          0.1875,
+          0.2109375,
+          0.181640625
+        ],
+        "majority_mean": 0.219140625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.196875,
+        "acc_std": 0.008332316018633415,
+        "acc_each": [
+          0.193359375,
+          0.189453125,
+          0.193359375,
+          0.197265625,
+          0.2109375
+        ],
+        "majority_mean": 0.22578125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.21328125,
+        "acc_std": 0.014706914528919297,
+        "acc_each": [
+          0.234375,
+          0.203125,
+          0.2109375,
+          0.220703125,
+          0.197265625
+        ],
+        "majority_mean": 0.220703125,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied_matched::parity": {
+    "kind": "tied_matched",
+    "task": "parity",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14947,
+    "active_parameters": 14947,
+    "train_seconds": 2.881024099999922,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.90078125,
+        "acc_std": 0.22185986964255727,
+        "acc_each": [
+          0.50390625,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.899609375,
+        "acc_std": 0.22448026180368982,
+        "acc_each": [
+          0.498046875,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.895703125,
+        "acc_std": 0.2332149023407984,
+        "acc_each": [
+          0.478515625,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.903125,
+        "acc_std": 0.21661908532029212,
+        "acc_each": [
+          0.515625,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.908203125,
+        "acc_std": 0.205264052622051,
+        "acc_each": [
+          0.541015625,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied_matched::recall": {
+    "kind": "tied_matched",
+    "task": "recall",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14947,
+    "active_parameters": 14947,
+    "train_seconds": 2.935143640001479,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51171875,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.516015625,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.520703125,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.526953125,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51484375,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied_matched::resetfree": {
+    "kind": "tied_matched",
+    "task": "resetfree",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 14947,
+    "active_parameters": 14947,
+    "train_seconds": 3.0063884999981383,
+    "tests": {
+      "L8": {
+        "acc_mean": 0.90078125,
+        "acc_std": 0.22185986964255727,
+        "acc_each": [
+          0.50390625,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.514453125,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 0.899609375,
+        "acc_std": 0.22448026180368982,
+        "acc_each": [
+          0.498046875,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.523046875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 0.895703125,
+        "acc_std": 0.2332149023407984,
+        "acc_each": [
+          0.478515625,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515234375,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 0.903125,
+        "acc_std": 0.21661908532029212,
+        "acc_each": [
+          0.515625,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 0.908203125,
+        "acc_std": 0.205264052622051,
+        "acc_each": [
+          0.541015625,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.51796875,
+        "route_entropy_mean": null
+      }
+    }
+  },
+  "tied_matched::state": {
+    "kind": "tied_matched",
+    "task": "state",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_seeds": 5,
+    "parameters": 15045,
+    "active_parameters": 15045,
+    "train_seconds": 3.160858799998823,
+    "tests": {
+      "L8": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.509765625,
+        "route_entropy_mean": null
+      },
+      "L16": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.513671875,
+        "route_entropy_mean": null
+      },
+      "L32": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.512890625,
+        "route_entropy_mean": null
+      },
+      "L64": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.515625,
+        "route_entropy_mean": null
+      },
+      "L128": {
+        "acc_mean": 1.0,
+        "acc_std": 0.0,
+        "acc_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "majority_mean": 0.50859375,
+        "route_entropy_mean": null
+      }
+    }
+  }
+}

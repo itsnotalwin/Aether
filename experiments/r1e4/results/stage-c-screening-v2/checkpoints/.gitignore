@@ -1,0 +1,2 @@
+# checkpoint binaries are local recovery artifacts; raw JSON records are the evidence
+*.pt

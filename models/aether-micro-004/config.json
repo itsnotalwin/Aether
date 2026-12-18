@@ -1,0 +1,227 @@
+{
+ "experiment": "aether-micro-004",
+ "title": "Continued Learning and First Contextual Responses",
+ "frozen_on": "2026-12-09",
+ "branch": "research/aether-micro-004",
+ "base_commit": "d02f972372d00769fed1338c558b1ec770bdc6fd",
+ "base_milestone": "AETHER-M003 close-out (verified commit)",
+ "status": "frozen protocol (pre-training)",
+ "vocab": {
+  "name": "utf8-bytes-256",
+  "size": 256,
+  "special_tokens": [],
+  "note": "Byte values 0-255 map to ids 0-255. No special tokens; natural windows never cross document boundaries. M004 adds one trained delimiter: EOA = byte 0x00 (end-of-answer), asserted absent from every natural corpus body at fetch time."
+ },
+ "eoa": {
+  "byte": 0,
+  "name": "EOA (end-of-answer delimiter)",
+  "rationale": "Byte 0x00 does not occur in Project Gutenberg texts or Simple English Wikipedia plaintext (asserted in fetch_data_m004.py). It is inside the existing 256-byte vocabulary, so the architecture and parameter count are unchanged (333,312). Only condition-C answers end with EOA; condition-B (frozen M003) answers have no delimiter."
+ },
+ "context_len": 128,
+ "batch_size": 32,
+ "milestones_continued_bytes": [
+  1000000,
+  5000000,
+  10000000,
+  20000000
+ ],
+ "eval_every_train_bytes": 500000,
+ "continuation": {
+  "parents": [
+   {
+    "seed": 0,
+    "checkpoint": "models/aether-micro-003/results/runs/main_hybrid_mixed_seed0/milestone_9998336.weights.pt",
+    "training_checkpoint": "models/aether-micro-003/results/runs/main_hybrid_mixed_seed0/milestone_9998336.pt",
+    "checkpoint_sha256": "5cec0ca72676da5d5981d04d44cfbeb94f713e5a109da1e02c7b3beacfb40c4f",
+    "budget_note": "Equivalent final-budget checkpoint: M003 milestone at 9,998,336 processed bytes (step 2441 of 2441). Seed 0 was the unsuccessful-retrieval parent (0% selection exact)."
+   },
+   {
+    "seed": 1,
+    "checkpoint": "models/aether-micro-003/results/runs/main_hybrid_mixed_seed1/milestone_9998336.weights.pt",
+    "training_checkpoint": "models/aether-micro-003/results/runs/main_hybrid_mixed_seed1/milestone_9998336.pt",
+    "checkpoint_sha256": "5b250a96a033dbc7576726ba8ac8253dcc266600a090d93870f544430272e34b",
+    "budget_note": "Equivalent final-budget checkpoint: M003 milestone at 9,998,336 processed bytes (step 2441 of 2441). Seed 1 was the partially successful parent (25% selection exact, 57% per-byte accuracy)."
+   }
+  ],
+  "prior_processed_bytes": 9998336,
+  "optimizer_continuation": {
+   "name": "AdamW (fresh state)",
+   "lr": 0.0015,
+   "weight_decay": 0.01,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "eps": 1e-08,
+   "note": "These are NEW continuation stages with a fresh optimizer state and an explicitly documented schedule (cosine, warmup 5%, floor 10%), NOT exact resumes of the completed M003 schedules. Base LR 0.0015 = half of M003's 0.003, a standard fine-tune rate for a continued trajectory."
+  },
+  "schedule": {
+   "name": "cosine",
+   "warmup_fraction": 0.05,
+   "min_lr_fraction": 0.1
+  },
+  "grad_clip": 1.0,
+  "threads": 4,
+  "seed_offsets": {
+   "natural_base": 910000,
+   "note": "natural stream seed = 910000 + parent_seed*1000 + condition_idx*10 (A=0, B=1, C=2); mixture seed = natural seed + 100; procedural seeds: B 920000 + parent_seed*100 + 7919, C 930000 + parent_seed*100"
+  },
+  "conditions": {
+   "A_natural": "100% natural-language batches on the broadened M004 corpus (M003 train books continued + 5 new Gutenberg books + Simple English Wikipedia train articles).",
+   "B_mixed_frozen": "M003 frozen recipe continued: 15% procedural batches from src/procedural_m003_frozen.py train split, 20x answer weighting, no EOA. Identical mixture ratio and answer weighting as M003.",
+   "C_curriculum": "Same 15% procedural ratio and 20x answer weighting as B, but procedural data from src/procedural_m004.py: frozen 5-stage progression by processed-byte fraction (copying -> single KV -> competing -> passage QA -> hard combos), every answer terminated with EOA (byte 0x00)."
+  },
+  "budget": {
+   "strict_r0_trajectories": 6,
+   "additional_processed_bytes_per_trajectory": 20000000,
+   "total_additional_processed_bytes": 120000000,
+   "bytes_per_step": 4096,
+   "steps_per_trajectory": 4882,
+   "evaluation_points": [
+    "parent checkpoint (0 additional bytes)",
+    "+1M bytes (step 244)",
+    "+5M bytes (step 1220)",
+    "+10M bytes (step 2441)",
+    "+20M bytes (step 4882)"
+   ],
+   "rule": "No automatic budget escalation after unfavorable results. A trajectory that stalls or diverges is preserved as negative evidence."
+  }
+ },
+ "architectures": {
+  "hybrid": {
+   "role": "candidate_aether_hybrid (unchanged from M003)",
+   "model_config": {
+    "d_model": 128,
+    "conv_dilations": [
+     1,
+     2,
+     4
+    ],
+    "conv_kernel": 3,
+    "attn_layers": 2,
+    "n_heads": 4,
+    "ff_hidden": 192,
+    "context_len": 128,
+    "use_position_embedding": true
+   },
+   "parameters": 333312,
+   "note": "3 local dilated-conv blocks (dilations 1,2,4) then 2 causal self-attention blocks; learned absolute positions added before attention; tied byte head. Retained exactly; the scientific intervention is continued training + curriculum."
+  }
+ },
+ "data": {
+  "shuffle_capacity": 512,
+  "source": "Bounded-memory streaming (StreamingByteSource) over cached raw files: M003/M002 caches continued + M004 fetch (5 new Gutenberg train books + Simple English Wikipedia). No whole-corpus loading.",
+  "license_note": "Project Gutenberg texts: public domain in the United States (https://www.gutenberg.org/license). Simple English Wikipedia plaintext: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).",
+  "split_rule": "Document-disjoint and fresh: validation = Wuthering Heights + hash-selected Simple Wikipedia validation articles; test = Crime and Punishment + hash-selected Simple Wikipedia test articles. M003 validation/test documents (Dracula, Great Expectations, Huckleberry Finn, Middlemarch) and M002 test books (Moby-Dick, Odyssey) are historical development evidence only and are NEVER trained on in M004. Wiki split: sha256(title) mod 10 -> 0=validation, 1=test, else train (frozen pre-training in scripts/fetch_data_m004.py).",
+  "stream_vs_cache": "Incremental streaming over local cache files (bounded shuffle reservoir, windows never cross document boundaries), identical normalization to M003.",
+  "frozen_splits_file": "data/manifest.json (body bytes + SHA-256 per document; 0x00-absence asserted)",
+  "manifest_totals_verified": {
+   "train_docs": 305,
+   "train_gutenberg": 17,
+   "train_wiki": 288,
+   "train_body_bytes": 12596885,
+   "validation_docs": 40,
+   "validation_body_bytes": 934525,
+   "test_docs": 40,
+   "test_body_bytes": 1699034
+  }
+ },
+ "procedural_m003_frozen": {
+  "module": "src/procedural_m003_frozen.py",
+  "ratio": 0.15,
+  "answer_loss_weight": 20.0,
+  "note": "Byte-for-byte copy of M003 src/procedural.py (SHA-256 0d8a301692b2e8e694d25ec12a8ec11ebc3a9fa15588b596cc141bb294c25b2c, verified identical). Used only by condition B. Condition-C curriculum and M004 evaluation live in src/procedural_m004.py."
+ },
+ "procedural_m004": {
+  "module": "src/procedural_m004.py",
+  "ratio": 0.15,
+  "answer_loss_weight": 20.0,
+  "curriculum_stages": "stage1 <10%: delayed copying only; stage2 10-30%: single KV; stage3 30-60%: competing (1-2 pairs, second query); stage4 60-85%: + passage QA (information extraction from short passages, 35% of procedural windows); stage5 85-100%: all families incl. up to 3 pairs, long distance. Stage by processed-byte fraction only \u00e2\u20ac\u201d never dependent on test results.",
+  "eoa": "Every condition-C answer span ends with byte 0x00 (inside the weighted span)."
+ },
+ "evaluation": {
+  "selection_seeds": {
+   "all_splits": 9000001,
+   "note": "Per-split seed = 9,000,000 + split index (see src/procedural_m004.py EVAL_SPLITS order). Selection evidence only."
+  },
+  "test_seeds": {
+   "all_splits": 8000001,
+   "note": "Per-split seed = 8,000,000 + split index. Final held-out test; disjoint from selection and training."
+  },
+  "selection_items": 128,
+  "test_items": 256,
+  "splits": [
+   "in_distribution",
+   "unseen_values",
+   "unseen_keys",
+   "unseen_formatting",
+   "distance",
+   "longer_answers",
+   "competing",
+   "combinations",
+   "combined_ood",
+   "counterfactual"
+  ],
+  "modes": [
+   "fixed_length (M003-compatible: generate exactly len(answer) bytes; historical comparability)",
+   "free_length (generate until EOA byte 0 or max budget 32 bytes; termination reported separately from correctness)"
+  ],
+  "language_metrics": [
+   "natural-language bits per byte on fresh validation and test corpora",
+   "next-byte accuracy",
+   "repetition (repeated-trigram rate)",
+   "UTF-8 validity (strict decode)",
+   "verbatim generated samples"
+  ],
+  "context_utilization": [
+   "fixed-target BPB at 9/16/32/64/128-byte contexts on validation (selection) and test (final)"
+  ],
+  "counterfactual": "Paired prompts where only the earlier stored value is replaced (same length, lowercase alphabet); metric = both-answer exact correctness, not merely answer change.",
+  "references": "Untouched M003 parents (both seeds) evaluated on the same new test protocol; strongest M003 natural-only (main_hybrid_natural_seed0, validation BPB 2.104) and convolutional checkpoint (main_conv_mixed_seed1 best.weights.pt, selected M002-style control reference in M003) also evaluated as frozen references where available."
+ },
+ "success_criteria": {
+  "status": "FROZEN BEFORE TRAINING (targets, not assumed outcomes)",
+  "targets": [
+   "Improved held-out natural-language BPB over the parent model (fresh test corpus).",
+   "At least 50% exact retrieval across both continuation seeds (in-distribution fixed-length, final test).",
+   "Meaningful improvement on unseen formatting over the M003 parents.",
+   "Improved counterfactual both-answer correctness over the M003 parents.",
+   "At least 90% correct termination on the supported structured answer format (condition-C free-length).",
+   "No more than 5% natural-language BPB degradation relative to natural-only continuation (condition A).",
+   "Working offline inference from exported weights (packed deliverable verified end-to-end)."
+  ],
+  "caution": "Procedural retrieval success does not establish general question-answering capability. Negative findings are reported honestly."
+ },
+ "model_selection": {
+  "rule": "Among the 6 continuation trajectories x {+5M, +10M, +20M} checkpoints, rank by selection-seed (9,000,001+) in-distribution fixed-length exact rate, then unseen-formatting exact rate, then free-length termination+correctness rate, then validation BPB (lower better). Final test seeds (8,000,001+) are not used for selection. The +1M checkpoints are development evidence only.",
+  "evidence_used": "validation-split BPB + procedural selection seeds (9,000,001+)"
+ },
+ "checkpointing": {
+  "training_format": "aether-m004-training-v1 (trusted-local pickle; atomic write)",
+  "inference_format": "aether-m004-inference-v1 (weights_only=True; tensors + primitives + run identity + config identity SHA-256)",
+  "contents": [
+   "model state_dict",
+   "optimizer state (fresh AdamW, new schedule)",
+   "RNG states",
+   "mixed-stream cursor (natural + procedural + mixture RNG)",
+   "scheduler state (continuation schedule)",
+   "run configuration identity SHA-256 incl. parent checkpoint SHA-256",
+   "data provenance (per-document SHA-256, byte counts)",
+   "historical best validation BPB",
+   "metrics incl. milestone records"
+  ]
+ },
+ "compute_accounting": {
+  "benchmark_completed_at": "2026-12-09",
+  "benchmark_file": "models/aether-micro-004/results/compute/benchmark.json",
+  "a_path_bytes_per_s": 37585.5,
+  "b_path_bytes_per_s": 38663.3,
+  "c_path_bytes_per_s": 40339.0,
+  "conservative_bytes_per_s": 37585.5,
+  "est_seconds_per_trajectory_20m": 532.0,
+  "est_total_seconds": 3192.2,
+  "frozen_wall_clock_cap_seconds": 4788.3,
+  "frozen_wall_clock_cap_hours": 1.3300792157832984,
+  "note": "Cap = 1.5x conservative benchmark estimate (37,585 B/s worst-path), frozen before training (m00001 S7)."
+ }
+}

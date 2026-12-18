@@ -1,0 +1,104 @@
+{
+  "status": "exploratory",
+  "row": {
+    "kind": "learned_soft",
+    "task": "state",
+    "seed": 3,
+    "config": {
+      "kind": "learned_soft",
+      "task": "state",
+      "seed": 3,
+      "steps": 800,
+      "batch": 32,
+      "width": 24,
+      "modules": 4,
+      "hops": 2,
+      "lr": 0.003,
+      "dropout": 0.0,
+      "overfit": 1,
+      "output": "C:\\Users\\Operations 3\\Music\\aether-clone\\experiments\\r1e3\\results\\run_learned_soft_state_3.json",
+      "smoke": false
+    },
+    "parameters": 14766,
+    "active_parameters": 3966,
+    "train_seconds": 17.717799199999718,
+    "train_examples": 25600,
+    "last_loss": 9.232237789547071e-05,
+    "overfit_acc": 1.0,
+    "peak_rss_kb": 0,
+    "torch": "2.15.0+cpu",
+    "python": "3.12.10",
+    "tests": {
+      "L8": {
+        "accuracy": 1.0,
+        "majority": 0.501953125,
+        "n": 512,
+        "route_counts": [
+          3316,
+          1358,
+          728,
+          2790
+        ],
+        "route_entropy": 0.8987671136856079,
+        "invocations": 8192,
+        "steps": null
+      },
+      "L16": {
+        "accuracy": 1.0,
+        "majority": 0.51953125,
+        "n": 512,
+        "route_counts": [
+          6396,
+          2879,
+          1264,
+          5845
+        ],
+        "route_entropy": 0.8931174278259277,
+        "invocations": 16384,
+        "steps": null
+      },
+      "L32": {
+        "accuracy": 1.0,
+        "majority": 0.517578125,
+        "n": 512,
+        "route_counts": [
+          12520,
+          5956,
+          2287,
+          12005
+        ],
+        "route_entropy": 0.8881272673606873,
+        "invocations": 32768,
+        "steps": null
+      },
+      "L64": {
+        "accuracy": 1.0,
+        "majority": 0.533203125,
+        "n": 512,
+        "route_counts": [
+          24906,
+          12095,
+          4353,
+          24182
+        ],
+        "route_entropy": 0.8854818344116211,
+        "invocations": 65536,
+        "steps": null
+      },
+      "L128": {
+        "accuracy": 1.0,
+        "majority": 0.515625,
+        "n": 512,
+        "route_counts": [
+          49682,
+          24550,
+          8498,
+          48342
+        ],
+        "route_entropy": 0.8848833441734314,
+        "invocations": 131072,
+        "steps": null
+      }
+    }
+  }
+}

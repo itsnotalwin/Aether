@@ -1,0 +1,40 @@
+﻿{
+  "out": "results\\runs\\micro2_seed2",
+  "arch": "micro2",
+  "seed": 2,
+  "parameters": 334848,
+  "steps": 2441,
+  "final": {
+    "val_bits_per_byte": 2.119591409443491,
+    "val_loss_nats_per_byte": 1.4691888093948364,
+    "val_next_byte_accuracy": 0.55609130859375,
+    "step": 2441,
+    "train_bytes": 9998336,
+    "train_loss": 1.3638560771942139,
+    "best_val_bits_per_byte": 2.119591409443491,
+    "milestones": {
+      "999424": {
+        "step": 244,
+        "train_bytes": 999424,
+        "val_bits_per_byte": 2.7678835590130224,
+        "val_loss_nats_per_byte": 1.9185506850481033,
+        "val_next_byte_accuracy": 0.4510498046875
+      },
+      "4997120": {
+        "step": 1220,
+        "train_bytes": 4997120,
+        "val_bits_per_byte": 2.537968165246112,
+        "val_loss_nats_per_byte": 1.75918547809124,
+        "val_next_byte_accuracy": 0.506134033203125
+      },
+      "9998336": {
+        "step": 2441,
+        "train_bytes": 9998336,
+        "val_bits_per_byte": 2.119591409443491,
+        "val_loss_nats_per_byte": 1.4691888093948364,
+        "val_next_byte_accuracy": 0.55609130859375
+      }
+    }
+  },
+  "wall_time_s": 441.25859689712524
+}

@@ -1,0 +1,127 @@
+{
+  "experiment": "aether-micro-002",
+  "arch": "gru1",
+  "model_config": {
+    "d_model": 128,
+    "n_layers": 2
+  },
+  "context_len": 128,
+  "batch_size": 32,
+  "seed": 0,
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08
+  },
+  "schedule": {
+    "name": "cosine",
+    "warmup_fraction": 0.05,
+    "min_lr_fraction": 0.1
+  },
+  "grad_clip": 1.0,
+  "milestones_train_bytes": [
+    1000000
+  ],
+  "source_mode": "stream",
+  "train_documents": [
+    "a-tale-of-two-cities-98",
+    "alice-wonderland-11",
+    "heart-of-darkness-219",
+    "picture-of-dorian-gray-174",
+    "pride-and-prejudice-1342",
+    "scarlet-letter-25344",
+    "sherlock-holmes-1661",
+    "the-time-machine-35",
+    "treasure-island-120"
+  ],
+  "validation_documents": [
+    "dracula-345",
+    "great-expectations-1400"
+  ],
+  "test_documents": [
+    "moby-dick-2701",
+    "the-odyssey-1727"
+  ],
+  "shuffle_capacity": 512,
+  "parameters": 263936,
+  "bytes_per_step": 4096,
+  "total_steps": 244,
+  "milestone_steps": [
+    244
+  ],
+  "config_path": "C:\\Users\\Operations 3\\Music\\aether\\aether-repo\\models\\aether-micro-002\\config.json",
+  "fixture": false,
+  "cached_control": false,
+  "resume_from_step": 0,
+  "val_sha256": "a7a5865c8c81ae3737c6acc0e99f3b940f5dcb964b65af76c8f31aff8ec97867",
+  "val_bytes": 1908945,
+  "started_at_unix": 1796692179.7742221,
+  "final_metrics": {
+    "val_bits_per_byte": 4.432266537132102,
+    "val_loss_nats_per_byte": 3.072213053703308,
+    "val_next_byte_accuracy": 0.246673583984375,
+    "step": 244,
+    "train_bytes": 999424,
+    "train_loss": 2.773362398147583,
+    "best_val_bits_per_byte": 4.432266537132102,
+    "milestones": {
+      "999424": {
+        "step": 244,
+        "train_bytes": 999424,
+        "val_bits_per_byte": 4.432266537132102,
+        "val_loss_nats_per_byte": 3.072213053703308,
+        "val_next_byte_accuracy": 0.246673583984375
+      }
+    }
+  },
+  "milestones": {
+    "999424": {
+      "step": 244,
+      "train_bytes": 999424,
+      "val_bits_per_byte": 4.432266537132102,
+      "val_loss_nats_per_byte": 3.072213053703308,
+      "val_next_byte_accuracy": 0.246673583984375
+    }
+  },
+  "best_val_bits_per_byte": 4.432266537132102,
+  "completed_steps_this_invocation": 244,
+  "train_bytes_processed_total": 999424,
+  "wall_time_s": 37.22610521316528,
+  "bytes_per_second": 26847.396317102397,
+  "last_train_loss": 2.773362398147583,
+  "early_stop": false,
+  "data_provenance": {
+    "documents": [
+      {
+        "doc_id": "the-time-machine-35",
+        "bytes": 181405,
+        "sha256": "ad87cd2c90e29b1b342cba7cfb13c50d4ebe207b76e47e5ad34c6495cf63ca2e"
+      },
+      {
+        "doc_id": "scarlet-letter-25344",
+        "bytes": 497519,
+        "sha256": "5dacd5426d7f58d714b281b823120520268d1160d92de9bbfc1e36f5e3a2a127"
+      }
+    ],
+    "seed": 0,
+    "shuffle_capacity": 512,
+    "doc_order": [
+      8,
+      0,
+      2,
+      3,
+      7,
+      1,
+      4,
+      5,
+      6
+    ],
+    "windows_emitted": 7808,
+    "bytes_consumed": 678924
+  }
+}

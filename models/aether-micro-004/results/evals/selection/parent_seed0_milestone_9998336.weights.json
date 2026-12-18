@@ -1,0 +1,276 @@
+{
+  "experiment": "aether-micro-004",
+  "mode": "selection",
+  "weights": "aether-micro-003/results/runs/main_hybrid_mixed_seed0/milestone_9998336.weights.pt",
+  "weights_sha256": "5cec0ca72676da5d5981d04d44cfbeb94f713e5a109da1e02c7b3beacfb40c4f",
+  "arch": "hybrid",
+  "params": 333312,
+  "run_identity": {
+    "experiment": "aether-micro-003",
+    "arch": "hybrid",
+    "model_config": {
+      "d_model": 128,
+      "conv_dilations": [
+        1,
+        2,
+        4
+      ],
+      "conv_kernel": 3,
+      "attn_layers": 2,
+      "n_heads": 4,
+      "ff_hidden": 192,
+      "context_len": 128,
+      "use_position_embedding": true
+    },
+    "context_len": 128,
+    "batch_size": 32,
+    "seed": 0,
+    "condition": "mixed",
+    "procedural_ratio": 0.15,
+    "procedural_config_sha256": "83bf6674f4afed2d7a550597c5ea1148d21bf3f7d2680958c29c785947d154ea",
+    "answer_loss_weight": 20.0,
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.003,
+      "weight_decay": 0.01,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "schedule": {
+      "name": "cosine",
+      "warmup_fraction": 0.05,
+      "min_lr_fraction": 0.1
+    },
+    "grad_clip": 1.0,
+    "milestones_train_bytes": [
+      1000000,
+      5000000,
+      10000000
+    ],
+    "source_mode": "stream",
+    "train_documents": [
+      "a-tale-of-two-cities-98",
+      "alice-wonderland-11",
+      "brothers-karamazov-28054",
+      "emma-158",
+      "heart-of-darkness-219",
+      "jane-eyre-1260",
+      "picture-of-dorian-gray-174",
+      "pride-and-prejudice-1342",
+      "scarlet-letter-25344",
+      "sherlock-holmes-1661",
+      "the-time-machine-35",
+      "treasure-island-120"
+    ],
+    "validation_documents": [
+      "dracula-345",
+      "great-expectations-1400"
+    ],
+    "test_documents": [
+      "huckleberry-finn-76",
+      "middlemarch-145"
+    ],
+    "shuffle_capacity": 512,
+    "config_file_sha256": "1ec7f5b6e746577e1a7c09c473764e9b620ce1e2e8d1a8457bde66a86cd16c88"
+  },
+  "config_identity_sha256": "eb9afa9987baacf8af4c5c7746cb970f60d44c13d7ce765bbaba49daee67712d",
+  "checkpoint_metadata": {
+    "step": 2441,
+    "train_bytes": 9998336,
+    "parameters": 333312,
+    "seed": 0,
+    "condition": "mixed",
+    "procedural_ratio": 0.15,
+    "metrics": {
+      "val_bits_per_byte": 2.1548421774428883,
+      "val_loss_nats_per_byte": 1.4936227798461914,
+      "val_next_byte_accuracy": 0.5518798828125,
+      "step": 2441,
+      "train_bytes": 9998336,
+      "train_loss": 1.3450881242752075,
+      "best_val_bits_per_byte": 2.1548421774428883,
+      "milestones": {
+        "999424": {
+          "step": 244,
+          "train_bytes": 999424,
+          "val_bits_per_byte": 3.1477740802012266,
+          "val_loss_nats_per_byte": 2.1818707287311554,
+          "val_next_byte_accuracy": 0.434600830078125
+        },
+        "4997120": {
+          "step": 1220,
+          "train_bytes": 4997120,
+          "val_bits_per_byte": 2.7737943877448634,
+          "val_loss_nats_per_byte": 1.9226477593183517,
+          "val_next_byte_accuracy": 0.49871826171875
+        },
+        "9998336": {
+          "step": 2441,
+          "train_bytes": 9998336,
+          "val_bits_per_byte": 2.1548421774428883,
+          "val_loss_nats_per_byte": 1.4936227798461914,
+          "val_next_byte_accuracy": 0.5518798828125
+        }
+      }
+    }
+  },
+  "n_items_per_split": 128,
+  "seed_floor": 9000000,
+  "validation_bpb": {
+    "bits_per_byte": 2.6130023891899827,
+    "loss_nats_per_byte": 1.8111952388634374,
+    "next_byte_accuracy": 0.4984773061909327,
+    "n_target_bytes": 1869056,
+    "n_windows": 14602
+  },
+  "test_bpb": {
+    "bits_per_byte": 2.653911520255795,
+    "loss_nats_per_byte": 1.8395512877208624,
+    "next_byte_accuracy": 0.49574810713074924,
+    "n_target_bytes": 3398016,
+    "n_windows": 26547
+  },
+  "context_sweep": {
+    "split": "validation",
+    "9": 2.8958380826446266,
+    "16": 2.7625521018077315,
+    "32": 2.6744437943951342,
+    "64": 2.6283263392658034,
+    "128": 2.6130023891899827
+  },
+  "language_samples": {
+    "samples": [
+      {
+        "prompt": "The old house at the end of the street ",
+        "generated": "of the strange to me. I should have been the strange to the strange to the strange to the strange to the strange to the strange ",
+        "generated_repr": "b'of the strange to me. I should have been the strange to the strange to the strange to the strange to the strange to the strange '"
+      },
+      {
+        "prompt": "Water is made of two gases: hydrogen and ",
+        "generated": "the strange to me. I should have been the strange to the strange to the strange to the strange to the strange to the strange to ",
+        "generated_repr": "b'the strange to me. I should have been the strange to the strange to the strange to the strange to the strange to the strange to '"
+      },
+      {
+        "prompt": "Dear Mary, I am writing to tell you that ",
+        "generated": "you are you are you are you are you are you are you are you are you are you are that\r\nthe strange to the man and the man to the ",
+        "generated_repr": "b'you are you are you are you are you are you are you are you are you are you are that\\r\\nthe strange to the man and the man to the '"
+      },
+      {
+        "prompt": "To make bread, first take the flour and ",
+        "generated": "the strange to me. I should have been the strange to the strange to the strange to the strange to the strange to the strange to ",
+        "generated_repr": "b'the strange to me. I should have been the strange to the strange to the strange to the strange to the strange to the strange to '"
+      }
+    ],
+    "mean_repetition_rate": 0.6865079365079365,
+    "utf8_valid_fraction": 1.0,
+    "inference_seconds_512_bytes": 2.842222700000093,
+    "inference_bytes_per_second": 180.1407046675066
+  },
+  "procedural": {
+    "in_distribution": {
+      "n": 128,
+      "seed": 9000001,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.02878224206349207,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.02878224206349207,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "unseen_values": {
+      "n": 128,
+      "seed": 9000002,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.03053385416666667,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.03053385416666667,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "unseen_keys": {
+      "n": 128,
+      "seed": 9000003,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.03332403273809524,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.03332403273809524,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "unseen_formatting": {
+      "n": 128,
+      "seed": 9000004,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.03693886408730159,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.03693886408730159,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "distance": {
+      "n": 128,
+      "seed": 9000005,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.038265749007936514,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.038265749007936514,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "longer_answers": {
+      "n": 128,
+      "seed": 9000006,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.025591856060606072,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.025591856060606072,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "competing": {
+      "n": 128,
+      "seed": 9000007,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.036309523809523805,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.036309523809523805,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "combinations": {
+      "n": 128,
+      "seed": 9000008,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.025532670454545457,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.025532670454545457,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "combined_ood": {
+      "n": 128,
+      "seed": 9000009,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.02826281791125541,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.02826281791125541,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "counterfactual": {
+      "n": 128,
+      "seed": 9000010,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.04528769841269844,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.04528769841269844,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0,
+      "both_answer_fixed_exact_rate": 0.0,
+      "both_answer_free_exact_rate": 0.0
+    }
+  }
+}

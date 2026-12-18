@@ -1,0 +1,66 @@
+{
+  "m0_seed0/best.pt": {
+    "bytes": 3189053,
+    "sha256": "3fe6bcfe5cbd3abc25bd4443e69e8ff46f453d69898482038d06da703dd46089"
+  },
+  "m0_seed0/last.pt": {
+    "bytes": 3189053,
+    "sha256": "2eb808724880c4eb5aca442fa71d551a4c8f56299cc86a6201d9deb38c2bad06"
+  },
+  "m0_seed1/best.pt": {
+    "bytes": 3189053,
+    "sha256": "8d14e0f1f7f1fe17d45084ca1b493bdfda7190c396a137385193603b1389a804"
+  },
+  "m0_seed1/last.pt": {
+    "bytes": 3189053,
+    "sha256": "860dcd07f5ab65d81fd6b93a130b6c8edc983c788bb71d84b33353d1bc826807"
+  },
+  "m0_seed2/best.pt": {
+    "bytes": 3189053,
+    "sha256": "817158e908eed94f0ee43231eec6eaacd970e998447ca2496e6714917b4e414f"
+  },
+  "m0_seed2/last.pt": {
+    "bytes": 3189053,
+    "sha256": "55b010b772cb8fd51afd868aecfcdd01a4da89fe676c71b6d102e70017aec3c1"
+  },
+  "m1_seed0/best.pt": {
+    "bytes": 1838685,
+    "sha256": "ae31d686e6947797f5586d301343aefc7f2f0ab002ef06aa444958426145967d"
+  },
+  "m1_seed0/last.pt": {
+    "bytes": 1838685,
+    "sha256": "d8fb9bb4cd964a7951f2fe5693077f0fa4c7faf96cbd9b580e8e9a96a41451f9"
+  },
+  "m1_seed1/best.pt": {
+    "bytes": 1838685,
+    "sha256": "c554397ad6c9e536a779c485f01246bdf1b795d9eb005f6eee409f799dfe0b3c"
+  },
+  "m1_seed1/last.pt": {
+    "bytes": 1838685,
+    "sha256": "3d328565a8f8c19bf4a9f29a8874b951e895f6fb2345e5c73cb9af70e4d9b030"
+  },
+  "m1_seed2/best.pt": {
+    "bytes": 1838685,
+    "sha256": "a16834105b573f97dd16872a274f8c5286a52e444cc8c958220248ffef69b7d3"
+  },
+  "m1_seed2/last.pt": {
+    "bytes": 1838685,
+    "sha256": "2bfb778319e4eb85485c0ee4be87e05e06176f519311ecaef16a369c18e9e677"
+  },
+  "smoke_m0_seed0/best.pt": {
+    "bytes": 3189053,
+    "sha256": "87312cdda5f0c6a5fc90d1326e4477f0d048e625a21aef653e86208c46c5d84a"
+  },
+  "smoke_m0_seed0/last.pt": {
+    "bytes": 3189053,
+    "sha256": "fc299c7b69718bc8274d49a93b7e099a9d6a4d02cf69feac15bff6ae4dde9fb1"
+  },
+  "smoke_m1_seed0/best.pt": {
+    "bytes": 1838685,
+    "sha256": "3e0bdbff60c65510fa14994dcc5a6e6e0d7aea3b703a030129520a3760a0f5cb"
+  },
+  "smoke_m1_seed0/last.pt": {
+    "bytes": 1838685,
+    "sha256": "1ae145b3eeca34a701e3d150cc8b1d426aab48091fe2caaa9d9870f4d81a2f6a"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "recorded_on": "2026-12-09",
+  "base_commit": "d02f972372d00769fed1338c558b1ec770bdc6fd",
+  "branch": "research/aether-micro-004",
+  "verify_method": "SHA-256 (Get-FileHash) + strict weights_only load into build_model('hybrid', payload model_config) + finite forward on (2,128) int32 input",
+  "parents": [
+    {
+      "seed": 0,
+      "role": "unsuccessful retrieval parent (M003 selection in-distribution exact 0.00)",
+      "inference_weights": "models/aether-micro-003/results/runs/main_hybrid_mixed_seed0/milestone_9998336.weights.pt",
+      "inference_sha256": "5cec0ca72676da5d5981d04d44cfbeb94f713e5a109da1e02c7b3beacfb40c4f",
+      "inference_bytes": 1351729,
+      "training_checkpoint": "models/aether-micro-003/results/runs/main_hybrid_mixed_seed0/milestone_9998336.pt",
+      "training_sha256": "81df2edc46b1359b81885e71401fcf20a505e8c61dd96d08b941faa35d05634a",
+      "training_bytes": 4563871,
+      "format": "aether-m003-inference-v1",
+      "arch": "hybrid",
+      "budget_note": "equivalent final-budget M003 milestone: 9,998,336 processed bytes, step 2441 of 2441",
+      "load_check": "strict load ok; 333312 params; forward (2,128,256) finite"
+    },
+    {
+      "seed": 1,
+      "role": "partially successful parent (M003 selection in-distribution exact 0.25, per-byte 0.572)",
+      "inference_weights": "models/aether-micro-003/results/runs/main_hybrid_mixed_seed1/milestone_9998336.weights.pt",
+      "inference_sha256": "5b250a96a033dbc7576726ba8ac8253dcc266600a090d93870f544430272e34b",
+      "inference_bytes": 1351729,
+      "training_checkpoint": "models/aether-micro-003/results/runs/main_hybrid_mixed_seed1/milestone_9998336.pt",
+      "training_sha256": "37bb6bea16dcde06fda208754adb1aa6fc426a124eb0c3229b2ba2c8f85574a3",
+      "training_bytes": 4191647,
+      "format": "aether-m003-inference-v1",
+      "arch": "hybrid",
+      "budget_note": "equivalent final-budget M003 milestone: 9,998,336 processed bytes, step 2441 of 2441",
+      "load_check": "strict load ok; 333312 params; forward (2,128,256) finite"
+    }
+  ],
+  "frozen_reference_checkpoints": [
+    {
+      "name": "main_hybrid_natural_seed0 (strongest M003 natural-only, validation BPB 2.104)",
+      "path": "models/aether-micro-003/results/runs/main_hybrid_natural_seed0/best.weights.pt",
+      "sha256": "dbccd79ac4d013d37e4827ce546015e3ac8bb9e4c8b8dd1807d5fe6f942e958f",
+      "bytes": 1350989
+    },
+    {
+      "name": "main_conv_mixed_seed1 (M003 convolutional control reference)",
+      "path": "models/aether-micro-003/results/runs/main_conv_mixed_seed1/best.weights.pt",
+      "sha256": "465e1034b38b0f0c30cc398669c0860f5cf7f92c630c8dce6feddbfc3d7a51c2",
+      "bytes": 1371939
+    }
+  ],
+  "frozen_recipe": {
+    "m004_copy": "models/aether-micro-004/src/procedural_m003_frozen.py",
+    "m003_source": "models/aether-micro-003/src/procedural.py",
+    "sha256": "0d8a301692b2e8e694d25ec12a8ec11ebc3a9fa15588b596cc141bb294c25b2c",
+    "note": "byte-identical (24233 bytes each); condition B continues this recipe verbatim"
+  },
+  "model_config": {
+    "d_model": 128,
+    "conv_dilations": [1, 2, 4],
+    "conv_kernel": 3,
+    "attn_layers": 2,
+    "n_heads": 4,
+    "ff_hidden": 192,
+    "context_len": 128,
+    "use_position_embedding": true,
+    "parameters": 333312
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "experiment": "aether-micro-004",
+  "mode": "selection",
+  "weights": "aether-micro-004/results/runs/cont_C_seed0/milestone_4997120.weights.pt",
+  "weights_sha256": "3fbd22ebd1a37683c810eb3cdaf9be1220e4f45c554b809448bd3a14d5092f87",
+  "arch": "hybrid",
+  "params": 333312,
+  "run_identity": {
+    "experiment": "aether-micro-004",
+    "run": "cont_C_seed0",
+    "arch": "hybrid",
+    "model_config": {
+      "d_model": 128,
+      "conv_dilations": [
+        1,
+        2,
+        4
+      ],
+      "conv_kernel": 3,
+      "attn_layers": 2,
+      "n_heads": 4,
+      "ff_hidden": 192,
+      "context_len": 128,
+      "use_position_embedding": true
+    },
+    "parent_seed": 0,
+    "parent_weights_sha256": "5cec0ca72676da5d5981d04d44cfbeb94f713e5a109da1e02c7b3beacfb40c4f",
+    "parent_prior_processed_bytes": 9998336,
+    "condition": "C",
+    "procedural_ratio": 0.15,
+    "answer_loss_weight": 20.0,
+    "natural_seed": 910020,
+    "mixture_seed": 910120,
+    "procedural_seed": 930000,
+    "optimizer": "AdamW (fresh state)",
+    "lr": 0.0015,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "schedule": {
+      "name": "cosine",
+      "warmup_fraction": 0.05,
+      "min_lr_fraction": 0.1
+    },
+    "grad_clip": 1.0,
+    "threads": 4,
+    "batch_size": 32,
+    "context_len": 128,
+    "total_steps": 4882,
+    "bytes_per_step": 4096,
+    "additional_bytes_budget": 20000000,
+    "prior_processed_bytes": 9998336,
+    "eoa_byte": 0,
+    "base_commit": "d02f972372d00769fed1338c558b1ec770bdc6fd",
+    "branch": "research/aether-micro-004",
+    "frozen_config_eoa_note": "EOA=0x00 present only in condition C answers"
+  },
+  "config_identity_sha256": "65edace0290ce3c6fcd3f1519682ef808fc37d25841d879cdfd07d268d7c08da",
+  "checkpoint_metadata": {
+    "step": 1220,
+    "continued_bytes": 4997120,
+    "prior_processed_bytes": 9998336,
+    "total_processed_bytes": 14995456,
+    "condition": "C",
+    "parent_seed": 0,
+    "val_bits_per_byte": 2.6479002243150838,
+    "val_next_byte_accuracy": 0.47809321925078757
+  },
+  "n_items_per_split": 128,
+  "seed_floor": 9000000,
+  "validation_bpb": {
+    "bits_per_byte": 2.6479002199807717,
+    "loss_nats_per_byte": 1.835384571883731,
+    "next_byte_accuracy": 0.4780937542802356,
+    "n_target_bytes": 1869056,
+    "n_windows": 14602
+  },
+  "test_bpb": {
+    "bits_per_byte": 2.673623631112301,
+    "loss_nats_per_byte": 1.8532146817839348,
+    "next_byte_accuracy": 0.47685119787546615,
+    "n_target_bytes": 3398016,
+    "n_windows": 26547
+  },
+  "context_sweep": {
+    "split": "validation",
+    "9": 2.9626043183731463,
+    "16": 2.8279839874937927,
+    "32": 2.7289761814454367,
+    "64": 2.672150846494859,
+    "128": 2.6479002199807717
+  },
+  "language_samples": {
+    "samples": [
+      {
+        "prompt": "The old house at the end of the street ",
+        "generated": "of the woman\nto the woman to the woman to the woman to the woman to the woman to the woman\nto the woman to the woman to the woma",
+        "generated_repr": "b'of the woman\\nto the woman to the woman to the woman to the woman to the woman to the woman\\nto the woman to the woman to the woma'"
+      },
+      {
+        "prompt": "Water is made of two gases: hydrogen and ",
+        "generated": "the woman\nand the woman and the woman and the woman and the woman to the woman to the woman\nand the woman to the woman to the wo",
+        "generated_repr": "b'the woman\\nand the woman and the woman and the woman and the woman to the woman to the woman\\nand the woman to the woman to the wo'"
+      },
+      {
+        "prompt": "Dear Mary, I am writing to tell you that ",
+        "generated": "the woman and the woman\nand the woman and the woman and the woman and the woman of the woman to the woman\nto the woman to the wo",
+        "generated_repr": "b'the woman and the woman\\nand the woman and the woman and the woman and the woman of the woman to the woman\\nto the woman to the wo'"
+      },
+      {
+        "prompt": "To make bread, first take the flour and ",
+        "generated": "the woman and the woman and the woman\nto the woman to the woman to the woman to the woman to the woman to the woman\nto the woman",
+        "generated_repr": "b'the woman and the woman and the woman\\nto the woman to the woman to the woman to the woman to the woman to the woman\\nto the woman'"
+      }
+    ],
+    "mean_repetition_rate": 0.8273809523809524,
+    "utf8_valid_fraction": 1.0,
+    "inference_seconds_512_bytes": 1.3750544000031368,
+    "inference_bytes_per_second": 372.3489048861136
+  },
+  "procedural": {
+    "in_distribution": {
+      "n": 128,
+      "seed": 9000001,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.13247147817460317,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.13247147817460317,
+      "free_termination_rate": 0.546875,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "unseen_values": {
+      "n": 128,
+      "seed": 9000002,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.09531249999999997,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.09531249999999997,
+      "free_termination_rate": 0.6015625,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "unseen_keys": {
+      "n": 128,
+      "seed": 9000003,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.16724330357142853,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.16724330357142853,
+      "free_termination_rate": 0.578125,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "unseen_formatting": {
+      "n": 128,
+      "seed": 9000004,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.02048921130952381,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.02048921130952381,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "distance": {
+      "n": 128,
+      "seed": 9000005,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.03128720238095238,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.03128720238095238,
+      "free_termination_rate": 0.0234375,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "longer_answers": {
+      "n": 128,
+      "seed": 9000006,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.10037878787878789,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.10037878787878789,
+      "free_termination_rate": 0.5546875,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "competing": {
+      "n": 128,
+      "seed": 9000007,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.025192212301587306,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.025192212301587306,
+      "free_termination_rate": 0.0234375,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "combinations": {
+      "n": 128,
+      "seed": 9000008,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.01918205492424243,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.01918205492424243,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "combined_ood": {
+      "n": 128,
+      "seed": 9000009,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.021273561507936512,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.021273561507936512,
+      "free_termination_rate": 0.0,
+      "free_terminated_and_exact_rate": 0.0
+    },
+    "counterfactual": {
+      "n": 128,
+      "seed": 9000010,
+      "fixed_exact_rate": 0.0,
+      "fixed_per_byte_accuracy": 0.11872519841269835,
+      "free_exact_rate": 0.0,
+      "free_per_byte_accuracy": 0.11872519841269835,
+      "free_termination_rate": 0.5703125,
+      "free_terminated_and_exact_rate": 0.0,
+      "both_answer_fixed_exact_rate": 0.0,
+      "both_answer_free_exact_rate": 0.0
+    }
+  }
+}

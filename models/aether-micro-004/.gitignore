@@ -1,0 +1,14 @@
+# AETHER-M004 git hygiene (owner policy: trained weights stay private)
+# Trained checkpoints (incl. training-format .pt with optimizer/RNG state)
+# and the owner-facing package-out/ directory (contains copied weights)
+# are never committed unless the owner explicitly approves publication.
+# Downloaded corpus bodies under data/raw/ are likewise not committed
+# (provenance + hashes live in data/manifest.json; M003 parity).
+data/raw/
+data/cache/
+data/stream-cache/
+results/runs/
+results/compute/*.log
+package-out/
+__pycache__/
+*.pyc

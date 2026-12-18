@@ -1,0 +1,173 @@
+{
+  "experiment": "aether-micro-002",
+  "arch": "conv_pm",
+  "model_config": {
+    "d_model": 128,
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "conv_kernel": 3
+  },
+  "context_len": 128,
+  "batch_size": 32,
+  "seed": 2,
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08
+  },
+  "schedule": {
+    "name": "cosine",
+    "warmup_fraction": 0.05,
+    "min_lr_fraction": 0.1
+  },
+  "grad_clip": 1.0,
+  "milestones_train_bytes": [
+    1000000,
+    5000000,
+    10000000
+  ],
+  "source_mode": "stream",
+  "train_documents": [
+    "a-tale-of-two-cities-98",
+    "alice-wonderland-11",
+    "heart-of-darkness-219",
+    "picture-of-dorian-gray-174",
+    "pride-and-prejudice-1342",
+    "scarlet-letter-25344",
+    "sherlock-holmes-1661",
+    "the-time-machine-35",
+    "treasure-island-120"
+  ],
+  "validation_documents": [
+    "dracula-345",
+    "great-expectations-1400"
+  ],
+  "test_documents": [
+    "moby-dick-2701",
+    "the-odyssey-1727"
+  ],
+  "shuffle_capacity": 512,
+  "parameters": 336384,
+  "bytes_per_step": 4096,
+  "total_steps": 2441,
+  "milestone_steps": [
+    244,
+    1220,
+    2441
+  ],
+  "config_path": "C:\\Users\\Operations 3\\Music\\aether\\aether-repo\\models\\aether-micro-002\\config.json",
+  "fixture": false,
+  "cached_control": false,
+  "resume_from_step": 0,
+  "val_sha256": "a7a5865c8c81ae3737c6acc0e99f3b940f5dcb964b65af76c8f31aff8ec97867",
+  "val_bytes": 1908945,
+  "started_at_unix": 1796689626.6274228,
+  "epochs_completed": 1,
+  "final_metrics": {
+    "val_bits_per_byte": 2.0764211628393316,
+    "val_loss_nats_per_byte": 1.4392654746770859,
+    "val_next_byte_accuracy": 0.565704345703125,
+    "step": 2441,
+    "train_bytes": 9998336,
+    "train_loss": 1.312572717666626,
+    "best_val_bits_per_byte": 2.0764211628393316,
+    "milestones": {
+      "999424": {
+        "step": 244,
+        "train_bytes": 999424,
+        "val_bits_per_byte": 2.622382431266936,
+        "val_loss_nats_per_byte": 1.817696988582611,
+        "val_next_byte_accuracy": 0.47906494140625
+      },
+      "4997120": {
+        "step": 1220,
+        "train_bytes": 4997120,
+        "val_bits_per_byte": 2.521452026348816,
+        "val_loss_nats_per_byte": 1.7477373629808426,
+        "val_next_byte_accuracy": 0.5107421875
+      },
+      "9998336": {
+        "step": 2441,
+        "train_bytes": 9998336,
+        "val_bits_per_byte": 2.0764211628393316,
+        "val_loss_nats_per_byte": 1.4392654746770859,
+        "val_next_byte_accuracy": 0.565704345703125
+      }
+    }
+  },
+  "milestones": {
+    "999424": {
+      "step": 244,
+      "train_bytes": 999424,
+      "val_bits_per_byte": 2.622382431266936,
+      "val_loss_nats_per_byte": 1.817696988582611,
+      "val_next_byte_accuracy": 0.47906494140625
+    },
+    "4997120": {
+      "step": 1220,
+      "train_bytes": 4997120,
+      "val_bits_per_byte": 2.521452026348816,
+      "val_loss_nats_per_byte": 1.7477373629808426,
+      "val_next_byte_accuracy": 0.5107421875
+    },
+    "9998336": {
+      "step": 2441,
+      "train_bytes": 9998336,
+      "val_bits_per_byte": 2.0764211628393316,
+      "val_loss_nats_per_byte": 1.4392654746770859,
+      "val_next_byte_accuracy": 0.565704345703125
+    }
+  },
+  "best_val_bits_per_byte": 2.0764211628393316,
+  "completed_steps_this_invocation": 2441,
+  "train_bytes_processed_total": 9998336,
+  "wall_time_s": 444.9602425098419,
+  "bytes_per_second": 22470.17833234584,
+  "last_train_loss": 1.312572717666626,
+  "early_stop": false,
+  "data_provenance": {
+    "documents": [
+      {
+        "doc_id": "alice-wonderland-11",
+        "bytes": 151024,
+        "sha256": "b93e125a004c191f463c4b70fdbfa9417abe8a163b4b0e46048ecfd1f4c48bbb"
+      },
+      {
+        "doc_id": "picture-of-dorian-gray-174",
+        "bytes": 445978,
+        "sha256": "cff1585005b24cf871b1aadec2b4413ecc742c8f926c6a39ab76322c2fcf19c0"
+      },
+      {
+        "doc_id": "sherlock-holmes-1661",
+        "bytes": 587714,
+        "sha256": "2b7238758a350af441475489c7db10b8d8e9686a3897b1acebd7e81723960f80"
+      }
+    ],
+    "seed": 2,
+    "shuffle_capacity": 512,
+    "doc_order": [
+      0,
+      8,
+      6,
+      3,
+      7,
+      1,
+      2,
+      5,
+      4
+    ],
+    "windows_emitted": 16288,
+    "bytes_consumed": 1184716
+  }
+}

@@ -1,0 +1,12 @@
+# Raw downloaded corpora are re-fetchable via src/fetch_data.py (hashes in data/manifest.json)
+data/raw/
+# Python caches
+__pycache__/
+.pytest_cache/
+tests/_tmp/
+# Training checkpoints: local owner artifacts. Seed-0 best.pt files are kept
+# local for the owner and are NOT published without owner approval; force-add
+# with `git add -f` only on explicit owner instruction. Hashes of final
+# checkpoints are recorded in results/checkpoint-hashes.json.
+results/runs/
+*.pt

@@ -1,0 +1,714 @@
+{
+  "conv_pm_seed0": {
+    "best.pt": {
+      "sha256": "109a73f8501d20322f01c260751491f60c1ed35756d2d8109b466ab875569486",
+      "bytes": 4411063
+    },
+    "best.weights.pt": {
+      "sha256": "efbcfe0b391ee110c6e7caf4463884e789ee6c0c8a8cb1caf4b75ed85d685df8",
+      "bytes": 1370403
+    },
+    "last.pt": {
+      "sha256": "f0385d3b62c74766ab26b59ee3b6dbd88831e5b78a8110c8f1612686935c61ee",
+      "bytes": 4411063
+    },
+    "last.weights.pt": {
+      "sha256": "bfeb287421cdeed80517da0f5600495509bf811e34caeb1eec61f7f35736e800",
+      "bytes": 1370403
+    },
+    "milestone_4997120.pt": {
+      "sha256": "333937e6dd13504484672902430435a62d12f622fd2f52acc70a175210d86cac",
+      "bytes": 4238107
+    },
+    "milestone_4997120.weights.pt": {
+      "sha256": "58544248fab0276aa29d093c0f72d932223810eb7ba5e1751e5f07c26710c793",
+      "bytes": 1371392
+    },
+    "milestone_999424.pt": {
+      "sha256": "6cb487bfc93a0324646923ef285afe8071f2b48cb636a903575aea3d6c649e03",
+      "bytes": 4365543
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "8c69b96c267afaa3e8d4154cae2e0dd303295722861ff8232ac949f6e170cc66",
+      "bytes": 1371247
+    },
+    "milestone_9998336.pt": {
+      "sha256": "edf5df10d1ea66860ccbf9ebcef6da44a10ca5f4191f2e63a1004f2cbb2fbd60",
+      "bytes": 4415131
+    },
+    "milestone_9998336.weights.pt": {
+      "sha256": "d6b41ecc424ef6528ce2030d78b4589a28fd60ebdd697f3a4b33c0544786e9ad",
+      "bytes": 1371456
+    }
+  },
+  "conv_pm_seed1": {
+    "best.pt": {
+      "sha256": "e63e3c0cc12ee0fe205cd2ffc42f8ab931e0cdd5d9f0b8c34a83732812b9c7b3",
+      "bytes": 4289655
+    },
+    "best.weights.pt": {
+      "sha256": "16d0c844b6aa98d69b9c3cd4f668c9c48939abee3ff11d3c4b5e4d80f7e464f6",
+      "bytes": 1370339
+    },
+    "last.pt": {
+      "sha256": "affe3af8c63fab80ac00edc7d025ac02426798adc0afae10af722d6b318aebd5",
+      "bytes": 4296311
+    },
+    "last.weights.pt": {
+      "sha256": "4d4f303d2ffca2d1602417fbc90286f2416140a93008c04e052401ff7bd02bc2",
+      "bytes": 1370403
+    },
+    "milestone_4997120.pt": {
+      "sha256": "11e97f295a3427b697d9f71face8a65d0617a0dff962e9f53db058e171e8595d",
+      "bytes": 4716699
+    },
+    "milestone_4997120.weights.pt": {
+      "sha256": "8debda74c61cffe1bf96968915f928be9862dcd2b02f85069eadc6c67729c8f8",
+      "bytes": 1371392
+    },
+    "milestone_999424.pt": {
+      "sha256": "c6195ba136c3115f45195252159c93b129774822d5abf157e6a405ab6d407b35",
+      "bytes": 4347367
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "79aaf3b4897d7890cd20341260ddadf1872106724d6c2a2f2e9255ec2947aa7f",
+      "bytes": 1371247
+    },
+    "milestone_9998336.pt": {
+      "sha256": "51ec363440138c8b64fe97013153e8296bc8dba32466f30a59a6ffab1290d405",
+      "bytes": 4300443
+    },
+    "milestone_9998336.weights.pt": {
+      "sha256": "28aa7092177d78283f3a75aec68c609a31e9fea084725e7a88fb36bbfd5bed02",
+      "bytes": 1371456
+    }
+  },
+  "conv_pm_seed2": {
+    "best.pt": {
+      "sha256": "eff54324257f918c888b62d36bb76647ea51f1bc25ecae803c10b521f1b18882",
+      "bytes": 4326775
+    },
+    "best.weights.pt": {
+      "sha256": "ce03c67af7dd6f98b0a2e5b721916ca9d1d9db43d16a41c746d1085d401c3de8",
+      "bytes": 1370403
+    },
+    "last.pt": {
+      "sha256": "026b752a8bd9f5418774dcff05d501352f6a7b1115e66f0cd0e09f1b426914ac",
+      "bytes": 4326775
+    },
+    "last.weights.pt": {
+      "sha256": "715476b9d80f6d384f010f1ca232df2b63a979c0d6d11d290a50e9a10d119e9a",
+      "bytes": 1370403
+    },
+    "milestone_4997120.pt": {
+      "sha256": "3bb9643c03b092e441fb41ae66572e8e3d577a25e409415d6a4b552e1aa4bab8",
+      "bytes": 4503387
+    },
+    "milestone_4997120.weights.pt": {
+      "sha256": "09e988c755bf05be9cd771c2b56ef2d80042f69305d8aad6b7844361004e5d1d",
+      "bytes": 1371392
+    },
+    "milestone_999424.pt": {
+      "sha256": "d672f771c1f732c3a2f10e4257eb9000a44440fcd5e12d1f42820f53c90849fe",
+      "bytes": 4283239
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "fc0c66eb6fcd4c6f0a8d57c6ea80aae05d4b9719cd70ab58339cc9ffba455677",
+      "bytes": 1371247
+    },
+    "milestone_9998336.pt": {
+      "sha256": "3dbbe251e31a2e477bb969127be51864d4c0a1cb568dafff558ed2aa74fcaa4e",
+      "bytes": 4330843
+    },
+    "milestone_9998336.weights.pt": {
+      "sha256": "3d7128a3718d64c0739efc7dd440742a2ef4db3a0ba2832f62482a28fc9c6340",
+      "bytes": 1371456
+    }
+  },
+  "gru1_seed0": {
+    "best.pt": {
+      "sha256": "111abb98d98e2d51ba4119d651be29012d3b7063ac360bea87871dd996828ed7",
+      "bytes": 3417645
+    },
+    "best.weights.pt": {
+      "sha256": "ff520437fd576463fc16a79dea5fc90f00ed3438d848c97c844d8c082d2a194e",
+      "bytes": 1060899
+    },
+    "last.pt": {
+      "sha256": "0cfd2da5f3d7f32abc3c7cc0948604705ff5f365ba98c100ea42369eba8fa374",
+      "bytes": 3417645
+    },
+    "last.weights.pt": {
+      "sha256": "947906bfa38260fbb4c4f37811389f71a2efadc76f3f5b4f491e73367bd5ae78",
+      "bytes": 1060899
+    },
+    "milestone_999424.pt": {
+      "sha256": "c6ae72ed8d3b66488fd5271ac8330f39f068a8eeb9bfe592e229efa0fe88c379",
+      "bytes": 3418397
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "6b7119a8bb89f02a319a23938d0d9a38d5cd9481ebe3772accebec4663b3021b",
+      "bytes": 1061103
+    }
+  },
+  "gru1_seed1": {
+    "best.pt": {
+      "sha256": "021fc57a49b19cf9d431e3471709131f60abe745b5a726c62ac3bae5b3dd2aba",
+      "bytes": 3399469
+    },
+    "best.weights.pt": {
+      "sha256": "3b18ab5dd46f2fc4a2803317e614aea97ca677e0e63214521b641d22f96c98b6",
+      "bytes": 1060899
+    },
+    "last.pt": {
+      "sha256": "432ae7dbd6ef365304cc740a89414c3cf1f1cf0f8e8c779dc57fd085d102cbc0",
+      "bytes": 3399469
+    },
+    "last.weights.pt": {
+      "sha256": "3bbb11dcf5782bd24a125c271139e514a921b09e8ce55f1f676c7381f4631b74",
+      "bytes": 1060899
+    },
+    "milestone_999424.pt": {
+      "sha256": "8dd229094c7d9b766e3ef93288bec38db8f646c1c2a7fb5e4017beaa688d8af4",
+      "bytes": 3400157
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "acacc2edb30e9127196703f843066b2423cd0285e1592ced97d9b2939105a592",
+      "bytes": 1061103
+    }
+  },
+  "gru1_seed2": {
+    "best.pt": {
+      "sha256": "f0a0e85045a8068b9c9355f5dddbcc9f1562750788b793f0088c5ee72fc80a11",
+      "bytes": 3335405
+    },
+    "best.weights.pt": {
+      "sha256": "ac83ced85ed9597f947dac4a8809c8fe3789864b87069d79f6ba1eb056603f1d",
+      "bytes": 1060899
+    },
+    "last.pt": {
+      "sha256": "a7fa3d6e94b9bae748af3e32b4f1055a996cb54589f589aaa6cb9b6b3cef5089",
+      "bytes": 3335405
+    },
+    "last.weights.pt": {
+      "sha256": "6272010b6fe858940b96d1c294e64a50ec263b0e58059b27772c2f72c4ff4a24",
+      "bytes": 1060899
+    },
+    "milestone_999424.pt": {
+      "sha256": "baf77efa88c7a0ac9e2aaadbea6c0f94335d80087455a1acb19686059294f12b",
+      "bytes": 3336093
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "134f3186c4405a6e9052848d8c88e47f7c64e1cc3e478dbae019e414173cfe74",
+      "bytes": 1061103
+    }
+  },
+  "gru_pm_seed0": {
+    "best.pt": {
+      "sha256": "9fcd6dc7f58a234388a203e8834f3786fd6ddaa947e03d8b3f56bc2e58ee30b7",
+      "bytes": 4316941
+    },
+    "best.weights.pt": {
+      "sha256": "96e04fbf88c08241b80c57eb9afa99ba7cffe9971d71039a654bdb20711252fe",
+      "bytes": 1344686
+    },
+    "last.pt": {
+      "sha256": "13809affa5742e85180876a9709c8b062331bce53ca5f1e04a95fae6510fb92f",
+      "bytes": 4316941
+    },
+    "last.weights.pt": {
+      "sha256": "ee45e29762dfef917258812f30969366472aa6b927a55000ddf97c73684bfa51",
+      "bytes": 1344686
+    },
+    "milestone_4997120.pt": {
+      "sha256": "be1dedff02b2b0368beeface32f78790af5e98ec51ce9810c33655ea4a8a8273",
+      "bytes": 4140769
+    },
+    "milestone_4997120.weights.pt": {
+      "sha256": "c50c855cf5241ff931cadec64d4616ddcc4d5b27ce0ec083a668dc3aa66ee472",
+      "bytes": 1344919
+    },
+    "milestone_999424.pt": {
+      "sha256": "21bb1022d095e217de0623138f3426d9da49ce18ae406c3d9b8cc57a3f3df97f",
+      "bytes": 4268541
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "c719ff0c57c1a03a323a184f8a06993c54a82cee6c2aafe1dcef5cfb5b1672f2",
+      "bytes": 1344842
+    },
+    "milestone_9998336.pt": {
+      "sha256": "3e27038cbe66309fcdf83f5c2dc11b8e0848b7ca13c661233c971b0aed8726d1",
+      "bytes": 4317857
+    },
+    "milestone_9998336.weights.pt": {
+      "sha256": "cd467b1179e497a400b51353276882c5e2091d945f837df9a1176a4481d2e2ec",
+      "bytes": 1344983
+    }
+  },
+  "gru_pm_seed1": {
+    "best.pt": {
+      "sha256": "8cd2760362892bbfdadca754a06b236a6cb2b6bd45aec3bd5d44a6c95e0858d8",
+      "bytes": 4195533
+    },
+    "best.weights.pt": {
+      "sha256": "6bfa09e9439cdbda6f2b2ea838739de5f388b7a5ff9e9d71a83a2227d4966551",
+      "bytes": 1344622
+    },
+    "last.pt": {
+      "sha256": "0401933c6d267bd44906fff05a28f20671e7a89b85d57132fa9d87667dd58faa",
+      "bytes": 4202189
+    },
+    "last.weights.pt": {
+      "sha256": "8f4f4e1751cd8376fde2809655adb0c4f499a7688b8230dbbfb79702ffbb7858",
+      "bytes": 1344686
+    },
+    "milestone_4997120.pt": {
+      "sha256": "61fe6a13e03d3c9b636c226e48c6bca6062581e87c1fdeefcc1a149fde0f54bc",
+      "bytes": 4619361
+    },
+    "milestone_4997120.weights.pt": {
+      "sha256": "9f844e7d5d3a1793a1f95862743984f00683e517b49cfcb1ab69311fe7a02505",
+      "bytes": 1344919
+    },
+    "milestone_999424.pt": {
+      "sha256": "c6776f6bde48a048d5f082441b83efc6e826e5888810e425881cfc5f3fd24e05",
+      "bytes": 4250301
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "ed80543ccb39551f72f507554066da6867b8565e80a18d5471f2fcb34b3de580",
+      "bytes": 1344842
+    },
+    "milestone_9998336.pt": {
+      "sha256": "1ea6c1dff079085e33502082bbecfac9222a95a2a5b79758bd62f76094815fbc",
+      "bytes": 4203105
+    },
+    "milestone_9998336.weights.pt": {
+      "sha256": "74791d0a5b763c2f377a95129d37a6094b5fcf3f4dc5168228430b05bdb00b13",
+      "bytes": 1344983
+    }
+  },
+  "gru_pm_seed2": {
+    "best.pt": {
+      "sha256": "88aa27e84b9e6a0dd8070b24a4ff57938ce024d6a188072389c0097e77e95f52",
+      "bytes": 4237837
+    },
+    "best.weights.pt": {
+      "sha256": "e93dea916f39e7db26719e711f4f4a763bc628729e22b62254fc6fc7777feaea",
+      "bytes": 1344622
+    },
+    "last.pt": {
+      "sha256": "5e041bf08c79b12ebc74a726ff71500941bacdf363d75d68ffacc49399a3a10c",
+      "bytes": 4232653
+    },
+    "last.weights.pt": {
+      "sha256": "931db943dee74f5658beaceee580a3a2f9ea581c51770957928c4714dc2d5f5d",
+      "bytes": 1344686
+    },
+    "milestone_4997120.pt": {
+      "sha256": "453d48e3b876184b165a156746bc24fb5346c4e1150b207e388e5ee6d66e7ddf",
+      "bytes": 4406113
+    },
+    "milestone_4997120.weights.pt": {
+      "sha256": "1da8bf6adcec801c77cfc59bb171984481c9a66bad9122e3d5a5ceb4fbf7fa19",
+      "bytes": 1344919
+    },
+    "milestone_999424.pt": {
+      "sha256": "8e3fdd2836c1872dbd523293231d43612836a1fcce1e473c30c46805d5c0bd3a",
+      "bytes": 4186237
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "f6c8c76fe6ebc5c3ee9ea467873156c5132b9e12382edce3a67aa90141141d3a",
+      "bytes": 1344842
+    },
+    "milestone_9998336.pt": {
+      "sha256": "4750985ab21621a46d633389413765e0c4cfe7f293ed805e13f1a8fe4d60778a",
+      "bytes": 4233569
+    },
+    "milestone_9998336.weights.pt": {
+      "sha256": "59c78476bfdbf00a386b83ad633b92c1fa42c57b1ea2b6c9949f0767f3d5b23a",
+      "bytes": 1344983
+    }
+  },
+  "micro1_seed0": {
+    "best.pt": {
+      "sha256": "8ed404598e52ae9a7ff3fef8a63c54f7093732cf57fe0f5c311994a30c40b8cf",
+      "bytes": 2070029
+    },
+    "best.weights.pt": {
+      "sha256": "7a0f24acd5c070c7e234149af41d471b629b2e667dbc809ceec8024bf0d6f77d",
+      "bytes": 610443
+    },
+    "last.pt": {
+      "sha256": "baf37660f067307e16993530f33424c919fcb836333677c7f0d229b990b8c949",
+      "bytes": 2070029
+    },
+    "last.weights.pt": {
+      "sha256": "2f23dcbc5e271b52d3ec43a976c21b354513afda8e8709b1f67043111a0a8b3b",
+      "bytes": 610443
+    },
+    "milestone_999424.pt": {
+      "sha256": "e56f3bcbd87d8efa417883d62bb6d2abb8cf1324e620265794bd522a92fcbd0f",
+      "bytes": 2071293
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "cc8778702697d2b4cd8bc46fc8415666cb7c783fda668dadbf3292eb610f7b99",
+      "bytes": 610791
+    }
+  },
+  "micro1_seed1": {
+    "best.pt": {
+      "sha256": "46d383a04e7e803f3d3057b253e2d6c28947abf49ada240be39018c9ad2821ac",
+      "bytes": 2051853
+    },
+    "best.weights.pt": {
+      "sha256": "c915cb3c94c1fb4db0fbb4d32400c5bd7db31a931746ae1e0c8a7e65538eac3a",
+      "bytes": 610443
+    },
+    "last.pt": {
+      "sha256": "005698c301202ac45ec06b6f932fb8d478022b3d84c6c8e81a343a6765abbafa",
+      "bytes": 2051853
+    },
+    "last.weights.pt": {
+      "sha256": "d15c9b0aa95139656f4742db7bc0039ff7bdee5af3d3a85ed5ffae47061fe37b",
+      "bytes": 610443
+    },
+    "milestone_999424.pt": {
+      "sha256": "0dd0ac6167beb8dc80af557be793d88aac1a24349681c46ad420e9c4fbdb9702",
+      "bytes": 2053117
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "c80e087bfe2ced587b2716e6a82046282b95937694914c7d057025267271e4ad",
+      "bytes": 610791
+    }
+  },
+  "micro1_seed2": {
+    "best.pt": {
+      "sha256": "1d5412c2b0cabc051e2ffc4ec1e2f424cb460d6c4452274266caa37b581e9935",
+      "bytes": 1987725
+    },
+    "best.weights.pt": {
+      "sha256": "63bcc33a9e525b4cf679449d054dd220dbf76685d8ae792d03ff933fae2156e0",
+      "bytes": 610443
+    },
+    "last.pt": {
+      "sha256": "1b7b099d0042ae329cca0e99f3a809b8a41f9d16bd9b9a648b959aca24211dd7",
+      "bytes": 1987725
+    },
+    "last.weights.pt": {
+      "sha256": "bc64cd7ef8a0c20971422eec6d34a8b60151b2475724504010d06cdb6bc14e7c",
+      "bytes": 610443
+    },
+    "milestone_999424.pt": {
+      "sha256": "b6a7c84fcd1051ebe8a6677282d1b1b633183b762851ac578bd8b035f6dafd34",
+      "bytes": 1989053
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "3b40316dfda1aba89eb772b5ef38acc00562980e2a235f8c8926ab24e16eb20f",
+      "bytes": 610791
+    }
+  },
+  "micro2_seed0": {
+    "best.pt": {
+      "sha256": "8bacbdfefd8e6ce37d1edecff549ac78878629aa7fb52d6617024226cad39fe4",
+      "bytes": 4378855
+    },
+    "best.weights.pt": {
+      "sha256": "ebb13a6f052c56dd4c536d12a5f3aeeddfb44c88b950d9b7102e402940a0a283",
+      "bytes": 1360571
+    },
+    "last.pt": {
+      "sha256": "6420dd6c57518bfc87c3b9ff421cc92565955ecd393f3a1075b5bdf1110ff342",
+      "bytes": 4378855
+    },
+    "last.weights.pt": {
+      "sha256": "4bf13f117de3c5bb9b4e7fcc9ce80f067296ac920c7f1454e8376cdf6f02e070",
+      "bytes": 1360571
+    },
+    "milestone_4997120.pt": {
+      "sha256": "78c206cc1d3295bc323f5411222626855baf598af1afc8531ff324a66df86c71",
+      "bytes": 4205275
+    },
+    "milestone_4997120.weights.pt": {
+      "sha256": "3972fee36560549d2d5269d6f92e0e93514b229491a8ba56ad091898e1622685",
+      "bytes": 1361404
+    },
+    "milestone_999424.pt": {
+      "sha256": "59caa5f1c64b2856fbbe1ede4c186536e4989cdd7e1f74ecd0696b472e11a4d2",
+      "bytes": 4332759
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "a02dcd918649ad0fb3427bb485ca0adaf1d1ac13081f913bd38eb6814db82a53",
+      "bytes": 1361271
+    },
+    "milestone_9998336.pt": {
+      "sha256": "a8236fa03703b2b8870f131ec2c130027fbfe0d59cda2acd2009cd52ff46b321",
+      "bytes": 4382363
+    },
+    "milestone_9998336.weights.pt": {
+      "sha256": "c039d97e17dbf795d3d57a6b8c30358d1a7869c871bd4e3b69127e46c284c25b",
+      "bytes": 1361468
+    }
+  },
+  "micro2_seed1": {
+    "best.pt": {
+      "sha256": "3a33b5299341f66d91b8a731b343d51a07c851a1279a72fe82b56f40001c1321",
+      "bytes": 4257511
+    },
+    "best.weights.pt": {
+      "sha256": "57f70e6139621967968266ad70521f81f67a5c1bebba496ce5e3e5de4e568307",
+      "bytes": 1360507
+    },
+    "last.pt": {
+      "sha256": "267daed7ddcb1640160cedcf84089cb52ab8a7bff54e6b7084a17123564bc0f3",
+      "bytes": 4264103
+    },
+    "last.weights.pt": {
+      "sha256": "6a63ebd4f679fcd6415787fcc567c66a55753ee70c4919ee90fdf9fcd389bcf5",
+      "bytes": 1360571
+    },
+    "milestone_4997120.pt": {
+      "sha256": "dfc953450c64431cf68d5a20d788ad164dcb3c52b8afd6805fd44d7d009f9b83",
+      "bytes": 4683867
+    },
+    "milestone_4997120.weights.pt": {
+      "sha256": "bedf420e75cce5dd632dc1f2770e72a2cfc85be1eb5254987222f305109361ce",
+      "bytes": 1361404
+    },
+    "milestone_999424.pt": {
+      "sha256": "def00795c989afeafff312ff23e1d32c9477d18ede7cfb3e9bb8c088cf071a66",
+      "bytes": 4314583
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "0931a079c88ec7087b15464ab3ed494334af258cc888bc20756643778df4b412",
+      "bytes": 1361271
+    },
+    "milestone_9998336.pt": {
+      "sha256": "4c970b64d3812e43ecb0bdc61138f2945f07f327ba86cdb634ca4c4a898b4c55",
+      "bytes": 4267611
+    },
+    "milestone_9998336.weights.pt": {
+      "sha256": "8553ec17eef49f91194a69939c2cf34210181e702203b392173a8a8e1b1b5032",
+      "bytes": 1361468
+    }
+  },
+  "micro2_seed2": {
+    "best.pt": {
+      "sha256": "ff83a4cea97b7bcbef0ac77e8a07d663bcd1ec147567d3e806aa25f75fa5018e",
+      "bytes": 4294567
+    },
+    "best.weights.pt": {
+      "sha256": "6c4a7ff7e9b852f6b2d3f696c41fd89370a8ae8afddf45f0a4d9b90dbc911325",
+      "bytes": 1360571
+    },
+    "last.pt": {
+      "sha256": "afe926aa8884a8eb30c91a4f5848ba3172e06f3f0d68727d0596ea6298cfd42b",
+      "bytes": 4294567
+    },
+    "last.weights.pt": {
+      "sha256": "9673a341982dfda3034157cba21dc3433df151744406f652195419a8e882079b",
+      "bytes": 1360571
+    },
+    "milestone_4997120.pt": {
+      "sha256": "c80c517680bb780af74eb047ab7dbdc9769e6bf75e1dd1f25d027cd7bed39fba",
+      "bytes": 4470619
+    },
+    "milestone_4997120.weights.pt": {
+      "sha256": "c50f1bae988ac835847c54b45ea36c5500fe2bd7d72d33008ea867d87a23bd08",
+      "bytes": 1361404
+    },
+    "milestone_999424.pt": {
+      "sha256": "f92aad318a1de28b3a33c5d3f2df5c77911019bd75a4b7bb7dfe1fd4da1e1dda",
+      "bytes": 4250455
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "2dcb667c691bafd58b019b889cd5f1097c2c8ba2a7a6b7783d69c53d52b150eb",
+      "bytes": 1361271
+    },
+    "milestone_9998336.pt": {
+      "sha256": "4c41d89288c7fbe2da215eebe920d1899ffd74d0cc25c05ee3153caecba44ca3",
+      "bytes": 4298011
+    },
+    "milestone_9998336.weights.pt": {
+      "sha256": "e4d78c81eb36c03c464c6d8285048fd2296de22a5682b073d82c16ffbaefa2d1",
+      "bytes": 1361468
+    }
+  },
+  "smoke_micro2_seed0": {
+    "best.pt": {
+      "sha256": "0f3d1a51b311ce265c2fe698e608b72ab7da2c74fd685419e69de84668b8c52d",
+      "bytes": 4214887
+    },
+    "best.weights.pt": {
+      "sha256": "71b50af39d18dbb609a7d73d685db0dad0eac8d845d8962721574d93d1748d33",
+      "bytes": 1360379
+    },
+    "last.pt": {
+      "sha256": "30f50ffd32c5a45f7b1ffc1ce983de6fd4c805a5a813f4e7d17e63e7f97e96e5",
+      "bytes": 4214887
+    },
+    "last.weights.pt": {
+      "sha256": "286eb6e085a409493ad4c20f720fa7832c363674547130d7db45322e7ce53f86",
+      "bytes": 1360379
+    },
+    "milestone_409600.pt": {
+      "sha256": "2b1ddeca11f125eba7d287ee5c0fb6200a5c944fff55b1dc2629ad257bf33284",
+      "bytes": 4218071
+    },
+    "milestone_409600.weights.pt": {
+      "sha256": "1c862ff6be7c7f95608904b5bdc623a1d495f1d2de456be500bd30e1277cf987",
+      "bytes": 1361271
+    }
+  },
+  "smoke_transformer_seed0": {
+    "best.pt": {
+      "sha256": "8b97dc36e043bec2d7044594254f33b54eeed74ce7ac698bff46cda57eafad59",
+      "bytes": 4589587
+    },
+    "best.weights.pt": {
+      "sha256": "197d8e56e20d9cc0a4e15d84d38a0ae8dc9f5fe1bd518d1594550f470d412847",
+      "bytes": 1350609
+    },
+    "last.pt": {
+      "sha256": "d26c0de84fb5b2dcc42a3bcdce298623c77b1c192ea946409243c911f950365e",
+      "bytes": 4589587
+    },
+    "last.weights.pt": {
+      "sha256": "292a10df0d30412484c6563a251838b7f93a57e026d58ef61a653e0ae218fc9e",
+      "bytes": 1350609
+    },
+    "milestone_409600.pt": {
+      "sha256": "29039038d6b25ec149ecc13cdcfd6e005a4470e3e297bb35818a23855032094d",
+      "bytes": 4591091
+    },
+    "milestone_409600.weights.pt": {
+      "sha256": "e802ee0ec62d1222f0d612a1d7a4a2ab9963213545c92f53d298080a8c2e24dc",
+      "bytes": 1351081
+    }
+  },
+  "transformer_pm_seed0": {
+    "best.pt": {
+      "sha256": "9d9de40df43ca9ad66c900bd0f1eaaadbfc72be6efa6c4584b2329ceb0a946d1",
+      "bytes": 4346259
+    },
+    "best.weights.pt": {
+      "sha256": "5d22c3e0da438d3edac93b64fda6a6f3dff2aa14aebe22df285281429f02f0f1",
+      "bytes": 1350737
+    },
+    "last.pt": {
+      "sha256": "df2a4808a376478c2248b3d0c9a8d7953160f744ab3b78f81ba48bfcad0316bb",
+      "bytes": 4341075
+    },
+    "last.weights.pt": {
+      "sha256": "651e92eab7dc570e7cdbba0ac8b2a659c13fd12609b606b592ae0d32e400690c",
+      "bytes": 1350801
+    },
+    "milestone_4997120.pt": {
+      "sha256": "ceab6e8c1e79268783a83c3be918c4766a1090c267d142b085fb51ed46c6e14a",
+      "bytes": 4165675
+    },
+    "milestone_4997120.weights.pt": {
+      "sha256": "091745319a29d55423325e52411c350f721f846c48843f1adeb3be1209f6d18c",
+      "bytes": 1351179
+    },
+    "milestone_999424.pt": {
+      "sha256": "f4cd95d7e57f5137b170b0fa6c77c40b899ebda6388550a751f535e169037af5",
+      "bytes": 4293299
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "a3377b0d5f08ae66254a8eaf8ffdfd50916369530823f3979a0fe15424b31537",
+      "bytes": 1351081
+    },
+    "milestone_9998336.pt": {
+      "sha256": "f1d657d8d55ad0b9244b34e5f25d03d0929591180631bf7939ee7a66ba9f47dc",
+      "bytes": 4342699
+    },
+    "milestone_9998336.weights.pt": {
+      "sha256": "72e4486de957e32f65c43ac5c3dea120e0269f4316e44527db2b00b55a885b35",
+      "bytes": 1351243
+    }
+  },
+  "transformer_pm_seed1": {
+    "best.pt": {
+      "sha256": "9dca9eea4dcc27deef6b1a2abcd93505e024b258930bfec46b0718f4753afa9f",
+      "bytes": 4219667
+    },
+    "best.weights.pt": {
+      "sha256": "0d9d6db871dd5b2f58dc3b0d97dec8d0b44ed7ce6f5283c727814494c99dce16",
+      "bytes": 1350737
+    },
+    "last.pt": {
+      "sha256": "7c160ad2d1f09301ab4d78399f39cfa46413beb5f00ff299062333abfdfd8f97",
+      "bytes": 4226323
+    },
+    "last.weights.pt": {
+      "sha256": "1ae698d778a52f190e3f8d22b539545827e6505ac37177aa0e91aaa7c57a2c3e",
+      "bytes": 1350801
+    },
+    "milestone_4997120.pt": {
+      "sha256": "cabc0618044b882dd30e031c5238a82ea130817e4721348db395fb425857b1e7",
+      "bytes": 4644267
+    },
+    "milestone_4997120.weights.pt": {
+      "sha256": "788ef9d78eee8ac2a6970be68e0f386c8e98ebba09b273469689c8e58958fa9b",
+      "bytes": 1351179
+    },
+    "milestone_999424.pt": {
+      "sha256": "18744b04785944d7ff3e1160ecfe0c07e98d6d222ef7e2113c9fc9b1a815b842",
+      "bytes": 4275123
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "6bb729429f9e5d602fd238d8dcac9c0723cd97946ccd42046ec6a35b94ada904",
+      "bytes": 1351081
+    },
+    "milestone_9998336.pt": {
+      "sha256": "10a853cb143da28ba88e48fdf53b4bb176575f7be44740dd086cc03fc59f0a2f",
+      "bytes": 4227947
+    },
+    "milestone_9998336.weights.pt": {
+      "sha256": "fbba5af6861033609b9c7cbfb3673f0a0d64d05ab066f75a45e1f53c04236201",
+      "bytes": 1351243
+    }
+  },
+  "transformer_pm_seed2": {
+    "best.pt": {
+      "sha256": "ee1a4de9a17d0d259f231db6b332d2801dd996e9cc3f67b6d494b483fe33b14d",
+      "bytes": 4256787
+    },
+    "best.weights.pt": {
+      "sha256": "e404416fc842cb14a9638edf4d3bdb5c8198c4e45e52f670b295f18e30f6ec3b",
+      "bytes": 1350801
+    },
+    "last.pt": {
+      "sha256": "b8a81a9488fbe86264ca9a77e0f536a4d92c21ffeb758027ef2c122ff8e46fe1",
+      "bytes": 4256787
+    },
+    "last.weights.pt": {
+      "sha256": "c7d0fc0927b972694e826c64a31e10ea309df0fbc75edde35605a902e55bd4b9",
+      "bytes": 1350801
+    },
+    "milestone_4997120.pt": {
+      "sha256": "2d79de9cf5970d4ebca73dc0349630712144ea8aeb884c99995cc700612ac89d",
+      "bytes": 4430955
+    },
+    "milestone_4997120.weights.pt": {
+      "sha256": "632bb8f8d4dbfbce096cdc2b649adadf98278fe3c8955291ceed1113d8aa418b",
+      "bytes": 1351179
+    },
+    "milestone_999424.pt": {
+      "sha256": "2cb5000621519ddb20563af9fd5f356f7160c7e444435650e16851d236202db7",
+      "bytes": 4210995
+    },
+    "milestone_999424.weights.pt": {
+      "sha256": "4d01f7c8bc8cd6098c3621d891fb66f44aa1094a197628642eda74eb2cac3595",
+      "bytes": 1351081
+    },
+    "milestone_9998336.pt": {
+      "sha256": "643db38e3b676ecffa05592de0e41b17f834275215ef6545f61b07acf83ae0d1",
+      "bytes": 4258411
+    },
+    "milestone_9998336.weights.pt": {
+      "sha256": "9def1f9b4028dd7a4ce6b62226cf3d027c03fab519c2d5d4cab8a98eef1a2b92",
+      "bytes": 1351243
+    }
+  }
+}
